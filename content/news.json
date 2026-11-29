@@ -1,5 +1,46 @@
 [
   {
+    "id": "reel-fun-casting-controls-20261129",
+    "slug": "reel-fun-your-aim-is-between-you-and-the-lake",
+    "title": "Reel Fun: The Fish Are Real. Your Aim Is Between You and the Lake.",
+    "description": "The latest Reel Fun test build gives the cast meter a gold timing zone. Miss it and you still cast.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [
+      "reel-fun"
+    ],
+    "tags": [
+      "games",
+      "development"
+    ],
+    "status": "published",
+    "date": "2026-11-29",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/reel-fun-cast-meter-20261129-847d5ed7adc3.png",
+    "imageAlt": "Fish swim in a turquoise pond behind a casting meter with a gold target zone and a yellow Release button.",
+    "media": {
+      "kind": "development-capture",
+      "width": 844,
+      "height": 390,
+      "label": "Development capture",
+      "caption": "The casting meter in Aquarium Grove, captured from a running development build at phone size.",
+      "evidence": "docs/REEL-FUN-CAST-2026-11-29.md"
+    },
+    "timeline": {
+      "mode": "undated-retrospective",
+      "date": null
+    },
+    "intro": [
+      "Last time, we talked about getting the fish right. This time, we’re working on what happens when you actually try to catch one.",
+      "In the latest Reel Fun test build, the cast meter shows you exactly when to let go. Hit the gold zone and you get a timing bonus. Miss it and you still cast. We figured the fish could judge you without the button joining in.",
+      "The new build is on our Android test phone, and our catch history survived the update. Next up: playing through the new casting and reeling controls on the phone itself. A clean install is nice, but nobody has ever told a good fishing story about one."
+    ],
+    "body": [],
+    "publishedAt": "2026-11-29T21:14:06.897Z"
+  },
+  {
     "id": "reel-fun-real-fish",
     "slug": "reel-fun-just-got-a-little-more-real",
     "title": "Reel Fun Just Got a Little More Real",
@@ -18,7 +59,7 @@
     "date": "2026-11-28",
     "publishedAt": "2026-11-28T14:02:17.744Z",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/reel-fun-aquarium-20261128-1e3e41b41dfe.jpg",
     "imageAlt": "Freshwater aquarium with yellow and silver fish, small blue and red fish, aquatic plants and driftwood above gravel.",
     "media": {
