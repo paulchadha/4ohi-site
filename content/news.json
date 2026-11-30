@@ -1,5 +1,58 @@
 [
   {
+    "id": "google-found-the-card-table",
+    "slug": "google-found-the-card-table",
+    "title": "Google Found the Card Table",
+    "description": "Google has started showing Four of Hearts pages in search results.",
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "palace",
+      "gin-rummy"
+    ],
+    "tags": [
+      "games",
+      "development"
+    ],
+    "status": "published",
+    "date": "2026-11-30",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/google-found-the-card-table-29696357852b.png",
+    "imageAlt": "A black cat peers into a warmly lit shop window displaying heart and spade cards and a chess knight.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "The workshop has a window shopper. Original editorial illustration.",
+      "evidence": "docs/GOOGLE-CARD-TABLE-2026-11-30.md"
+    },
+    "timeline": {
+      "mode": "documented-work",
+      "date": "2026-11-30",
+      "label": "Website search visibility checked."
+    },
+    "intro": [
+      "Google has started showing Four of Hearts pages in search results. One of the searches was “palace card game online,” which is a wonderfully direct way to find us. It’s certainly easier to type than “independent software studio with strong opinions about what a seven should do.”",
+      "It’s a small milestone, but it gets at something we’ve been working on: if you’re looking for a card game, you should land somewhere useful. The Palace page has the rules and a link to a browser demo against bots. That demo is separate from the app we’re still testing. The Gin Rummy page has the rules and a look at the game in development. The private tables aren’t open yet. No amount of knocking will change that, even with ten deadwood points or fewer.",
+      "If you do pull up a chair at Palace, keep a two handy. Google can help you find the table. It can’t help with what’s under those face-down cards."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Palace page",
+        "href": "https://4ohi.com/palace.html"
+      },
+      {
+        "text": "Gin Rummy page",
+        "href": "https://4ohi.com/gin-rummy.html?lang=en"
+      }
+    ],
+    "body": [],
+    "publishedAt": "2026-11-30T20:20:54.450Z"
+  },
+  {
     "id": "reel-fun-casting-controls-20261129",
     "slug": "reel-fun-your-aim-is-between-you-and-the-lake",
     "title": "Reel Fun: The Fish Are Real. Your Aim Is Between You and the Lake.",
@@ -17,7 +70,7 @@
     "status": "published",
     "date": "2026-11-29",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/reel-fun-cast-meter-20261129-847d5ed7adc3.png",
     "imageAlt": "Fish swim in a turquoise pond behind a casting meter with a gold target zone and a yellow Release button.",
     "media": {
