@@ -24,6 +24,7 @@ import { booyangCityPage, funkyTownPage, sleepAmigoPage, whomlyPage } from "./st
 import { loadArticles, articleTypes, escapeHtml, newsListing, productJournal, productArchive, productAliases, notesFor, slingPage, articleArtworkAttributes } from "./workbench-content.mjs";
 
 const root = resolve(import.meta.dirname, "..");
+const homepageOnly = process.argv.includes("--homepage-only");
 const assetVersion = (assetPath) => {
   const clean = assetPath.split("?")[0];
   const disk = resolve(root, clean);
@@ -39,7 +40,16 @@ const company = "Four of Hearts Interactive, LLC";
 const locales = ["en", "fr", "es", "hi", "zh-Hans", "he", "ar", "en-CA"];
 
 const write = (file, content) => {
-  const target=resolve(root,file), bytes=`${(file.endsWith(".html") ? fingerprintMarkup(content) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
+  if (homepageOnly && file !== "index.html") return;
+  const target=resolve(root,file); let bytes=`${(file.endsWith(".html") ? fingerprintMarkup(content) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
+  if (homepageOnly && existsSync(target)) {
+    // Keep the shared shell intact for a campaign-only rollout.
+    const old = readFileSync(target, "utf8");
+    const main = /(?<=<main id="main">)[\s\S]*?(?=<\/main>)/;
+    const media = /<link rel="stylesheet" href="assets\/palace-front-page\.css[^"]*">/;
+    if (!main.test(old) || !main.test(bytes) || !media.test(old) || !media.test(bytes)) throw new Error("Expected homepage campaign shell");
+    bytes=old.replace(main, () => bytes.match(main)[0]).replace(media, () => bytes.match(media)[0]);
+  }
   if(existsSync(target) && readFileSync(target,"utf8")===bytes)return;
   const temporary=`${target}.build-${process.pid}.tmp`;
   try {writeFileSync(temporary,bytes,"utf8");renameSync(temporary,target);}
@@ -50,7 +60,7 @@ const articleFile = (slug) => `news-${slug}.html`;
 // Retired generated journal routes cannot leave a newly private draft on disk.
 const journalOutputPath = resolve(root,"content/journal-output-manifest.json");
 const journalOutputs = [...news.map(a => articleFile(a.slug)), "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.map(productArchive)];
-if (existsSync(journalOutputPath)) {
+if (!homepageOnly && existsSync(journalOutputPath)) {
   const previousOutputs = JSON.parse(readFileSync(journalOutputPath,"utf8"));
   for (const file of previousOutputs) {
     if (!/^news-[a-z0-9-]+\.html$/.test(file)) throw new Error("Invalid managed journal output path");
@@ -267,6 +277,8 @@ write("index.html", page({
   script: '<link rel="stylesheet" href="assets/palace-front-page.css">',
   content: homepage({ groups:productGroups, apps:appCatalog, news, articleFile, formatDate })
 }));
+
+if (homepageOnly) process.exit(0);
 
 write("palace-play.html", page({
   title: "Play Palace | One Fixed Deal, Unlimited Attempts | Four of Hearts Interactive",

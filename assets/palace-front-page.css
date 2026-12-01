@@ -48,3 +48,46 @@
 @media(max-width:920px){.palace-front-page .home-frame{width:calc(100% - 48px)}.palace-front-page .home-deal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media(max-width:700px){.palace-front-page .home-frame{width:calc(100% - 36px)}.palace-front-page .home-deal-grid,.palace-front-page .home-studio{grid-template-columns:minmax(0,1fr)}.palace-front-page .home-deal-art{transform:none}.palace-front-page .home-deal h1{font-size:clamp(3.5rem,14vw,5.5rem)}.palace-front-page .home-table-bar,.palace-front-page .home-section-head{flex-direction:column;align-items:start}.palace-front-page .home-picks,.palace-front-page .home-dispatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.palace-front-page .home-dispatches{grid-template-columns:minmax(0,1fr)}.palace-front-page .home-picks{gap:.65rem}.palace-front-page .home-deal-actions{gap:.65rem 1rem}}
+
+
+/* Palace / Issue 001. An accessible, static-first opening poster. */
+.palace-front-page .palace-opening{color:#fff6e7;background:#151311;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px}
+.palace-front-page .opening-shell{width:min(calc(100% - 4rem),1360px);min-height:calc(100svh - 78px);margin-inline:auto;display:grid;grid-template-rows:auto 1fr auto;padding:clamp(14px,2.9vw,36px) 0 clamp(14px,2vw,24px);gap:clamp(14px,2vw,26px)}
+.palace-front-page .opening-mast,.palace-front-page .opening-footer,.palace-front-page .opening-poster-top,.palace-front-page .opening-poster-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;font:700 clamp(.65rem,.92vw,.84rem)/1.35 "Courier New",monospace;letter-spacing:.1em}
+.palace-front-page .opening-mast,.palace-front-page .opening-footer{padding:12px 0;border-bottom:1px solid #6d554c}
+.palace-front-page .opening-footer{border-top:1px solid #6d554c;border-bottom:0}
+.palace-front-page .opening-mast a,.palace-front-page .opening-footer a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.55rem}
+.palace-front-page .opening-footer a{text-decoration:underline;text-underline-offset:.3em;min-height:35px}
+.palace-front-page .opening-footer a span,.palace-front-page .opening-mast a span{color:#ff8866;font-size:1.3em}
+.palace-front-page .opening-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:clamp(20px,4vw,68px)}
+.palace-front-page .opening-status{color:#ff9778;display:flex;align-items:center;gap:.6rem;font:700 clamp(.65rem,.92vw,.84rem)/1.35 "Courier New",monospace;letter-spacing:.09em;margin:0 0 clamp(8px,1.3vw,18px)}
+.palace-front-page .opening-status span{height:.6rem;width:.6rem;min-width:.6rem;background:#ff8866;transform:rotate(45deg)}
+.palace-front-page .opening-copy h1{color:#fff6e7;font-family:"Arial Black","Arial",sans-serif;font-weight:900;font-size:clamp(4rem,10vw,10.3rem);line-height:.91;margin:0;letter-spacing:-.095em;white-space:nowrap}
+.palace-front-page .opening-copy h1 span{color:#ff8866}
+.palace-front-page .opening-headline{font:italic 700 clamp(1.8rem,4vw,4.1rem)/1.12 Georgia,serif;color:#fff6e7;margin:.5rem 0 .85rem;letter-spacing:-.038em}
+.palace-front-page .opening-detail{color:#eee0d6;max-width:46ch;line-height:1.5;margin:0 0 clamp(14px,2.1vw,28px);font-size:clamp(.97rem,1.35vw,1.15rem)}
+.palace-front-page .opening-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px 19px}
+.palace-front-page .opening-button{display:inline-flex;align-items:center;gap:.8rem;min-height:44px;padding:.65rem 1rem;font-weight:850;background:#ff8866;color:#21130f;text-decoration:none}
+.palace-front-page .opening-button:hover{background:#ffd1b5;color:#21130f}
+.palace-front-page .opening-text-link{color:#fff6e7;font-weight:750;text-decoration:underline;text-underline-offset:.23em;padding-block:8px}
+.palace-front-page .opening-poster{min-width:0;background:#ff8866;color:#25120c;padding:clamp(10px,1.55vw,22px);box-shadow:9px 9px 0 #54342c}
+.palace-front-page .opening-poster-top,.palace-front-page .opening-poster-bottom{padding:7px 0}
+.palace-front-page .opening-poster-top span:last-child{font-size:1.25em;letter-spacing:.18em}
+.palace-front-page .opening-photo-frame{position:relative;padding:5px;background:#21150f;border-radius:3px}
+.palace-front-page .opening-photo-frame img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.palace-front-page .opening-card-suit{position:absolute;right:8px;bottom:8px;display:grid;place-items:center;width:clamp(32px,5vw,68px);aspect-ratio:1;background:#fff4df;color:#a53121;border:2px solid #25120c;transform:rotate(-9deg);font-size:clamp(21px,3.5vw,46px);line-height:1;box-shadow:4px 4px 0 #25120c}
+.palace-front-page .palace-opening a:focus-visible{outline:3px solid #a9dafa!important;outline-offset:3px}
+.palace-front-page .home-lobby:focus{outline:none}
+.palace-front-page .home-lobby{scroll-margin-top:80px}
+.palace-front-page .home-skipbar{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin:0 0 28px;padding:0 0 1rem;border-bottom:1px solid #ddc9bd}
+.palace-front-page .home-skipbar a{color:inherit;text-decoration:underline;text-underline-offset:.21em;font-weight:750}
+@media(max-width:760px){.palace-front-page .opening-shell{width:calc(100% - 34px);min-height:calc(100svh - 62px)}.palace-front-page .opening-grid{grid-template-columns:minmax(0,1fr);gap:18px}.palace-front-page .opening-copy h1{font-size:clamp(4.4rem,15vw,7.2rem)}.palace-front-page .opening-poster{max-width:450px}.palace-front-page .opening-mast,.palace-front-page .opening-footer{letter-spacing:.065em}}
+@media(max-width:380px){.palace-front-page .opening-shell{width:calc(100% - 28px)}.palace-front-page .opening-poster-bottom{font-size:.58rem}.palace-front-page .opening-footer{font-size:.62rem}}
+
+/* Issue 002: launch edition. */
+.palace-front-page .palace-opening[data-palace-campaign="live"]{background-color:#101c2a}
+.palace-front-page [data-palace-campaign="live"] :is(.opening-button,.opening-poster,.opening-status span){background:#efcb5b}
+.palace-front-page [data-palace-campaign="live"] :is(.opening-status,.opening-copy h1 span,.opening-footer a span,.opening-mast a span){color:#f5d875}
+.palace-front-page [data-palace-campaign="live"] .opening-poster{box-shadow:9px 9px 0 #394d63}
+.palace-front-page [data-palace-campaign="live"] :is(.opening-mast,.opening-footer){border-color:#657790}
+.palace-front-page [data-palace-campaign="live"] .opening-poster-top span:last-child{letter-spacing:.09em}

@@ -1,5 +1,49 @@
 [
   {
+    "id": "palace-first-release",
+    "slug": "palace-first-release",
+    "title": "Palace Is Our First Release. Let’s Deal.",
+    "description": "Four of Hearts Interactive has submitted its first product to Google Play. We’re aiming for December 7, possibly sooner.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "productIds": [
+      "palace"
+    ],
+    "tags": [
+      "development",
+      "games",
+      "card-table"
+    ],
+    "status": "published",
+    "date": "2026-11-30",
+    "language": "en",
+    "featured": true,
+    "image": "assets/card-room-20261029/palace-table-tablet-c53901fdb784.png",
+    "imageAlt": "A Palace game in progress on a royal-blue table, with the draw pile and both players’ cards visible.",
+    "media": {
+      "kind": "development-capture",
+      "width": 1280,
+      "height": 800,
+      "label": "Palace development capture",
+      "caption": "An actual hand of Palace from a development build.",
+      "evidence": "Existing Palace tablet development capture in the Four of Hearts website."
+    },
+    "intro": [
+      "Four of Hearts Interactive started with a card game. Now that card game is about to become our first product release. We’ve submitted Palace for public release on Google Play in 173 countries and regions. Around here, hitting that button was a pretty big moment. We even stopped arguing about house rules for a minute.",
+      "We’re aiming for December 7, and we’ll launch sooner if approval comes through early. Google Play is still reviewing the build, so that’s our target, not a date we can guarantee.",
+      "What makes this exciting is that Palace is the first game out of the studio, and the next ones are close behind. We’ve spent a lot of time getting these games ready for other people’s tables. Now we’re about to start finding out what happens when they get there.",
+      "While we wait, pull up a chair and play Palace in your browser. One deal, unlimited tries. We can get you a seat. We can’t get you a better hand."
+    ],
+    "body": [],
+    "inlineLinks": [
+      {
+        "text": "play Palace in your browser",
+        "href": "https://4ohi.com/palace-play.html"
+      }
+    ],
+    "publishedAt": "2026-12-01T01:42:36.189Z"
+  },
+  {
     "id": "google-found-the-card-table",
     "slug": "google-found-the-card-table",
     "title": "Google Found the Card Table",
@@ -18,7 +62,7 @@
     "status": "published",
     "date": "2026-11-30",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/google-found-the-card-table-29696357852b.png",
     "imageAlt": "A black cat peers into a warmly lit shop window displaying heart and spade cards and a chess knight.",
     "media": {

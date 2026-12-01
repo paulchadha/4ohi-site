@@ -1,3 +1,4 @@
+import { palaceOpening } from "./palace-home-campaign.mjs";
 import { bobbyHero } from "./bobby-protector-content.mjs";
 import { newsCardImage } from "./news-visuals.mjs";
 import { productVoice } from "./product-voice.mjs";
@@ -59,12 +60,12 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
   const games=Object.values(groups).flat();
   const picks=["reel-fun","gildenspire","sling-nouveau","chess","cribbage","princess-land"].map(key=>games.find(game=>game.key===key)).filter(Boolean);
   const dispatch=news.find(item=>item.slug==="palace-first-release");
-  return `<section class="home-deal" aria-labelledby="home-deal-title">
+  const evergreen = `<section class="home-deal" aria-labelledby="home-deal-title">
     <div class="home-frame home-deal-grid">
       <div class="home-deal-copy"><p class="home-kicker">FOUR OF HEARTS INTERACTIVE <span aria-hidden="true">/</span> SOUTH DAKOTA</p>
-      <p class="home-status">FIRST PRODUCT RELEASE · IN GOOGLE PLAY REVIEW</p>
-      <h1 id="home-deal-title">Palace.<br><em>Our first release.</em></h1>
-      <p class="home-intro">Four of Hearts started at a card table. Now our first game is headed to Google Play. We’re aiming for December 7, possibly sooner, pending Google’s approval.</p>
+      <p class="home-status">THE FOUR OF HEARTS CARD TABLE</p>
+      <h1 id="home-deal-title">Palace.<br><em>Pull up a chair.</em></h1>
+      <p class="home-intro">Four of Hearts started at a card table. Play the original game in your browser or explore the rest of the studio.</p>
       <div class="home-deal-actions"><a class="home-main-button" href="palace-play.html">Try Palace in your browser <span aria-hidden="true">↗</span></a><a class="home-plain" href="${dispatch?articleFile(dispatch.slug):'palace.html'}">${dispatch?'Read the milestone':'Meet Palace'} <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure class="home-deal-art"><img src="assets/card-room-20261029/palace-table-tablet-c53901fdb784.png" alt="A Palace game in progress on a royal-blue table, with the draw pile and both players’ cards visible." width="1280" height="800" fetchpriority="high"><figcaption><span>4OH / 01</span><span>PALACE • DEVELOPMENT CAPTURE</span></figcaption></figure>
@@ -74,7 +75,11 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
       <nav aria-label="More from the card table"><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a></nav>
     </div>
   </section>
-  <div class="home-lobby">
+`;
+  const opening=palaceOpening(dispatch?articleFile(dispatch.slug):'palace.html');
+  return `${opening || evergreen}
+  <div class="home-lobby" id="studio-home" tabindex="-1">
+    ${opening?`<nav class="home-skipbar home-frame" aria-label="Studio shortcuts"><a href="palace.html">Meet Palace</a><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a><a href="lifestyle-apps.html">Lifestyle apps</a></nav>`:''}
     <section class="home-shelf home-frame" aria-labelledby="home-shelf-title">
       <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">Pick your kind of trouble.</h2><p>Palace is first out the door. Here’s what else we’ve been building. The fish and dragons remain in separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
       <div class="production-card-grid home-picks">${picks.map(productCard).join("")}</div>
