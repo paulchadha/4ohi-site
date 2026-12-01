@@ -18,15 +18,15 @@
     "date": "2026-11-30",
     "language": "en",
     "featured": true,
-    "image": "assets/card-room-20261029/palace-table-tablet-c53901fdb784.png",
-    "imageAlt": "A Palace game in progress on a royal-blue table, with the draw pile and both players’ cards visible.",
+    "image": "assets/palace-news/palace-google-play-leaderboard.jpg",
+    "imageAlt": "Palace Android ranked leaderboard showing the Global Top 25 and top player.",
     "media": {
       "kind": "development-capture",
-      "width": 1280,
-      "height": 800,
-      "label": "Palace development capture",
-      "caption": "An actual hand of Palace from a development build.",
-      "evidence": "Existing Palace tablet development capture in the Four of Hearts website."
+      "width": 1920,
+      "height": 1080,
+      "label": "Google Play screenshot",
+      "caption": "The Global Top 25 leaderboard in Palace for Android.",
+      "evidence": "Palace Android Google Play listing screenshot supplied by Four of Hearts."
     },
     "intro": [
       "Four of Hearts Interactive started with a card game. Now that card game is about to become our first product release. We’ve submitted Palace for public release on Google Play in 173 countries and regions. Around here, hitting that button was a pretty big moment. We even stopped arguing about house rules for a minute.",
