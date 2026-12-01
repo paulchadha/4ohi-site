@@ -1,0 +1,85 @@
+/* Light standings theme for the public boards only. */
+body[data-studio-polish="board"] #main {
+  --rank-ink:#142953; --rank-copy:#424e67; --rank-rose:#93264e;
+  --rank-paper:#fff8ee; --rank-card:#fffdfa; --rank-line:#dfccd4;
+  --rank-blue:#2445a0; --rank-blue-line:#a6b6d9;
+  --rank-first:#fff0cc; --rank-second:#eaf0fc; --rank-third:#fae8e5;
+  color-scheme:light;
+  background:var(--rank-paper);
+}
+body[data-studio-polish="board"] #main :is(.game-boards,.palace-board-scene){
+  --board-ink:var(--rank-ink); --board-gold:var(--rank-rose);
+  background:radial-gradient(ellipse at 86% 0,#facfdf 0%,transparent 56%) top/100% 33rem no-repeat,
+    radial-gradient(ellipse at 8% 0,#e8e3ff 0%,transparent 64%) top/100% 32rem no-repeat,var(--rank-paper);
+  color:var(--rank-ink);
+  padding-block:clamp(1.05rem,3vw,2.85rem) clamp(2.5rem,6vw,5rem);
+  font-family:inherit;
+}
+body[data-studio-polish="board"] #main :is(.suite-board-intro,.palace-board-heading,.suite-board-title,.chess-board-heading) h1{
+  font-family:inherit; font-size:clamp(2.35rem,6vw,4.85rem); font-weight:850; line-height:1.02;
+  letter-spacing:-.065em; color:var(--rank-ink); overflow-wrap:anywhere;
+}
+body[data-studio-polish="board"] #main .suite-board-intro h1 em{color:var(--rank-rose)}
+body[data-studio-polish="board"] #main .suite-board-intro{padding-bottom:clamp(.6rem,2.2vw,1.6rem)}
+body[data-studio-polish="board"] #main .palace-board-heading{text-align:left;padding-top:.8rem}
+body[data-studio-polish="board"] #main .palace-board-heading p{
+  font-family:inherit; font-size:.76rem; font-weight:800;
+  letter-spacing:.15em; color:var(--rank-rose); margin-bottom:.7rem;
+}
+body[data-studio-polish="board"] #main :is(.suite-board-title,.chess-board-heading) img{
+  border-color:var(--rank-line); box-shadow:0 4px 15px #1b315321;
+}
+body[data-studio-polish="board"] #main :is(.suite-board-intro>p:last-of-type,.suite-board-title div>p:last-child,.chess-board-heading p:last-child,.palace-board-heading>span,
+.suite-board-card p,.suite-board-card [data-suite-availability],.chess-hub-card span,.suite-palace-link p,.suite-board-privacy,
+.suite-board-global>header>span,.suite-board-global>footer p:last-child,.suite-board-policy,.suite-board-champion>span:last-child,.suite-board-private p:not(.suite-board-eyebrow),
+.chess-board-tools p,.chess-board-tools label,.chess-board-status,.chess-board-footer time,.chess-board-footer p:last-child,.chess-board-notes p,.chess-board-noscript,.chess-board td small,
+.palace-board-footer p:last-child,.palace-board-policy,.palace-points-intro,.palace-points-table thead th,.palace-points-note,.palace-points-table tbody .palace-points-na){
+  color:var(--rank-copy);
+}
+body[data-studio-polish="board"] #main :is(.suite-board-card,.suite-board-panel,.palace-board-panel,.suite-palace-link,.chess-board-notes section,.palace-board-noscript){
+  background:var(--rank-card); border:1px solid var(--rank-line); border-radius:16px;
+  box-shadow:0 10px 28px #26355b0b; color:var(--rank-ink);
+}
+body[data-studio-polish="board"] #main :is(.suite-board-card h2,.suite-palace-link h2,.suite-board-panel h2,.palace-board-panel h2,.chess-board-notes h2){
+  color:var(--rank-ink);font-family:inherit;letter-spacing:-.025em;
+}
+body[data-studio-polish="board"] #main .suite-board-card:hover{border-color:var(--rank-blue)}
+body[data-studio-polish="board"] #main .chess-hub-card>img{background:#e9eefa}
+body[data-studio-polish="board"] #main .chess-hub-card strong {color:var(--rank-blue)}
+body[data-studio-polish="board"] #main :is(.suite-palace-link,.suite-board-private,.palace-board-champion,.suite-board-champion){background:#fff1ee}
+body[data-studio-polish="board"] #main .chess-board-notes section{padding:1.15rem}
+body[data-studio-polish="board"] #main :is(.suite-board-card strong,.suite-palace-link a,.suite-board-private a,.chess-board-links a,.chess-board-notes a,.chess-board-noscript a,.palace-board-back){
+  color:var(--rank-blue); text-underline-offset:.2em;
+}
+body[data-studio-polish="board"] #main .suite-board-back{color:var(--rank-blue)!important}
+body[data-studio-polish="board"] #main :is(.suite-board-tabs a,.game-boards button,.palace-board-footer button,.chess-board-tools select){
+  background:#f1f4ff; color:var(--rank-blue); border:1px solid var(--rank-blue-line);border-radius:9px;
+}
+body[data-studio-polish="board"] #main :is(.suite-board-tabs a:hover,.game-boards button:not(:disabled):hover,.palace-board-footer button:not(:disabled):hover){background:#e4ebff}
+body[data-studio-polish="board"] #main .suite-board-tabs a[aria-current=page]{background:var(--rank-blue);border-color:var(--rank-blue);color:#fff}
+body[data-studio-polish="board"] #main :is(.suite-board-hub-tools,.suite-board-global>header,.suite-board-global>footer,.suite-board-champion h2,
+.chess-board-tools,.chess-board-footer,.palace-board-panel-heading,.palace-board-panel-heading>span,.palace-board-footer,.palace-board-champion h2,.palace-points-note){
+  border-color:var(--rank-line);
+}
+body[data-studio-polish="board"] #main :is(.palace-board-panel-heading,.suite-board-global>header,.chess-board-tools){background:#fbf1f5}
+body[data-studio-polish="board"] #main .palace-board-panel-heading{justify-content:space-between;padding-inline:clamp(.85rem,2vw,1.5rem)}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.palace-board-table-wrap,.chess-board-table-wrap){scrollbar-color:#929fbd var(--rank-card)}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap table,.palace-board-table,.chess-board table){color:var(--rank-ink)}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap th,.palace-board-table th,.chess-board th){background:var(--rank-card);color:var(--rank-ink);border-color:var(--rank-line)}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap td,.palace-board-table td,.chess-board td){background:#f5f1f7;color:var(--rank-ink);border-color:#e1d7e4}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.palace-board-table,.chess-board) tbody tr:nth-child(1) td{background:var(--rank-first);border-color:#d6b97b}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.palace-board-table,.chess-board) tbody tr:nth-child(2) td{background:var(--rank-second);border-color:#c6d0e5}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.palace-board-table,.chess-board) tbody tr:nth-child(3) td{background:var(--rank-third);border-color:#e1c6c8}
+body[data-studio-polish="board"] #main :is(.palace-board-champion-score,.suite-board-champion strong,.suite-board-crown,.palace-points-kicker){color:var(--rank-rose)}
+body[data-studio-polish="board"] #main .palace-points-table tbody :is(th,td){background:#f4eff8;color:var(--rank-ink);border-color:var(--rank-line)}
+body[data-studio-polish="board"] #main .palace-points-table tbody .palace-points-win{color:#813954}
+body[data-studio-polish="board"] #main :is(.game-boards[data-state=error] .suite-board-status,.game-boards[data-state=stale] .suite-board-status,.chess-board[data-state=stale] .chess-board-status,.chess-board[data-state=error] .chess-board-status,.palace-board-status[data-state=error],.palace-board-status[data-state=stale]){
+  color:#723417;background:#fff0d6;
+}
+body[data-studio-polish="board"] #main .game-boards[data-state=unavailable] .suite-board-status{color:var(--rank-copy);background:#f2f4fa;min-height:10rem}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.chess-board-table-wrap,.palace-board-table-wrap):focus-visible{outline:3px solid #2c60bc;outline-offset:-3px}
+@media(max-width:540px){
+  body[data-studio-polish="board"] #main :is(.suite-board-intro,.palace-board-heading,.suite-board-title,.chess-board-heading) h1{font-size:clamp(1.95rem,9.2vw,3rem)}
+  body[data-studio-polish="board"] #main .suite-board-card>img{background-color:#e9eefa}
+  body[data-studio-polish="board"] #main :is(.suite-board-card,.suite-board-panel,.palace-board-panel){border-radius:12px}
+}

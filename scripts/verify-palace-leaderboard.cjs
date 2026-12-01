@@ -118,7 +118,7 @@ const mime=file=>({'.html':'text/html','.mjs':'text/javascript','.js':'text/java
       await p.waitForFunction(()=>document.querySelector('[data-board-status]').dataset.state==='error');assert.equal(await p.locator('[data-board-rows] tr').count(),0);assert.doesNotMatch(await p.locator('.palace-board-scene').textContent(),/private@example|No ranked players yet/);
       results.push({test:name,passed:true});await p.close();
     }
-    const nav=await context.newPage();await nav.goto('https://4ohi.com/palace.html',{waitUntil:'domcontentloaded'});assert.equal(new URL(await nav.getByRole('link',{name:'Ranked leaderboard',exact:true}).getAttribute('href'),nav.url()).pathname,'/palace-leaderboard.html');await nav.close();
+    const nav=await context.newPage();await nav.goto('https://4ohi.com/palace.html',{waitUntil:'domcontentloaded'});assert.equal(new URL(await nav.getByRole('link',{name:'View the Palace leaderboard',exact:true}).getAttribute('href'),nav.url()).pathname,'/palace-leaderboard.html');await nav.close();
     results.push({test:'Palace page exposes the actual leaderboard route',passed:true});
     fs.writeFileSync(path.join(output,'results.json'),JSON.stringify({scope:live?'Live website browser QA with isolated API responses; no production records changed':'Local actual-source browser QA with isolated API responses; not live deployment evidence',api,results},null,2)+'\n');
     console.log(JSON.stringify({passed:results.length,failed:0,output,scope:'isolated browser responses'},null,2));
