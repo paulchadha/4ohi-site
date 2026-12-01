@@ -49,7 +49,10 @@ const write = (file, content) => {
     const main = /(?<=<main id="main">)[\s\S]*?(?=<\/main>)/;
     const media = /<link rel="stylesheet" href="assets\/palace-front-page\.css[^"]*">/;
     if (!main.test(old) || !main.test(bytes) || !media.test(old) || !media.test(bytes)) throw new Error("Expected homepage campaign shell");
-    bytes=old.replace(main, () => bytes.match(main)[0]).replace(media, () => bytes.match(media)[0]);
+    const opening=/<section class="palace-opening"\s[\s\S]*?<\/section>/;
+    // Active campaign switches do not change the part of the homepage beneath the opening.
+    const block=opening.test(old)&&opening.test(bytes)?opening:main;
+    bytes=old.replace(block, () => bytes.match(block)[0]).replace(media, () => bytes.match(media)[0]);
   }
   if(existsSync(target) && readFileSync(target,"utf8")===bytes)return;
   const temporary=`${target}.build-${process.pid}.tmp`;
