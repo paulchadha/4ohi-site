@@ -14,7 +14,7 @@ test('Palace campaign links to the proper release destination without trapping v
     const hero=home.match(/<section class="palace-opening"[\s\S]+?<\/section>/)?.[0];
     assert.ok(hero);
     assert.match(hero,/href="#studio-home">Enter the website/);
-    assert.match(hero,/href="palace-play.html">Play the browser demo/);
+    assert.match(hero,/href="palace-leaderboard.html">See the leaderboard/);
     if(campaign.phase==='pending'){
       assert.match(hero,/IN GOOGLE PLAY REVIEW/);
       assert.match(hero,/December 7/);

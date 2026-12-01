@@ -1,3 +1,4 @@
+import { retargetRetiredPalaceLinks } from "./rewrite-retired-palace.mjs";
 import { newsMediaInfo, newsVisual, workDateContext, developmentTimeline } from "./news-visuals.mjs";
 import { articleBody } from "./article-prose.mjs";
 import { withProductGallery } from "./carousel-content.mjs";
@@ -41,7 +42,7 @@ const locales = ["en", "fr", "es", "hi", "zh-Hans", "he", "ar", "en-CA"];
 
 const write = (file, content) => {
   if (homepageOnly && file !== "index.html") return;
-  const target=resolve(root,file); let bytes=`${(file.endsWith(".html") ? fingerprintMarkup(content) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
+  const target=resolve(root,file); let bytes=`${(file.endsWith(".html") ? fingerprintMarkup(retargetRetiredPalaceLinks(content)) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
   if (homepageOnly && existsSync(target)) {
     // Keep the shared shell intact for a campaign-only rollout.
     const old = readFileSync(target, "utf8");
@@ -81,7 +82,7 @@ const nav = (current) => {
   const group = (label, key) => `<section class="games-menu-section menu-${key}"><h2>${label}</h2><div>${productGroups[key].map(navItem).join("")}</div></section>`;
   const gamesMenu = `${group("Card & Board Games","card-games")}${group("Arcade, Defense & Adventure","arcade-adventure")}${group("Puzzle & Creative Play","puzzle-creative")}<a class="view-all-games" href="games.html">View All Games →</a><a class="view-all-games" href="leaderboards.html">Public leaderboards →</a>`;
   const appsMenu = appCatalog.map(navItem).join("");
-  return `<header class="site-header"><div class="shell nav-wrap"><a class="brand" href="index.html"${current === "home" ? ' aria-current="page"' : ""}><img class="brand-logo" src="assets/brand-mark-4oh.webp" alt="" width="76" height="58"><span class="brand-copy">Four of Hearts<small>Interactive</small></span><span class="sr-only">Four of Hearts Interactive home</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button><nav class="site-nav" id="primary-navigation" data-open="false" aria-label="Primary"><details class="games-menu"${current === "games" ? " data-current=true" : ""}><summary>Games <span aria-hidden="true">+</span></summary><div class="games-menu-panel">${gamesMenu}</div></details><details class="nav-lifestyle"${current === "lifestyle" ? " data-current=true" : ""}><summary>Lifestyle Apps</summary><div class="nav-lifestyle-panel">${appsMenu}<a href="lifestyle-apps.html"><strong>View Lifestyle Apps</strong></a></div></details><a href="news.html"${current === "news" ? ' aria-current="page"' : ""}>News</a><a href="about.html"${current === "about" ? ' aria-current="page"' : ""}>About</a><a href="support.html"${current === "support" ? ' aria-current="page"' : ""}>Support</a><a class="nav-play-palace" href="palace-play.html"${current === "play" ? ' aria-current="page"' : ""}>Play Palace</a>${accountNavigation()}</nav><div class="header-tools" aria-label="Site preferences"><label class="header-language"><span class="sr-only">Language</span><select data-locale aria-label="Language"></select></label><button class="header-settings" type="button" data-open-settings aria-label="Open settings">⚙</button></div></div></header>`;
+  return `<header class="site-header"><div class="shell nav-wrap"><a class="brand" href="index.html"${current === "home" ? ' aria-current="page"' : ""}><img class="brand-logo" src="assets/brand-mark-4oh.webp" alt="" width="76" height="58"><span class="brand-copy">Four of Hearts<small>Interactive</small></span><span class="sr-only">Four of Hearts Interactive home</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button><nav class="site-nav" id="primary-navigation" data-open="false" aria-label="Primary"><details class="games-menu"${current === "games" ? " data-current=true" : ""}><summary>Games <span aria-hidden="true">+</span></summary><div class="games-menu-panel">${gamesMenu}</div></details><details class="nav-lifestyle"${current === "lifestyle" ? " data-current=true" : ""}><summary>Lifestyle Apps</summary><div class="nav-lifestyle-panel">${appsMenu}<a href="lifestyle-apps.html"><strong>View Lifestyle Apps</strong></a></div></details><a href="news.html"${current === "news" ? ' aria-current="page"' : ""}>News</a><a href="about.html"${current === "about" ? ' aria-current="page"' : ""}>About</a><a href="support.html"${current === "support" ? ' aria-current="page"' : ""}>Support</a><a class="nav-play-palace" href="palace-leaderboard.html"${current === "palace-leaderboard" ? ' aria-current="page"' : ""}>Palace Leaderboard</a>${accountNavigation()}</nav><div class="header-tools" aria-label="Site preferences"><label class="header-language"><span class="sr-only">Language</span><select data-locale aria-label="Language"></select></label><button class="header-settings" type="button" data-open-settings aria-label="Open settings">⚙</button></div></div></header>`;
 };
 const globalDialogs = () => `
   <dialog class="site-dialog" data-settings-dialog aria-labelledby="settings-title">
@@ -121,7 +122,7 @@ const palaceDialogs = () => `
 
 const gameNav = (game, section) => {
   const links = game === "palace"
-    ? [["overview", "palace.html", "Overview"], ["rules", "palace-faq.html", "How to Play"], ["play", "palace-play.html", "Play Palace"], ["news", "news.html?tag=palace", "Palace News"]]
+    ? [["overview", "palace.html", "Overview"], ["rules", "palace-faq.html", "How to Play"], ["leaderboard", "palace-leaderboard.html", "Leaderboard"], ["news", "news.html?tag=palace", "Palace News"]]
     : [["overview", "games/thumb-command/", "Overview"], ["mission", "games/thumb-command/#mission", "Mission"], ["gameplay", "games/thumb-command/#gameplay", "Gameplay"], ["cities", "games/thumb-command/#cities", "City Campaign"], ["gallery", "games/thumb-command/#gallery", "Gallery"], ["news", "news.html?tag=thumb-command", "News"]];
   return `<nav class="game-subnav" aria-label="${game === "palace" ? "Palace" : "Thumb Command"}">
     <div class="shell"><strong>${game === "palace" ? "Palace" : "Thumb Command"}</strong>
@@ -271,8 +272,8 @@ write("index.html", page({
   path: "/",
   current: "home",
   bodyClass: "company-home palace-front-page",
-  image: "assets/card-room-20261029/palace-table-tablet-c53901fdb784.png",
-  imageAlt: "A Palace game in progress on a royal-blue table, with the draw pile and both players’ cards visible.",
+  image: "assets/palace-news/palace-google-play-leaderboard.jpg",
+  imageAlt: "Palace Android screenshot of the Global Top 25 ranked leaderboard",
   jsonLd: { "@context":"https://schema.org", "@type":"Organization", name:company, alternateName:"4OH", slogan:"Independent software. Built with a point of view.", url:siteUrl + "/", logo:siteUrl + "/assets/brand-mark-4oh.webp", email:"support@4ohi.com", description:"An independent South Dakota software studio creating original games, practical software solutions, and custom applications." },
   script: '<link rel="stylesheet" href="assets/palace-front-page.css">',
   content: homepage({ groups:productGroups, apps:appCatalog, news, articleFile, formatDate })
@@ -280,13 +281,8 @@ write("index.html", page({
 
 if (homepageOnly) process.exit(0);
 
-write("palace-play.html", page({
-  title: "Play Palace | One Fixed Deal, Unlimited Attempts | Four of Hearts Interactive",
-  description: "Play the complete fixed Palace demo with the real Four of Hearts rules, one local opponent, and unlimited attempts at the same deal.",
-  path: "/palace-play.html", current: "play", image: "assets/icon-palace-4hearts.webp", imageAlt: "Palace castle and card-game artwork", bodyClass: "palace-play-page palace-web-page",
-  script: '<link rel="stylesheet" href="assets/palace-web.css"><script type="module" src="assets/palace-web.js"></script>',
-  content: `${gameNav("palace", "play")}${palaceTableTools()}<h1 class="sr-only">Play one complete game of Palace</h1><section class="palace-web-shell" aria-label="Palace browser game"><div class="palace-demo-recovery"><p>One fixed deal. As many attempts as you like.</p><button type="button" data-restart-demo>Restart this demo</button><small data-palace-notice role="status" aria-live="polite"></small></div><div id="palace-web-game" class="palace-web-game" tabindex="-1" aria-busy="true"><p class="palace-web-loading" role="status">Preparing the Palace table…</p></div><noscript><div class="notice">JavaScript is required for the complete Palace browser game. The full rules remain available on the Palace page.</div></noscript></section>`
-}));write("palace-story.html", page({
+write("palace-play.html", `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Palace leaderboard | Four of Hearts Interactive</title><link rel="canonical" href="https://4ohi.com/palace-leaderboard.html"><meta http-equiv="refresh" content="0; url=palace-leaderboard.html"></head><body><main><h1>Palace leaderboard</h1><p>The browser demo has been retired. <a href="palace-leaderboard.html">See the ranked standings</a>.</p></main></body></html>`);
+write("palace-story.html", page({
   title: "Palace: Fact, Folklore & Legend | Four of Hearts",
   description: "Explore what is documented about Palace, what players pass along, and the clearly labeled legends that travel with the game.",
   path: "/palace-story.html", current: "palace", image: "assets/icon-palace-4hearts.webp", imageAlt: "Palace castle artwork",
@@ -452,15 +448,15 @@ for(const game of WEB_GAMES)write(game.route,page({title:game.name+" Leaderboard
 
 write("play.html", page({
   title: "Quick Play | Four of Hearts Interactive",
-  description: "Play a complete local game of Palace and explore the Four of Hearts card apps.",
+  description: "See the Palace ranked standings and explore the Four of Hearts card apps.",
   path: "/play.html",
   current: "play",
   content: `
-    ${pageHero("Quick Play", "Choose your table.", "Play a complete local game of Palace, or explore the rules and real app visuals for the rest of the card table.")}
+    ${pageHero("Quick Play", "Choose your table.", "See the Palace ranked standings or explore the rules and app visuals for the rest of the card table.")}
     <section class="section"><div class="shell">
       <div class="featured-news panel">
         <div class="news-art"><img src="assets/icon-palace-4hearts.webp" alt="Palace castle artwork" width="512" height="512"></div>
-        <div class="news-body"><span class="alpha-badge">Complete browser game</span><h2>${gameToken("gameName", "Palace")}</h2><p>Clear all three layers through legal play, matching, pickup, special-card awareness, and one final hidden reveal.</p><a class="button" href="palace-play.html">${gameMessage("playGame", "Play Palace")}</a></div>
+        <div class="news-body"><span class="alpha-badge">Ranked standings</span><h2>${gameToken("gameName", "Palace")}</h2><p>Follow the ranked standings and see who’s setting the pace at the Palace table.</p><a class="button" href="palace-leaderboard.html">See the leaderboard</a></div>
       </div>
       <div class="game-grid">
         <article class="panel game-tile hearts"><img src="assets/icon-hearts-4hearts.webp" alt="Hearts ruby artwork" width="512" height="512" loading="lazy"><div class="game-tile-content"><h3>Hearts</h3><a class="text-link" href="hearts-play.html">Follow suit</a></div></article>
@@ -530,7 +526,7 @@ write("terms.html", page({
   content: `
     ${pageHero("Internal Alpha", "Terms of Use", "Last technically reviewed July 25, 2026. These plain-language terms describe a testing-stage website and game family, not a public commercial release.")}
     <section class="section"><div class="narrow prose">
-      <h2>Current availability</h2><p>GildenSpire is in development with no public build or announced release date. Palace, Hearts, Spades, and Euchre are in internal testing. The Palace website includes one complete local browser game; it is not a public app-store release. The Hearts, Spades, and Euchre pages contain app visuals and rules, not playable online matches. Thumb Command, Bobby the Breadasaurus, and Evil Doom Boy are in development and are not publicly playable. Access may be limited, changed, interrupted, or withdrawn. None of these experiences involves gambling.</p>
+      <h2>Current availability</h2><p>GildenSpire is in development with no public build or announced release date. Palace, Hearts, Spades, and Euchre are in internal testing. The Palace website shows public ranked standings; Android availability is tracked separately. The Hearts, Spades, and Euchre pages contain app visuals and rules, not playable online matches. Thumb Command, Bobby the Breadasaurus, and Evil Doom Boy are in development and are not publicly playable. Access may be limited, changed, interrupted, or withdrawn. None of these experiences involves gambling.</p>
       <h2>Use the products responsibly</h2><p>Do not interfere with service, attempt unauthorized access, misuse reconnect or ranking behavior, reverse engineer where prohibited by law, harass other testers, or use the products for unlawful activity.</p>
       <h2>Testing information</h2><p>Feedback may be used to improve the games. Do not include confidential information, passwords, or third-party material you lack permission to share.</p>
       <h2>No promise of release</h2><p>Features, rules, visual design, rankings, data behavior, and availability may change. Participation in testing does not guarantee a future download, account, entitlement, purchase, or permanent record.</p>
@@ -563,7 +559,7 @@ write("palace-faq.html", page({
       {"@type":"Question","name":"Is Palace also called Shed?","acceptedAnswer":{"@type":"Answer","text":"Palace belongs to a wider shedding-game family with many table names, including Shed, Karma, China Hand, and an uncensored traditional adult name."}}
     ]
   },
-  content: `${gameNav("palace", "rules")}${pageHero("Rules · strategy · table names", "How to play Palace.", "Match the rank or play higher. If you cannot, pick up. Power cards bend the rules; three levels make the ending unforgettable.", '<div class="actions"><a class="button" href="palace-play.html">Learn by playing</a><a class="button secondary" href="#faq">Read the FAQ</a></div>')}
+  content: `${gameNav("palace", "rules")}${pageHero("Rules · strategy · table names", "How to play Palace.", "Match the rank or play higher. If you cannot, pick up. Power cards bend the rules; three levels make the ending unforgettable.", '<div class="actions"><a class="button" href="palace-leaderboard.html">View the leaderboard</a><a class="button secondary" href="#faq">Read the FAQ</a></div>')}
     <section class="section"><div class="narrow prose"><h2>Palace in one minute</h2><ol><li>Play the same rank as the top card or a higher rank.</li><li>If you cannot make a legal play, pick up the pile.</li><li>Use the Four of Hearts power cards: 2 resets, 7 requires lower, 8 is transparent, and 10 burns.</li><li>Clear your hand, then your visible face-up cards, then the hidden face-down finale.</li></ol><h2>Simple strategy</h2><p>Save flexibility for the end. Low cards can become traps; a 2 escapes almost anything; a 10 clears danger; and the cards everyone can see tell rivals how your finish may unfold.</p></div></section>
     <section class="section navy" id="faq"><div class="narrow prose"><h2>Frequently asked questions</h2><h3>Is Palace a shedding game?</h3><p>Yes. The goal is to shed every card across three levels before the other players.</p><h3>Is Palace also called Shed?</h3><p>Palace is part of a folk game family with names that vary by table and region. Shed, Karma, and China Hand appear in published rules references. House rules also vary.</p><h3>Are these the only traditional power-card rules?</h3><p>No. This site teaches the clear Four of Hearts rule set. Other tables may assign different powers or use different ranks.</p><h3>How many people can play?</h3><p>Palace is commonly taught as a small-group card game. Exact setup and deck use can vary by the number of players and local rules.</p><p><a class="text-link" href="https://www.pagat.com/beating/shithead.html" rel="noopener noreferrer">Read the Pagat rules and history notes</a></p></div></section>`
 }));
@@ -601,7 +597,7 @@ const routeAliases = {
   "lifestyle-apps/whomly/index.html": "../../whomly.html",
   "lifestyle-apps/sovinto/index.html": "../../sovinto.html",
   "lifestyle-apps/sleep-amigo/index.html": "../../sleep-amigo.html",
-  "play/index.html": "../palace-play.html",
+  "play/index.html": "../palace-leaderboard.html",
   "news/index.html": "../news.html",
   "about/index.html": "../about.html",
   "support/index.html": "../support.html",
@@ -624,7 +620,7 @@ Object.entries(routeAliases).forEach(([file, target]) => {
 const sitemapFiles = [
   "chess.html", "cribbage.html", "chess-leaderboard.html",
   "leaderboards.html", ...WEB_GAMES.map(game => game.route),
-  "index.html", "gloze.html", "reel-fun.html", "press-ahead.html", "gildenspire.html", "booyang-city.html", "funky-town.html", "palace.html", "palace-play.html", "palace-leaderboard.html", "palace-story.html", "thumb-command.html", "solitaire.html", "war.html", "gin-rummy.html", "bobby-the-breadasaurus.html", "games/evil-doom-boy/index.html", "heartstack-unicorn-blast.html", "princess-land-adventures.html", "unicorn-land-adventures.html", "lifestyle-apps.html", "whomly.html", "sleep-amigo.html", "sovinto.html", "news.html",
+  "index.html", "gloze.html", "reel-fun.html", "press-ahead.html", "gildenspire.html", "booyang-city.html", "funky-town.html", "palace.html", "palace-leaderboard.html", "palace-story.html", "thumb-command.html", "solitaire.html", "war.html", "gin-rummy.html", "bobby-the-breadasaurus.html", "games/evil-doom-boy/index.html", "heartstack-unicorn-blast.html", "princess-land-adventures.html", "unicorn-land-adventures.html", "lifestyle-apps.html", "whomly.html", "sleep-amigo.html", "sovinto.html", "news.html",
   ...news.map((item) => articleFile(item.slug)),
   "sling-nouveau.html", "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.map(productArchive),
   "games.html", "play.html", "hearts-play.html", "spades-play.html", "euchre-play.html",

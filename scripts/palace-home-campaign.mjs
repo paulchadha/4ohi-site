@@ -15,10 +15,10 @@ export const palaceOpening = (dispatchHref) => {
     + '<h1 id="palace-opening-title">Palace<span>.</span></h1>'
     + '<p class="opening-headline">'+(live?'The table is open.':'Our first release.')+'</p>'
     + '<p class="opening-detail">'+(live?'Four of Hearts started at the card table. Now you can take Palace with you.': 'Four of Hearts started at a card table. Now that game is headed to Google Play. We’re aiming for December 7, possibly sooner, pending approval.')+'</p>'
-    + '<div class="opening-actions"><a class="opening-button" href="'+(live?storeUrl:dispatchHref)+'">'+(live?'Get Palace on Google Play':'Read the announcement')+' <span aria-hidden="true">↗</span></a><a class="opening-text-link" href="palace-play.html">Play the browser demo <span aria-hidden="true">↗</span></a></div>'
+    + '<div class="opening-actions"><a class="opening-button" href="'+(live?storeUrl:dispatchHref)+'">'+(live?'Get Palace on Google Play':'Read the announcement')+' <span aria-hidden="true">↗</span></a><a class="opening-text-link" href="palace-leaderboard.html">See the leaderboard <span aria-hidden="true">↗</span></a></div>'
     + '</div><div class="opening-poster"><div class="opening-poster-top"><span>'+(live?'002 / LAUNCH EDITION':'001 / PALACE')+'</span><span aria-hidden="true">♠ ♥ ♣ ♦</span></div>'
-    + '<div class="opening-photo-frame"><img src="assets/card-room-20261029/palace-table-tablet-c53901fdb784.png" width="1280" height="800" alt="A hand of Palace in progress on the royal-blue table" fetchpriority="high"><span class="opening-card-suit" aria-hidden="true">♥</span></div>'
-    + '<div class="opening-poster-bottom"><span>THE CARD TABLE</span><span>DEVELOPMENT CAPTURE</span></div></div></div>'
+    + '<div class="opening-photo-frame"><img src="assets/palace-news/palace-google-play-leaderboard.jpg" width="1920" height="1080" alt="Palace Android screenshot of the Global Top 25 ranked leaderboard" fetchpriority="high"><span class="opening-card-suit" aria-hidden="true">♥</span></div>'
+    + '<div class="opening-poster-bottom"><span>GLOBAL TOP 25</span><span>GOOGLE PLAY SCREENSHOT</span></div></div></div>'
     + '<div class="opening-footer"><span>INDEPENDENT STUDIO / SOUTH DAKOTA</span><a href="#studio-home">Enter the website <span aria-hidden="true">↓</span></a></div>'
     + '</div></section>';
 };

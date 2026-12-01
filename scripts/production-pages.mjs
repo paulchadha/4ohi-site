@@ -65,10 +65,10 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
       <div class="home-deal-copy"><p class="home-kicker">FOUR OF HEARTS INTERACTIVE <span aria-hidden="true">/</span> SOUTH DAKOTA</p>
       <p class="home-status">THE FOUR OF HEARTS CARD TABLE</p>
       <h1 id="home-deal-title">Palace.<br><em>Pull up a chair.</em></h1>
-      <p class="home-intro">Four of Hearts started at a card table. Play the original game in your browser or explore the rest of the studio.</p>
-      <div class="home-deal-actions"><a class="home-main-button" href="palace-play.html">Try Palace in your browser <span aria-hidden="true">↗</span></a><a class="home-plain" href="${dispatch?articleFile(dispatch.slug):'palace.html'}">${dispatch?'Read the milestone':'Meet Palace'} <span aria-hidden="true">↗</span></a></div>
+      <p class="home-intro">Four of Hearts started at a card table. Follow the ranked standings or explore the rest of the studio.</p>
+      <div class="home-deal-actions"><a class="home-main-button" href="palace-leaderboard.html">See the leaderboard <span aria-hidden="true">↗</span></a><a class="home-plain" href="${dispatch?articleFile(dispatch.slug):'palace.html'}">${dispatch?'Read the milestone':'Meet Palace'} <span aria-hidden="true">↗</span></a></div>
       </div>
-      <figure class="home-deal-art"><img src="assets/card-room-20261029/palace-table-tablet-c53901fdb784.png" alt="A Palace game in progress on a royal-blue table, with the draw pile and both players’ cards visible." width="1280" height="800" fetchpriority="high"><figcaption><span>4OH / 01</span><span>PALACE • DEVELOPMENT CAPTURE</span></figcaption></figure>
+      <figure class="home-deal-art"><img src="assets/palace-news/palace-google-play-leaderboard.jpg" alt="Palace Android screenshot of the Global Top 25 ranked leaderboard" width="1920" height="1080" fetchpriority="high"><figcaption><span>4OH / 01</span><span>PALACE • GOOGLE PLAY SCREENSHOT</span></figcaption></figure>
     </div>
     <div class="home-frame home-table-bar">
       <p><span aria-hidden="true">♥</span> Good games. Better company.</p>

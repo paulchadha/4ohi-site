@@ -8,3 +8,6 @@ exclude:
   - WEBSITE_INFORMATION_ARCHITECTURE.md
 
   - account-app
+
+  - assets/palace-web.js
+  - assets/palace-web
