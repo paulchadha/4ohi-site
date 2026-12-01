@@ -1,0 +1,27 @@
+/* Palace product page only. */
+.meet-palace{background:#fff7eb;color:#122858;padding-bottom:2.8rem}
+.meet-palace-hero{background:radial-gradient(ellipse at 89% 0%,#f6cada,transparent 55%),radial-gradient(ellipse at 76% 100%,#e5ddfc,transparent 40%),#fff5e3;padding:clamp(2rem,5.5vw,5.5rem) 0}
+.meet-palace-grid,.meet-palace-availability,.meet-palace-modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:clamp(1.3rem,4vw,4rem)}
+.meet-palace .meet-palace-kicker,.meet-palace .meet-palace-status{font:750 .82rem/1.4 "Courier New",monospace;color:#7b1d3e;letter-spacing:.07em;margin:0 0 .6rem}
+.meet-palace .meet-palace-status{display:inline-block;font-size:.73rem;background:#f9dfeb;border:1px solid #be748e;border-radius:99px;padding:.32rem .6rem;color:#56152b}
+.meet-palace h1{font:900 clamp(4.7rem,10vw,9rem)/.9 "Arial Black",Arial,sans-serif;letter-spacing:-.087em;color:#112961;margin:.3rem 0 .75rem}
+.meet-palace h1 span{color:#b72850}
+.meet-palace h2{font:700 clamp(1.8rem,4.1vw,3.3rem)/1.05 Georgia,serif;letter-spacing:-.037em;color:#122858;margin:.35rem 0 .75rem}
+.meet-palace h3{color:#122858;margin:.45rem 0}
+.meet-palace p:not(.meet-palace-kicker,.meet-palace-status,.meet-palace-line){line-height:1.55;color:#24345c;max-width:65ch}
+.meet-palace .meet-palace-line{color:#153b9e;font:italic 700 clamp(1.4rem,2.7vw,2.55rem)/1.1 Georgia,serif;margin:.25rem 0 .8rem}
+.meet-palace-actions{display:flex;gap:.65rem 1rem;align-items:center;flex-wrap:wrap}
+.meet-palace .meet-palace-actions .button{background:#123aa5;color:#fff;border:1px solid #123aa5}
+.meet-palace .meet-palace-link{color:#122858;font-weight:800;text-decoration:underline;text-underline-offset:.25em}
+.meet-palace figure{margin:0;border:1px solid #526493;border-radius:13px;padding:.45rem;background:#fffdf7;box-shadow:4px 5px 0 #d5aabf}
+.meet-palace figure img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:8px}
+.meet-palace figcaption{color:#122858;font-weight:800;font-size:.84rem;padding:.38rem .2rem .15rem;display:flex;justify-content:space-between;gap:.65rem}
+.meet-palace figcaption span{color:#4f5875;font-weight:500;text-align:right}
+.meet-palace-availability{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);border-bottom:1px solid #c8b5bd;padding-top:2rem;padding-bottom:1.25rem}
+.meet-palace-section{padding-top:2rem;padding-bottom:1rem}
+.meet-palace-shots,.meet-palace-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.2rem}
+.meet-palace-rules{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:1rem}
+.meet-palace-rules>div{background:#fffdfa;border:1px solid #dbc9ce;border-radius:10px;padding:1rem}
+.meet-palace-rules>div span{font-weight:800;color:#94294c}
+.meet-palace-modes{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:740px){.meet-palace-grid,.meet-palace-availability,.meet-palace-shots,.meet-palace-rules,.meet-palace-modes{grid-template-columns:minmax(0,1fr)}.meet-palace h1{font-size:clamp(4.1rem,16vw,7rem)}}

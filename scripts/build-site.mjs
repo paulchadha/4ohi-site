@@ -1,3 +1,4 @@
+import { palaceProductPage, palaceProductAlt, palaceProductImage, palaceIsLive } from "./palace-product-page.mjs";
 import { retargetRetiredPalaceLinks } from "./rewrite-retired-palace.mjs";
 import { newsMediaInfo, newsVisual, workDateContext, developmentTimeline } from "./news-visuals.mjs";
 import { articleBody } from "./article-prose.mjs";
@@ -26,6 +27,7 @@ import { loadArticles, articleTypes, escapeHtml, newsListing, productJournal, pr
 
 const root = resolve(import.meta.dirname, "..");
 const homepageOnly = process.argv.includes("--homepage-only");
+const palaceOnly = process.argv.includes("--palace-only");
 const assetVersion = (assetPath) => {
   const clean = assetPath.split("?")[0];
   const disk = resolve(root, clean);
@@ -41,7 +43,7 @@ const company = "Four of Hearts Interactive, LLC";
 const locales = ["en", "fr", "es", "hi", "zh-Hans", "he", "ar", "en-CA"];
 
 const write = (file, content) => {
-  if (homepageOnly && file !== "index.html") return;
+  if ((homepageOnly && file !== "index.html") || (palaceOnly && file !== "palace.html")) return;
   const target=resolve(root,file); let bytes=`${(file.endsWith(".html") ? fingerprintMarkup(retargetRetiredPalaceLinks(content)) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
   if (homepageOnly && existsSync(target)) {
     // Keep the shared shell intact for a campaign-only rollout.
@@ -64,7 +66,7 @@ const articleFile = (slug) => `news-${slug}.html`;
 // Retired generated journal routes cannot leave a newly private draft on disk.
 const journalOutputPath = resolve(root,"content/journal-output-manifest.json");
 const journalOutputs = [...news.map(a => articleFile(a.slug)), "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.map(productArchive)];
-if (!homepageOnly && existsSync(journalOutputPath)) {
+if (!homepageOnly && !palaceOnly && existsSync(journalOutputPath)) {
   const previousOutputs = JSON.parse(readFileSync(journalOutputPath,"utf8"));
   for (const file of previousOutputs) {
     if (!/^news-[a-z0-9-]+\.html$/.test(file)) throw new Error("Invalid managed journal output path");
@@ -237,7 +239,7 @@ const page = ({ title, description, path, current, content, image, imageAlt, typ
   <a class="skip-link" href="#main">Skip to content</a>
   ${nav(current)}
   ${["palace", "play"].includes(current) ? `<div class="release-strip" data-release-strip role="timer"></div>` : ""}
-  <main id="main">${journalProduct ? withProductGallery(journalProduct,content) : content}${suiteBoardProduct ? leaderboardEntry(suiteBoardProduct) : ''}${journalProduct ? productJournal(journalProduct,news) : ""}</main>
+  <main id="main">${journalProduct && journalProduct.id !== "palace" ? withProductGallery(journalProduct,content) : content}${suiteBoardProduct ? leaderboardEntry(suiteBoardProduct) : ''}${journalProduct ? productJournal(journalProduct.id==="palace" ? {...journalProduct,availability:palaceIsLive?"Available on Google Play for Android; public ranked standings are available":"Android release submitted to Google Play for review; public ranked standings are available"} : journalProduct,news) : ""}</main>
   ${footer()}
   ${globalDialogs()}
 </body>
@@ -443,7 +445,9 @@ write("lifestyle-apps.html", page({
 write("whomly.html", whomlyPage({page,company,siteUrl,product:gameByKey.whomly}));
 write("sleep-amigo.html", sleepAmigoPage({page,company,siteUrl,product:gameByKey["sleep-amigo"]}));
 
-for(const [key,g] of Object.entries(cardGames)){write(cardRoute(key),page({title:g.title+" | Four of Hearts Interactive",description:g.intro,path:"/"+cardRoute(key),current:"games",bodyClass:"card-game-page",image:cardRoomMedia[key].phone.src,imageAlt:cardRoomMedia[key].phone.alt,content:cardGamePage(key)}));}
+write("palace.html",page({title:"Palace for Android | Four of Hearts Interactive",description:"Meet Palace, the first card game from Four of Hearts Interactive. See Android screenshots, read the rules and browse the public ranked standings.",path:"/palace.html",current:"games",bodyClass:"card-game-page",image:palaceProductImage,imageAlt:palaceProductAlt,script:'<link rel="stylesheet" href="assets/meet-palace.css">',content:palaceProductPage(cardGames.palace.steps)}));
+if(palaceOnly)process.exit(0);
+for(const [key,g] of Object.entries(cardGames)){if(key==="palace")continue;write(cardRoute(key),page({title:g.title+" | Four of Hearts Interactive",description:g.intro,path:"/"+cardRoute(key),current:"games",bodyClass:"card-game-page",image:cardRoomMedia[key].phone.src,imageAlt:cardRoomMedia[key].phone.alt,content:cardGamePage(key)}));}
 write("palace-leaderboard.html",page({title:"Palace Leaderboard | Four of Hearts Interactive",description:"The public Palace Global Top 25, current champion and fixed placement points for accepted ranked player-versus-player matches.",path:"/palace-leaderboard.html",current:"games",bodyClass:"palace-leaderboard-page",content:palaceLeaderboardPage(),script:`<script type="module" src="${assetVersion("assets/palace-leaderboard/client.mjs")}"></script>`}));
 write("chess-leaderboard.html",page({title:"Chess Top 25 | Four of Hearts Interactive",description:"Current public Chess ratings: separate Rapid, Blitz and Bullet Top 25 standings from eligible human-versus-human rated results.",path:"/chess-leaderboard.html",current:"games",bodyClass:"game-leaderboards-page",image:"assets/chess-cribbage/chess-tile-v2.webp",content:chessLeaderboardPage(),script:`<script type="module" src="${assetVersion("assets/chess-leaderboard/client.mjs")}"></script>`}));
 write("leaderboards.html",page({title:"Game Leaderboards | Four of Hearts Interactive",description:"Check public Top 25 standings and ranking availability for Chess, Bobby, Evil Doom Boy, Gin Rummy, Hearts, Sling Bling, Spades and Thumb Command.",path:"/leaderboards.html",current:"games",bodyClass:"game-leaderboards-page",content:leaderboardsHub(),script:`<script type="module" src="${assetVersion("assets/game-leaderboards/client.mjs")}"></script>`}));

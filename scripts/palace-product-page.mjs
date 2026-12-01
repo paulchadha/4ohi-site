@@ -1,0 +1,20 @@
+import { readFileSync } from 'node:fs';
+const campaign=JSON.parse(readFileSync(new URL('../content/palace-home-campaign.json', import.meta.url),'utf8'));
+export const palaceIsLive=campaign.phase==='live'||(campaign.phase==='off'&&Boolean(campaign.liveAt));
+export const palaceStoreUrl='https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules';
+const base='assets/palace-news/palace-google-play-';
+const shots=[
+ ['in-play','At the table','The Palace Android game in progress on the blue card table'],
+ ['set-cards','Set your reserve','The Palace Android screen for choosing the reserve cards'],
+ ['leaderboard','Global Top 25','The official Palace ranked leaderboard in the Android app'],
+];
+export const palaceProductImage=base+'in-play.jpg';
+export const palaceProductAlt=shots[0][2];
+const picture=(i, eager=false)=>{const [slug,label,alt]=shots[i];return '<figure><a href="'+base+slug+'.jpg" aria-label="Open full-size screenshot: '+label+'"><img width="1920" height="1080" src="'+base+slug+'.jpg" alt="'+alt+'" '+(eager?'fetchpriority="high"':'loading="lazy"')+'></a><figcaption>'+label+' <span>Google Play screenshot</span></figcaption></figure>';};
+export const palaceProductPage=(steps)=>'<article class="meet-palace">'
+ +'<header class="meet-palace-hero"><div class="production-shell meet-palace-grid"><div class="meet-palace-copy"><p class="meet-palace-kicker">FOUR OF HEARTS / FIRST RELEASE</p><p class="meet-palace-status">'+(palaceIsLive?'AVAILABLE ON GOOGLE PLAY':'ANDROID RELEASE / IN GOOGLE PLAY REVIEW')+'</p><h1>Palace<span>.</span></h1><p class="meet-palace-line">One table. Three layers.</p><p>Clear your hand and work through your reserve. Your last cards are face-down, so save a little confidence for the part where you have no idea what you’re doing.</p><div class="meet-palace-actions">'+(palaceIsLive?'<a class="button" href="'+palaceStoreUrl+'">Get Palace on Google Play</a>':'<a class="button" href="palace-leaderboard.html">View the Palace leaderboard</a>')+'<a class="meet-palace-link" href="#how-to-play">How to play Palace ↘</a></div></div>'+picture(0,true)+'</div></header>'
+ +'<section class="production-shell meet-palace-availability" aria-labelledby="meet-palace-availability"><div><p class="meet-palace-kicker">ANDROID / GOOGLE PLAY</p><h2 id="meet-palace-availability">Current availability</h2><p>'+ (palaceIsLive?'Palace is available on Google Play for Android. The public leaderboard is also available to view on our website.':'The Android release has been submitted to Google Play and is awaiting approval. We’re aiming for December 7, possibly sooner. You can already check the public ranked standings right here.')+'</p></div><div class="meet-palace-actions"><a class="meet-palace-link" href="palace-leaderboard.html">See the Top 25 ↗</a>'+(palaceIsLive?'':'<a class="meet-palace-link" href="news-palace-first-release.html">Read the announcement ↗</a>')+'</div></section>'
+ +'<section class="production-shell meet-palace-section" aria-labelledby="meet-palace-gallery"><p class="meet-palace-kicker">SCREENSHOTS FROM THE ANDROID APP</p><h2 id="meet-palace-gallery">A look at the table.</h2><div class="meet-palace-shots">'+picture(1)+picture(2)+'</div></section>'
+ +'<section class="production-shell meet-palace-section" id="how-to-play"><p class="meet-palace-kicker">HOW TO PLAY</p><h2>Several reasons to keep a two.</h2><div class="meet-palace-rules">'+steps.map(([title,body],i)=>'<div><span>0'+(i+1)+'</span><h3>'+title+'</h3><p>'+body+'</p></div>').join('')+'</div><a class="meet-palace-link" href="palace-faq.html">Read the complete rules ↗</a></section>'
+ +'<section class="production-shell meet-palace-section meet-palace-modes" aria-labelledby="meet-palace-modes"><div><p class="meet-palace-kicker">IN THE ANDROID APP</p><h2 id="meet-palace-modes">Practice locally. Play ranked online.</h2><p>Play against bots offline, or use Palace Online for ranked matches. Local practice stays separate from the public leaderboard.</p></div><a class="meet-palace-link" href="palace-terms.html">Palace Online terms ↗</a></section>'
+ +'</article>';
