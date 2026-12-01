@@ -71,7 +71,7 @@ test('PostgreSQL bigint version strings are preserved without lossy numeric conv
 });
 test('generated route binds module, exact API CSP, public-only copy and usable Palace link',()=>{
   const page=readFileSync(new URL('../palace-leaderboard.html',import.meta.url),'utf8'),palace=readFileSync(new URL('../palace.html',import.meta.url),'utf8');
-  assert.match(page,/connect-src 'self' https:\/\/plankton-app-qgwhz\.ondigitalocean\.app;/);assert.match(page,/<script type="module" src="assets\/palace-leaderboard\/client\.mjs\?v=[a-f0-9]+"/);assert.match(page,/data-points-explainer/);assert.match(palace,/href="palace-leaderboard.html">Ranked leaderboard/);assert.equal(REFRESH_MS,5000);
+  assert.match(page,/connect-src 'self' https:\/\/plankton-app-qgwhz\.ondigitalocean\.app;/);assert.match(page,/<script type="module" src="assets\/palace-leaderboard\/client\.mjs\?v=[a-f0-9]+"/);assert.match(page,/data-points-explainer/);assert.match(palace,/href="palace-leaderboard.html">(?:View the Palace leaderboard|Ranked leaderboard)/);assert.equal(REFRESH_MS,5000);
   assert.doesNotMatch(page,/Database Player|account:profile|access_token|own\.rank/);
 });
 

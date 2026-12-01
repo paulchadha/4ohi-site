@@ -1,0 +1,66 @@
+/* Four of Hearts interior pages: shared rhythm, editorial surfaces, game-specific art. */
+body[data-studio-polish] #main {
+  --polish-ink:#10275a; --polish-copy:#293958; --polish-paper:#fff7eb;
+  --polish-panel:#fffdfa; --polish-line:#dbcbd3; --polish-red:#93264e;
+}
+body[data-studio-polish] #main :is(h1,h2,h3){text-wrap:balance;overflow-wrap:anywhere}
+body[data-studio-polish] #main :is(a,button,input,select,summary):focus-visible{outline:3px solid #2c75cc;outline-offset:4px}
+body[data-studio-polish] #main :is(section[id],article[id],h2[id]){scroll-margin-top:6rem}
+body[data-studio-polish] #main :is(.production-card,.swipe-viewport,.journal-entry,.suite-board-panel,.palace-board-panel,.suite-board-card){min-width:0}
+body[data-studio-polish] #main :is(.production-card,.journal-entry,.status-card,.support-card,.workbench-story,.suite-board-panel,.suite-board-card){border-radius:14px}
+body[data-studio-polish] #main :is(.product-swipe-gallery,.product-journal,.production-collection,.production-apps-page){padding-block:clamp(2.1rem,5vw,4.5rem)}
+body[data-studio-polish] #main :is(.product-swipe-gallery,.product-journal){color:var(--polish-ink);background:var(--polish-paper);border-top:1px solid var(--polish-line)}
+body[data-studio-polish] #main :is(.product-swipe-gallery,.product-journal) :is(h2,h3,.production-eyebrow,.workbench-meta,.workbench-availability,p,a:not(.button),figcaption){color:var(--polish-ink)}
+body[data-studio-polish] #main :is(.product-swipe-gallery,.product-journal) :is(.workbench-goal,.workbench-note){background:var(--polish-panel);border:1px solid var(--polish-line);border-radius:14px}
+body[data-studio-polish] #main .product-swipe-gallery :is(.swipe-caption,.swipe-hint){color:var(--polish-copy)}
+body[data-studio-polish] #main .product-swipe-gallery .swipe-slide :is(img,video){border-radius:10px}
+body[data-studio-polish] #main .product-swipe-gallery .swipe-slide figure{min-width:0}
+body[data-studio-polish] #main .product-swipe-gallery button:not([disabled]){border-color:#556b96}
+body[data-studio-polish] #main :is(.actions,.suite-board-hub-tools){gap:.55rem .9rem}
+body[data-studio-polish] #main .actions :is(a,button){min-height:42px;max-width:100%;white-space:normal}
+body[data-studio-polish] #main :is(.prose,.narrow) :is(p,li){overflow-wrap:anywhere}
+body[data-studio-polish] #main :is(.prose,.narrow) p{line-height:1.64}
+body[data-studio-polish] #main :is(.prose,.narrow) a:not(.button){text-underline-offset:.22em}
+body[data-studio-polish] #main :is(.page-hero,.production-games-hero,.production-lifestyle-hero,.about-studio-hero){padding-block:clamp(2.35rem,6vw,5rem);min-height:0}
+body:is([data-studio-polish="catalog"],[data-studio-polish="info"]) #main :is(.page-hero,.page-intro,.production-games-hero,.production-lifestyle-hero,.about-studio-hero){
+ background:radial-gradient(ellipse at 87% 0%,#f9d4e1,transparent 53%),radial-gradient(ellipse at 77% 110%,#e6dfff,transparent 54%),#fff5e4;color:var(--polish-ink);
+ border-bottom:1px solid var(--polish-line)
+}
+body:is([data-studio-polish="catalog"],[data-studio-polish="info"]) #main :is(.page-hero,.page-intro,.production-games-hero,.production-lifestyle-hero,.about-studio-hero) :is(h1,h2,p,a:not(.button),span,em){color:var(--polish-ink)}
+body:is([data-studio-polish="catalog"],[data-studio-polish="info"]) #main :is(.page-hero,.page-intro,.production-games-hero,.production-lifestyle-hero,.about-studio-hero) :is(.eyebrow,.production-eyebrow){color:var(--polish-red)}
+body:is([data-studio-polish="catalog"],[data-studio-polish="info"]) #main :is(.page-hero,.page-intro,.production-hero,.about-studio-hero) h1{
+ font-size:clamp(2.45rem,6.4vw,5.3rem);line-height:.99;letter-spacing:-.067em;margin-block:.28em
+}
+body:is([data-studio-polish="catalog"],[data-studio-polish="info"]) #main :is(.page-hero,.page-intro,.production-hero,.about-studio-hero) :is(.lede,.production-hero-copy>p:last-child){max-width:61ch;font-size:clamp(1rem,1.52vw,1.22rem)}
+body:is([data-studio-polish="catalog"],[data-studio-polish="info"]) #main :is(.page-hero,.page-intro,.production-hero,.about-studio-hero) :is(em,h1 span:last-child){text-wrap:balance}
+body:is([data-studio-polish="catalog"],[data-studio-polish="info"]) #main :is(.page-hero,.page-intro,.production-hero,.about-studio-hero) h1 em{color:#943158}
+body[data-studio-polish="info"] #main .about-studio-hero .bridge-grid{padding-block:0;min-height:0}
+body[data-studio-polish="info"] #main :is(.support-layout,.privacy-human-grid,.privacy-business-grid,.about-editorial-grid){gap:clamp(1.5rem,4vw,3.3rem)}
+body[data-studio-polish="info"] #main :is(.support-card,.status-card,.privacy-forward-note){border-color:var(--polish-line)}
+body[data-studio-polish="catalog"] #main :is(.production-collection,.production-apps-page){background:#fdf6ea;color:var(--polish-ink)}
+body[data-studio-polish="catalog"] #main :is(.production-collection,.production-apps-page) :is(h2,.production-eyebrow){color:var(--polish-ink)}
+body[data-studio-polish="catalog"] #main :is(.production-card-grid,.production-app-grid){gap:clamp(.8rem,2vw,1.35rem)}
+body[data-studio-polish="catalog"] #main .production-card{overflow:hidden}
+body[data-studio-polish="product"] #main :is(.tt-hero,.card-game-hero,.gl-hero,.pa-hero,.rf-hero,.production-detail-hero:not(.bobby-protector-hero)){
+  min-height:0;padding-block:clamp(2.2rem,5.2vw,4.7rem);border-bottom:1px solid #426182
+}
+body[data-studio-polish="product"] #main :is(.tt-hero,.card-game-hero,.gl-hero,.pa-hero,.rf-hero,.production-detail-hero:not(.bobby-protector-hero)) h1{
+  font-size:clamp(2.6rem,6.2vw,5.6rem);line-height:1;letter-spacing:-.064em
+}
+body[data-studio-polish="product"] #main :is(.tt-hero-grid,.card-game-hero-grid,.gl-hero-grid,.pa-hero-grid,.rf-hero-grid,.production-detail-grid){gap:clamp(1.25rem,3.75vw,3.8rem)}
+body[data-studio-polish="product"] #main :is(.tt-hero,.card-game-hero,.gl-hero,.pa-hero,.rf-hero,.production-detail-hero) figure{min-width:0;margin-inline:0}
+body[data-studio-polish="product"] #main :is(.tt-hero,.card-game-hero,.gl-hero,.pa-hero,.rf-hero,.production-detail-hero) figure img{border-radius:14px}
+body[data-studio-polish="product"] #main :is(.card-game-rules,.tt-section,.production-detail-body){padding-block:clamp(2.4rem,5vw,4.5rem)}
+body[data-studio-polish="news"] #main :is(.journal-masthead,.workbench-intro,.article-header){padding-top:clamp(1.45rem,4vw,3.2rem)}
+body[data-studio-polish="news"] #main :is(.news-media,.journal-lead,.journal-entry,.article-aside){border-radius:12px}
+body[data-studio-polish="news"] #main .article-layout .prose :is(p,li){max-width:72ch}
+body[data-studio-polish="news"] #main .article-layout .prose a{text-decoration:underline}
+body[data-studio-polish="board"] #main :is(.suite-board-shell,.palace-board-shell){max-width:1250px}
+body[data-studio-polish="board"] #main :is(.suite-board-title,.suite-board-intro,.palace-board-heading,.chess-board-heading){margin-bottom:clamp(1.1rem,2.3vw,2rem)}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.chess-board-table-wrap,.palace-board-table-wrap){max-width:100%;overscroll-behavior-inline:contain}
+@media(max-width:700px){
+ body[data-studio-polish] #main :is(.production-card,.journal-entry,.suite-board-panel,.status-card,.support-card){border-radius:11px}
+ body[data-studio-polish] #main :is(.actions,.suite-board-hub-tools){gap:.5rem .7rem}
+ body[data-studio-polish="board"] #main :is(.suite-board-panel,.palace-board-panel){min-width:0}
+ body[data-studio-polish="news"] #main .article-aside{padding:1rem}
+}

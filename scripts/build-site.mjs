@@ -1,3 +1,4 @@
+import { withStudioPolish } from "./studio-polish.mjs";
 import { palaceProductPage, palaceProductAlt, palaceProductImage, palaceIsLive } from "./palace-product-page.mjs";
 import { retargetRetiredPalaceLinks } from "./rewrite-retired-palace.mjs";
 import { newsMediaInfo, newsVisual, workDateContext, developmentTimeline } from "./news-visuals.mjs";
@@ -44,7 +45,7 @@ const locales = ["en", "fr", "es", "hi", "zh-Hans", "he", "ar", "en-CA"];
 
 const write = (file, content) => {
   if ((homepageOnly && file !== "index.html") || (palaceOnly && file !== "palace.html")) return;
-  const target=resolve(root,file); let bytes=`${(file.endsWith(".html") ? fingerprintMarkup(retargetRetiredPalaceLinks(content)) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
+  const target=resolve(root,file); let bytes=`${(file.endsWith(".html") ? fingerprintMarkup(withStudioPolish(retargetRetiredPalaceLinks(content))) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
   if (homepageOnly && existsSync(target)) {
     // Keep the shared shell intact for a campaign-only rollout.
     const old = readFileSync(target, "utf8");
