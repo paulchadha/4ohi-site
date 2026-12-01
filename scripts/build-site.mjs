@@ -315,7 +315,7 @@ news.forEach((item, index) => {
   const visual = newsMediaInfo(item);
   const body = articleBody(item);
   const products = item.productIds.map(id => productCatalog.find(p => p.id === id));
-  const latestAvailability = products.length ? products.map(p => `<p><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.availability)}.</p><a href="${p.infoUrl}">Meet ${escapeHtml(p.title)} →</a>`).join("") : "<p>This studio note does not announce a public product release.</p>";
+  const latestAvailability = products.length ? products.map(p => p.id === "palace" ? "<p><strong>Palace:</strong> Public ranked standings are available.</p><a href=\"palace-leaderboard.html\">Palace leaderboard →</a> · <a href=\"index.html\">Android release updates →</a>" : `<p><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.availability)}.</p><a href="${p.infoUrl}">Meet ${escapeHtml(p.title)} →</a>`).join("") : "<p>This studio note does not announce a public product release.</p>";
   write(articleFile(item.slug), page({
     title: `${item.title} | Four of Hearts News`,
     description: item.description,
