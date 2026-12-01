@@ -260,11 +260,11 @@ write("index.html", page({
   description: "Four of Hearts Interactive is an independent South Dakota software studio building original games, practical software solutions, and custom applications.",
   path: "/",
   current: "home",
-  bodyClass: "company-home playable-studio-home",
-  image: "assets/portfolio-2026/four-of-hearts-studio-portfolio-board.webp",
-  imageAlt: "Four of Hearts Interactive game and application portfolio",
+  bodyClass: "company-home palace-front-page",
+  image: "assets/card-room-20261029/palace-table-tablet-c53901fdb784.png",
+  imageAlt: "A Palace game in progress on a royal-blue table, with the draw pile and both players’ cards visible.",
   jsonLd: { "@context":"https://schema.org", "@type":"Organization", name:company, alternateName:"4OH", slogan:"Independent software. Built with a point of view.", url:siteUrl + "/", logo:siteUrl + "/assets/brand-mark-4oh.webp", email:"support@4ohi.com", description:"An independent South Dakota software studio creating original games, practical software solutions, and custom applications." },
-  script: pressAheadStyles + '<link rel="stylesheet" href="assets/home-tile-refinements.css">',
+  script: '<link rel="stylesheet" href="assets/palace-front-page.css">',
   content: homepage({ groups:productGroups, apps:appCatalog, news, articleFile, formatDate })
 }));
 

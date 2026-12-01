@@ -1,0 +1,50 @@
+/* Four of Hearts studio homepage. Scoped to this entry point. */
+.palace-front-page #main{background:#100d17;color:#fff4e4}
+.palace-front-page .home-frame{width:min(calc(100% - 112px),1260px);margin-inline:auto}
+.palace-front-page .home-deal{background:radial-gradient(ellipse at 80% 30%,#243e65 0,transparent 55%),linear-gradient(145deg,#11192b,#17283c 68%,#161f31);padding-top:clamp(35px,6vw,95px)}
+.palace-front-page .home-deal-grid{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.3fr);align-items:center;gap:clamp(25px,4vw,70px)}
+.palace-front-page .home-kicker{font-size:.74rem;letter-spacing:.14em;font-weight:850;margin:0 0 15px;color:inherit;line-height:1.45}
+.palace-front-page .home-deal-copy>.home-kicker{color:#cedced}
+.palace-front-page .home-status{display:inline-flex;align-items:center;gap:.55rem;margin:.25rem 0 .8rem;padding:.4rem .75rem;border:1px solid #806346;border-radius:99px;color:#ffda9e;font-weight:700;font-size:.78rem}
+.palace-front-page .home-status::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:#ffca80}
+.palace-front-page .home-deal h1,.palace-front-page .home-lobby h2{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+.palace-front-page .home-deal h1{font-size:clamp(3.9rem,8.1vw,8.1rem);line-height:.84;font-weight:700;color:#fff4e4;margin:0 0 1.35rem;white-space:normal}
+.palace-front-page .home-deal h1 em{font-size:.49em;color:#ffd19b;font-weight:400;white-space:nowrap}
+.palace-front-page .home-intro{font-size:clamp(1rem,1.5vw,1.2rem);line-height:1.55;color:#dce6f3;max-width:39ch;margin:0 0 1.45rem}
+.palace-front-page .home-deal-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.35rem}
+.palace-front-page .home-main-button{display:inline-flex;gap:.8rem;align-items:center;min-height:48px;padding:.7rem 1.15rem;background:#ffd19b;color:#221321;border-radius:6px;font-weight:800;text-decoration:none}
+.palace-front-page .home-main-button:hover{background:#fff0d5}
+.palace-front-page .home-plain,.palace-front-page .home-table-bar a{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:.26em}
+.palace-front-page #main a:focus-visible{outline:3px solid #2685b5;outline-offset:5px}
+.palace-front-page .home-deal-art{min-width:0;position:relative;margin:0;border:1px solid #aa8458;padding:8px;border-radius:22px 22px 8px 8px;background:#182838;box-shadow:0 24px 60px #0a050b88;transform:rotate(1deg)}
+.palace-front-page .home-deal-art img{display:block;width:100%;height:auto;aspect-ratio:1280/800;object-fit:cover;border-radius:14px 14px 3px 3px}
+.palace-front-page .home-deal-art figcaption{display:flex;justify-content:space-between;padding:.55rem .45rem .2rem;color:#e0d0b7;font-size:.66rem;letter-spacing:.12em;font-weight:750}
+.palace-front-page .home-table-bar{border-top:1px solid #53677e;margin-top:clamp(34px,5vw,80px);padding:1.1rem 0;display:flex;justify-content:space-between;gap:1rem;color:#e2eaf4;font-size:.9rem}
+.palace-front-page .home-table-bar p{margin:0;font-weight:750}
+.palace-front-page .home-table-bar p span{color:#ff9eac;margin-right:.35rem}
+.palace-front-page .home-table-bar nav{display:flex;gap:1.45rem;flex-wrap:wrap}
+.palace-front-page .home-lobby{background:#faf1e4;color:#292031;padding:clamp(36px,5vw,76px) 0}
+.palace-front-page .home-section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.6rem}
+.palace-front-page .home-lobby h2{color:inherit;margin:0;font-size:clamp(2.1rem,4.6vw,4rem);line-height:1.04;font-weight:700}
+.palace-front-page .home-section-head h2+p{margin:.6rem 0 0}
+.palace-front-page .home-picks,.palace-front-page .home-dispatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.palace-front-page .home-picks .production-card{min-width:0;max-width:none;border-radius:12px;overflow:hidden}
+.palace-front-page .home-picks .production-card-art{display:block;aspect-ratio:16/9;overflow:hidden}
+.palace-front-page .home-picks .production-card-art img{width:100%;height:100%;object-fit:cover}
+.palace-front-page .home-journal{margin-top:clamp(42px,6vw,84px);padding-top:2.2rem;border-top:1px solid #ccbcbc}
+.palace-front-page .home-dispatches>a{min-width:0;display:flex;flex-direction:column;gap:.52rem;padding:.75rem .75rem 1rem;color:#291c31;background:#fffaf3;border:1px solid #dac9c0;border-radius:9px;text-decoration:none}
+.palace-front-page .home-dispatches>a:hover{border-color:#613748}
+.palace-front-page .home-dispatches>a>time{color:#63495c;font-size:.81rem;font-weight:700}
+.palace-front-page .home-dispatches>a>strong{font-size:1.18rem;line-height:1.2}
+.palace-front-page .home-dispatches>a>span:not(.workbench-card-image){color:#503e51}
+.palace-front-page .home-dispatches>a em{font-style:normal;text-decoration:underline;margin-top:auto;font-weight:750}
+.palace-front-page .home-dispatches :is(picture,figure){margin:0}
+.palace-front-page .home-dispatches img{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;border-radius:5px}
+.palace-front-page .home-studio{background:#eadce5;color:#302035;margin-top:clamp(42px,6vw,84px);padding:clamp(1.2rem,4vw,3rem);border-radius:16px;display:grid;grid-template-columns:1.2fr .8fr;gap:2rem}
+.palace-front-page .home-studio h3{font-size:1.2rem;margin:0 0 .75rem;color:inherit}
+.palace-front-page .home-app-links ul{list-style:none;margin:0 0 .85rem;padding:0}
+.palace-front-page .home-app-links li a{display:flex;gap:.6rem;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid #bda8b8;color:inherit;font-weight:800}
+.palace-front-page .home-app-links li a span{font-weight:500;text-align:right}
+@media(max-width:920px){.palace-front-page .home-frame{width:calc(100% - 48px)}.palace-front-page .home-deal-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.palace-front-page .home-frame{width:calc(100% - 36px)}.palace-front-page .home-deal-grid,.palace-front-page .home-studio{grid-template-columns:minmax(0,1fr)}.palace-front-page .home-deal-art{transform:none}.palace-front-page .home-deal h1{font-size:clamp(3.5rem,14vw,5.5rem)}.palace-front-page .home-table-bar,.palace-front-page .home-section-head{flex-direction:column;align-items:start}.palace-front-page .home-picks,.palace-front-page .home-dispatches{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.palace-front-page .home-dispatches{grid-template-columns:minmax(0,1fr)}.palace-front-page .home-picks{gap:.65rem}.palace-front-page .home-deal-actions{gap:.65rem 1rem}}

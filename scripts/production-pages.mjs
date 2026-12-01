@@ -50,20 +50,40 @@ export const nameStory=()=>`<section class="production-name-story" aria-labelled
 export const privacySection=()=>`<section class="production-privacy" aria-labelledby="privacy-promise-title"><div class="production-shell production-privacy-grid"><div><p class="production-eyebrow">PRIVACY IS PART OF THE PRODUCT</p><h2 id="privacy-promise-title">${text(privacyCopy.headline,privacyCopy.headlineCanadian)}</h2><p>${text(privacyCopy.shortStatement,privacyCopy.shortStatementCanadian)}</p><p class="production-privacy-aside">${text("We do not need to know what kind of toilet paper you buy. We are sure it is fine.","We do not need to know what kind of toilet paper you buy. We trust your judgment, bud.")}</p><a class="text-link" href="privacy.html">${privacyCopy.learnMore}</a></div><ul class="production-trust-list"><li><span aria-hidden="true">↛</span>${privacyCopy.noAds}</li><li><span aria-hidden="true">◇</span>${privacyCopy.noSale}</li><li><span aria-hidden="true">⌂</span>${privacyCopy.localFirst}</li></ul></div></section>`;
 const collection=(id,eyebrow,title,products)=>`<section class="production-collection" id="${id}"><div class="production-shell"><header><p class="production-eyebrow">${eyebrow}</p><h2>${title}</h2></header><div class="production-card-grid">${products.map(productCard).join("")}</div></div></section>`;
 
-export const homepage=({groups,apps,news,articleFile,formatDate})=>`<section class="production-hero production-home-hero"><div class="production-shell production-hero-grid"><div class="production-hero-copy"><p class="production-eyebrow">${text("FOUR OF HEARTS INTERACTIVE","FOUR OF HEARTS INTERACTIVE · HELLO FROM THE PRAIRIE")}</p><h1>${text("Games with heart.","Games with heart.")}<em>${text("Apps with purpose.","Apps with purpose. Beauty.")}</em></h1><p>${text("Independent games and useful apps, made in South Dakota. We started with cards. The dragons seemed like a perfectly reasonable next step.","Independent games and useful apps, made in South Dakota. We started with cards, bud. The dragons seemed reasonable at the time.")}</p><div class="actions"><a class="button" href="palace-leaderboard.html">Palace leaderboard <span aria-hidden="true">&#8594;</span></a><a class="button secondary" href="leaderboards.html">All leaderboards</a><a class="button secondary" href="games.html">Explore games</a><a class="button secondary" href="lifestyle-apps.html">Explore apps</a></div></div>${productPanel([...groups["arcade-adventure"],...groups["puzzle-creative"],...groups["card-games"],...apps])}</div></section>
-${gildenspireHomeFeature()}
-${slingFeature()}
-${pressAheadFeature()}
-${nameStory()}
-<section class="production-craft"><div class="production-shell production-craft-grid"><div><p class="production-eyebrow">THE CRAFT</p><h2>Built with care.<br><em>Occasionally rebuilt with a sigh.</em></h2></div><div><p>Careful engineering. Thoughtful design. Accessible defaults. And the ability to say, 'Ah. That was us,' when the clever fix needs another look.</p><p>We want games that make you grin and tools that make the day easier. If we can do both before the coffee goes cold, we'll be insufferably pleased with ourselves.</p><p>AI helps us explore ideas, build, and test. We also use it within products where it serves a clear purpose. Human judgment and careful engineering guide the work.</p></div></div></section>
-${privacySection()}
-<section class="production-lineup-intro"><div class="production-shell"><p class="production-eyebrow">THE CURRENT 4OH LINEUP</p><h2>Meet the family.</h2><p>Card tables, dragons, a bread dinosaur with a defense plan, and apps for the rest of the day. A perfectly normal family, once you stop asking questions.</p></div></section>
-${collection("arcade-adventure","ORIGINAL GAMES","Fun is serious work around here.",groups["arcade-adventure"])}
-${collection("puzzle-creative","PUZZLE & CREATIVE PLAY","Strategy, silliness, and a lot of heart.",groups["puzzle-creative"])}
-${collection("new-tabletop-games","NEW AT THE TABLE","Chess and Cribbage. Pull up a chair.",groups["card-games"].filter(p=>["chess","cribbage"].includes(p.key)))}
-${cardTableCollection()}
-<section class="production-app-bridge"><div class="production-shell"><p class="production-eyebrow">APPS WITH PURPOSE</p><h2>A little help.<br><em>For the fourteen-tab day.</em></h2><p>Sleep, research, and a conversation worth preparing for. Three apps in development, for the day your to-do list starts assigning homework.</p><div class="production-app-grid">${apps.map(productCard).join("")}</div><a class="button" href="lifestyle-apps.html">Explore apps</a></div></section>
-<section class="production-news"><div class="production-shell"><header><p class="production-eyebrow">LATEST FROM 4OH</p><h2>Notes from the workbench.</h2><p>Good ideas, small mishaps, and the reassuring discovery that the missing piece was in our pocket.</p><p>Also on the workbench: <a href="press-ahead.html">Press Ahead</a>, our new expedition-inspired match-three project. A little head start couldn't hurt.</p></header><div class="production-news-grid">${news.slice(0,3).map(item=>`<a href="${articleFile(item.slug)}">${newsCardImage(item)}<time datetime="${item.date}">${formatDate(item.date)}</time><strong>${item.title}</strong><span>${item.description}</span><em>Read dispatch ↗</em></a>`).join("")}</div></div></section>`;
+const homeNews = ({news,articleFile,formatDate}) => `<section class="home-journal home-frame" aria-labelledby="home-journal-title">
+  <header class="home-section-head"><div><p class="home-kicker">03 / STUDIO JOURNAL</p><h2 id="home-journal-title">Fresh from the workbench.</h2></div><a class="home-plain" href="news.html">All news <span aria-hidden="true">↗</span></a></header>
+  <div class="home-dispatches">${news.slice(0,3).map(item=>`<a href="${articleFile(item.slug)}">${newsCardImage(item)}<time datetime="${item.date}">${formatDate(item.date)}</time><strong>${item.title}</strong><span>${item.description}</span><em>Read the dispatch <span aria-hidden="true">↗</span></em></a>`).join("")}</div>
+</section>`;
+
+export const homepage=({groups,apps,news,articleFile,formatDate})=>{
+  const games=Object.values(groups).flat();
+  const picks=["reel-fun","gildenspire","sling-nouveau","chess","cribbage","princess-land"].map(key=>games.find(game=>game.key===key)).filter(Boolean);
+  const dispatch=news.find(item=>item.slug==="palace-first-release");
+  return `<section class="home-deal" aria-labelledby="home-deal-title">
+    <div class="home-frame home-deal-grid">
+      <div class="home-deal-copy"><p class="home-kicker">FOUR OF HEARTS INTERACTIVE <span aria-hidden="true">/</span> SOUTH DAKOTA</p>
+      <p class="home-status">FIRST PRODUCT RELEASE · IN GOOGLE PLAY REVIEW</p>
+      <h1 id="home-deal-title">Palace.<br><em>Our first release.</em></h1>
+      <p class="home-intro">Four of Hearts started at a card table. Now our first game is headed to Google Play. We’re aiming for December 7, possibly sooner, pending Google’s approval.</p>
+      <div class="home-deal-actions"><a class="home-main-button" href="palace-play.html">Try Palace in your browser <span aria-hidden="true">↗</span></a><a class="home-plain" href="${dispatch?articleFile(dispatch.slug):'palace.html'}">${dispatch?'Read the milestone':'Meet Palace'} <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <figure class="home-deal-art"><img src="assets/card-room-20261029/palace-table-tablet-c53901fdb784.png" alt="A Palace game in progress on a royal-blue table, with the draw pile and both players’ cards visible." width="1280" height="800" fetchpriority="high"><figcaption><span>4OH / 01</span><span>PALACE • DEVELOPMENT CAPTURE</span></figcaption></figure>
+    </div>
+    <div class="home-frame home-table-bar">
+      <p><span aria-hidden="true">♥</span> Good games. Better company.</p>
+      <nav aria-label="More from the card table"><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a></nav>
+    </div>
+  </section>
+  <div class="home-lobby">
+    <section class="home-shelf home-frame" aria-labelledby="home-shelf-title">
+      <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">Pick your kind of trouble.</h2><p>Palace is first out the door. Here’s what else we’ve been building. The fish and dragons remain in separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
+      <div class="production-card-grid home-picks">${picks.map(productCard).join("")}</div>
+    </section>
+    ${homeNews({news,articleFile,formatDate})}
+    <section class="home-studio home-frame" aria-labelledby="home-studio-title"><div><p class="home-kicker">04 / THE STUDIO</p><h2 id="home-studio-title">Games with heart.<br>Apps with purpose.</h2><p>Independent software from South Dakota. Some of it has dragons. The negotiation app does not.</p><a class="home-plain" href="about.html">About Four of Hearts <span aria-hidden="true">↗</span></a></div><div class="home-app-links"><h3>Something useful for a change.</h3><ul>${apps.map(app=>`<li><a href="${app.infoUrl}">${app.title} <span>${app.type}</span></a></li>`).join("")}</ul><a class="home-plain" href="lifestyle-apps.html">Explore apps <span aria-hidden="true">↗</span></a></div></section>
+  </div>`;
+};
+
 export const gamesPage=({groups})=>`<section class="production-hero production-games-hero"><div class="production-shell production-hero-grid"><div class="production-hero-copy"><p class="production-eyebrow">${text("GAMES WITH HEART · BUILT IN SOUTH DAKOTA","GAMES WITH HEART · BUILT ON THE PRAIRIE")}</p><h1>${text("Fun is serious work.","Fun is serious work.")}<em>${text("We brought snacks.","We brought snacks. And a toque.")}</em></h1><p>${text("Dragons, card tables, and a bread dinosaur with a defense budget. We have several excellent explanations. None are particularly brief.","Dragons, card tables, and a bread dinosaur with a defence budget. Several excellent explanations, all delivered politely.")}</p></div></div></section>
 ${collection("new-tabletop-games","NEW AT THE TABLE","Chess and Cribbage. Pull up a chair.",groups["card-games"].filter(p=>["chess","cribbage"].includes(p.key)))}
 ${productShowcase([...groups["arcade-adventure"],...groups["puzzle-creative"],...groups["card-games"]],{id:"catalog-game-showcase"})}
