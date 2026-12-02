@@ -33,10 +33,10 @@ export const productVoice=Object.freeze({
     ]
   },
   "thumb-command": {
-    "heading": "Earth called.<br>It asked for your thumb.",
+    "heading": "Earth called.<br>It asked for both thumbs.",
     "goals": [
-      "Readable ships, city defenses, and alien approaches.",
-      "Fast choices with room to see what is happening.",
+      "See the ships, city defenses, and incoming aliens across the whole battlefield.",
+      "Two ships in Campaign, with one thumb controlling each. One ship in Classic Ranked.",
       "An invasion with excellent timing. Yours may vary."
     ]
   }
