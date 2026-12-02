@@ -1,3 +1,4 @@
+import {renderRankRows,setAttribute,setState,setText} from '../leaderboard-render.mjs';
 export const LEADERBOARD_URL='https://plankton-app-qgwhz.ondigitalocean.app/games/palace/v1/public-leaderboard?mode=ranked&limit=25';
 export const REFRESH_MS=5000;
 const rowKeys=new Set(['playerId','name','avatar','rank','rating','wins','matches']);
@@ -59,34 +60,17 @@ export function createPublicLeaderboardReader({fetcher=fetch,onChange=()=>{},ini
 }
 
 const displayedBoards=new WeakMap();
-const setText=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
-
 export function renderPublicStandings(root,state){
-  const find=selector=>root.querySelector(selector);
-  const initialLoading=!state.data&&state.status==='loading';
-  const panel=find('[data-board-panel]');
-  if(panel.getAttribute('aria-busy')!==String(initialLoading))panel.setAttribute('aria-busy',String(initialLoading));
-  const status=find('[data-board-status]');
-  setText(status,state.message||(initialLoading?'Loading official standings…':state.status==='empty'?'No ranked players yet. Completed eligible matches will appear here.':''));
-  if(status.dataset.state!==state.status)status.dataset.state=state.status;
-  const rows=state.data?.rows||[],rowsKey=JSON.stringify(rows);
-  if(displayedBoards.get(root)?.rowsKey!==rowsKey){
-    find('[data-board-rows]').replaceChildren(...rows.map(row=>{
-      const tr=root.ownerDocument.createElement('tr');
-      for(const [index,value]of [row.rank,row.name,row.rating.toLocaleString('en-US')].entries()){
-        const td=root.ownerDocument.createElement('td');td.textContent=String(value);
-        if(index===1)td.title=row.name;
-        tr.append(td);
-      }
-      return tr;
-    }));
-  }
-  const data=state.data,top=data?.topPlayer;
-  setText(find('[data-board-champion-name]'),top?.name||(data?'Awaiting a champion':'—'));
-  setText(find('[data-board-champion-rating]'),top?top.rating.toLocaleString('en-US'):'—');
-  displayedBoards.set(root,{rowsKey,state});
+ const q=selector=>root.querySelector(selector),data=state.data,initial=!data&&state.status==='loading';
+ setAttribute(q('[data-board-panel]'),'aria-busy',initial);
+ const status=q('[data-board-status]');
+ setState(status,state.status);
+ setText(status,state.message||(initial?'Loading official standings.':state.status==='empty'?'No ranked results yet.':''));
+ renderRankRows(q('[data-board-rows]'),data?.rows||[],r=>r.playerId,r=>[r.rank,r.name,r.rating.toLocaleString('en-US')]);
+ setText(q('[data-board-champion-name]'),data?.topPlayer?.name||'');
+ setText(q('[data-board-champion-rating]'),data?.topPlayer?data.topPlayer.rating.toLocaleString('en-US'):'');
+ displayedBoards.set(root,{state});
 }
-
 export function mountPublicLeaderboard(root,{document:doc=root.ownerDocument,window:win=doc.defaultView,fetcher=fetch}={}){
   const reader=createPublicLeaderboardReader({fetcher,initialState:displayedBoards.get(root)?.state,onChange:state=>renderPublicStandings(root,state)});
   const refresh=()=>{if(doc.visibilityState!=='hidden')void reader.load();};

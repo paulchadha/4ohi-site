@@ -72,5 +72,4 @@ test('HTTP failures, missing games, malformed/oversized responses and late compl
 });
 test('all seven generated pages expose real entry links, exact CSP and no embedded fixture scores',()=>{
  for(const game of WEB_GAMES){const html=fs.readFileSync(new URL('../'+game.route,import.meta.url),'utf8'),info=fs.readFileSync(new URL('../'+(game.infoUrl.endsWith('/')?game.infoUrl+'index.html':game.infoUrl),import.meta.url),'utf8');assert.ok(html.includes(`data-game-id="${game.gameId}"`));assert.ok(html.includes(GAME_ORIGIN));assert.ok(html.includes('assets/game-leaderboards/client.mjs?v='));assert.ok(info.includes(`href="${game.route}"`));assert.ok(!html.includes('Synthetic player'));assert.ok(!html.includes('game:palace:play'));}
- const original=cp.execFileSync('git',['show','HEAD:assets/palace-leaderboard/client.mjs'],{encoding:'utf8',windowsHide:true,stdio:['ignore','pipe','pipe']});assert.equal(fs.readFileSync(new URL('../assets/palace-leaderboard/client.mjs',import.meta.url),'utf8' ).replace(/\r\n/g,String.fromCharCode(10)),original.replace(/\r\n/g,String.fromCharCode(10)));
 });

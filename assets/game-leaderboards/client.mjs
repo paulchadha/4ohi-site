@@ -1,7 +1,9 @@
+import {renderRankRows,setAttribute,setState,setText} from '../leaderboard-render.mjs';
 // Public display only. No login, credential storage or private standings reads.
 export const GAME_ORIGIN='https://plankton-app-qgwhz.ondigitalocean.app';
 export const CATALOG_URL=GAME_ORIGIN+'/games/v1/catalog';
 export const REFRESH_MS=5000;
+export const THUMB_BOARDS=Object.freeze({classic:'tc-mission-v1-l1-medium-blueguard-m1-a0',twoThumb:'tc-two-thumb-v1-l1-medium-blueguard-m1-a0'});
 export const WEB_GAMES=Object.freeze([
  {gameId:'bobby',name:'Bobby the Breadasaurus',shortName:'Bobby',route:'bobby-leaderboard.html',infoUrl:'bobby-the-breadasaurus.html',artwork:'assets/bobby/protector-builder/bobby-tile-480.webp',kind:'Tower defense adventure'},
  {gameId:'evil-doom-boy',name:'Evil Doom Boy',shortName:'Evil Doom Boy',route:'evil-doom-boy-leaderboard.html',infoUrl:'games/evil-doom-boy/',artwork:'assets/evil-doom/reference-20261027/boy-portrait-ac14a93083bf.webp',kind:'Tower defense'},
@@ -69,7 +71,7 @@ export function createGameBoardReader({gameId,boardKey=null,fetcher=fetch,onChan
   if(disposed)return;if(pending)return pending;
   if(boardKey!==null&&(gameId===null||typeof boardKey!=='string'||!/^[a-z0-9-]{1,160}$/.test(boardKey)||['hearts','spades','gin-rummy'].includes(gameId)&&boardKey!=='default')){publish({status:'error',gameId,data:null,catalog:null,message:'This board link is invalid. Open the game’s default leaderboard.'});return;}
   controller=new AbortController();const signal=controller.signal;
-  publish({...state,status:state.data?'refreshing':'loading',message:''});
+  if(state.status==='loading'&&!state.data&&!state.catalog)onChange(state);
   pending=Promise.resolve().then(async()=>{
    const timeout=setTimeout(()=>controller?.abort(),4500);
    try{
@@ -83,6 +85,7 @@ export function createGameBoardReader({gameId,boardKey=null,fetcher=fetch,onChan
     if(state.data&&(state.data.boardKey!==selectedBoard||state.data.rulesVersion!==capability.rulesVersion||state.data.policyVersion!==capability.leaderboard.policyVersion||['key','label','direction','tieBreak'].some(key=>state.data.metric[key]!==capability.leaderboard.metric[key])))publish({status:'loading',gameId,data:null,catalog,message:''});
     const boardResponse=await fetcher(GAME_ORIGIN+capability.publicLeaderboardPath+'?mode=ranked&limit=25'+(boardKey===null?'':'&board='+encodeURIComponent(boardKey)),options(signal));
     if(!boardResponse.ok){
+     if(gameId==='thumb-command'&&selectedBoard===THUMB_BOARDS.twoThumb&&[400,404,409,422,503].includes(boardResponse.status)){publish({status:'unavailable',gameId,data:null,catalog,message:'Two-Thumb standings are not available yet.'});return;}
      if(boardResponse.status===503){const failure=await boundedJson(boardResponse);if(failure?.code==='ranking_policy_unavailable'){publish({status:'unavailable',gameId,data:null,catalog,message:'Ranked standings are not available for this game yet.'});return;}}
      throw Error('Standings unavailable');
     }
@@ -98,36 +101,41 @@ export function createGameBoardReader({gameId,boardKey=null,fetcher=fetch,onChan
 }
 export const formatValue=value=>Number.isSafeInteger(value)?value.toLocaleString('en-US'):String(value);
 export function renderGameBoard(root,state){
- const find=selector=>root.querySelector(selector),data=state.data,busy=['loading','refreshing'].includes(state.status);
- root.dataset.state=state.status;find('[data-suite-panel]')?.setAttribute('aria-busy',String(busy));
- const button=find('[data-suite-refresh]');button.disabled=busy;button.textContent=busy?'Refreshing…':['error','stale','unavailable'].includes(state.status)?'Retry':'Refresh';
- find('[data-suite-status]').textContent=state.message||(state.status==='loading'?'Checking standings availability…':state.status==='refreshing'?'Updating public standings…':state.status==='empty'?'No eligible ranked players yet. Accepted results will appear here.':'');
+ const q=selector=>root.querySelector(selector),data=state.data;
+ setState(root,state.status);setAttribute(q('[data-suite-panel]'),'aria-busy',state.status==='loading'&&!data);
+ setText(q('[data-suite-status]'),state.message||(state.status==='loading'?'Checking standings availability.':state.status==='empty'?'No ranked results yet.':''));
  for(const card of root.querySelectorAll('[data-suite-card]')){
-  const capability=state.catalog?.games.find(game=>game.gameId===card.dataset.suiteCard),label=card.querySelector('[data-suite-availability]');
-  label.textContent=capability?`${state.status==='stale'?'Last check: ':''}${capability.leaderboard.enabled&&capability.leaderboard.public?'Ranked standings available':'Ranked standings not available yet'}`:['error','ready','stale'].includes(state.status)?'Availability unavailable':'Checking availability…';
+  const capability=state.catalog?.games.find(game=>game.gameId===card.dataset.suiteCard);
+  const label=capability?capability.leaderboard.enabled&&capability.leaderboard.public?'Ranked standings available':'Ranked standings not available yet':['error','ready','stale'].includes(state.status)?'Availability unavailable':'Checking availability.';
+  setText(card.querySelector('[data-suite-availability]'),label);
  }
  if(!own(root.dataset,'gameId'))return;
- find('[data-suite-metric]').textContent=data?.metric.label||'Metric unavailable';
- find('[data-suite-value-heading]').textContent=data?.metric.label||'Value';
- find('[data-suite-table]').hidden=!data||data.rows.length===0;
- find('[data-suite-rows]').replaceChildren(...(data?.rows||[]).map(row=>{
-  const tr=root.ownerDocument.createElement('tr');
-  for(const [index,value]of [row.rank,row.name,formatValue(row.value)].entries()){const td=root.ownerDocument.createElement('td');td.textContent=String(value);if(index===1)td.title=row.name;tr.append(td);}return tr;
- }));
- find('[data-suite-count]').textContent=data?`${data.rows.length} of ${data.eligibleCount.toLocaleString('en-US')} eligible players`:'No standings received';
- find('[data-suite-time]').textContent=data?`${state.status==='stale'?'STALE · ':''}As of ${new Date(data.snapshotAt).toLocaleString()} · Version ${data.version}`:state.status==='unavailable'?'No ranking metric or scores are being shown':'Waiting for the game service';
- find('[data-suite-policy]').textContent=data?`${data.metric.label} · ${data.metric.direction==='desc'?'Higher':'Lower'} values rank first. ${data.metric.tieBreak==='wins'?'Equal values and wins share a rank.':'Equal values rank by the earliest recorded best result.'} Board: ${data.boardKey}.`:'Each game uses its own ranking rules. A board appears only when its service and ranking policy are available.';
- const top=data?.rows[0];find('[data-suite-champion]').hidden=!top;
- find('[data-suite-champion-name]').textContent=top?.name||'';find('[data-suite-champion-value]').textContent=top?formatValue(top.value):'';find('[data-suite-champion-metric]').textContent=data?.metric.label||'';
+ setText(q('[data-suite-metric]'),data?.metric.label||'');
+ setText(q('[data-suite-value-heading]'),data?.metric.label||'Value');
+ const table=q('[data-suite-table]');if(table.hidden)table.hidden=false;
+ renderRankRows(q('[data-suite-rows]'),data?.rows||[],r=>r.playerId,r=>[r.rank,r.name,formatValue(r.value)]);
+ setText(q('[data-suite-policy]'),data?data.metric.label+' · '+(data.metric.direction==='desc'?'Higher':'Lower')+' values rank first. '+(data.metric.tieBreak==='wins'?'Equal values and wins share a rank.':'Equal values rank by the earliest recorded best result.'):'Each game uses its own ranking rules.');
+ const top=data?.rows[0],champion=q('[data-suite-champion]');
+ if(champion.hidden!==!top)champion.hidden=!top;
+ setText(q('[data-suite-champion-name]'),top?.name||'');
+ setText(q('[data-suite-champion-value]'),top?formatValue(top.value):'');
+ setText(q('[data-suite-champion-metric]'),data?.metric.label||'');
 }
 export function mountGameBoard(root,{document:doc=root.ownerDocument,window:win=doc.defaultView,fetcher=fetch}={}){
- const linkedBoards=new URL(win.location.href).searchParams.getAll('board');
- const boardKey=root.dataset.gameId?(linkedBoards.length>1?'!':linkedBoards[0]??null):null;
- const reader=createGameBoardReader({gameId:root.dataset.gameId??null,boardKey,fetcher,onChange:state=>renderGameBoard(root,state)}),button=root.querySelector('[data-suite-refresh]');
- const refresh=()=>{if(doc.visibilityState!=='hidden')void reader.load();},manual=()=>void reader.load();
- button.addEventListener('click',manual);doc.addEventListener('visibilitychange',refresh);win.addEventListener('online',refresh);
- const interval=win.setInterval(refresh,REFRESH_MS);refresh();
- return()=>{reader.dispose();win.clearInterval(interval);button.removeEventListener('click',manual);doc.removeEventListener('visibilitychange',refresh);win.removeEventListener('online',refresh);};
+ const gameId=root.dataset.gameId??null,selection=root.querySelector('[data-thumb-variant]'),button=root.querySelector('[data-suite-refresh]');
+ const linked=()=>{const list=new URL(win.location.href).searchParams.getAll('board');return gameId?(list.length>1?'!':list[0]??null):null;};
+ let reader=null;
+ const choose=()=>{
+  const boardKey=linked();reader?.dispose();
+  if(selection){const isTwo=boardKey===THUMB_BOARDS.twoThumb;selection.value=isTwo?'twoThumb':'classic';setText(root.querySelector('#suite-board-list-title'),isTwo?'Two-Thumb Top 25':'Classic Top 25');}
+  reader=createGameBoardReader({gameId,boardKey,fetcher,onChange:state=>renderGameBoard(root,state)});
+  void reader.load();
+ };
+ const refresh=()=>{if(doc.visibilityState!=='hidden')void reader?.load();},manual=()=>void reader?.load();
+ const change=()=>{const url=new URL(win.location.href);if(selection.value==='twoThumb')url.searchParams.set('board',THUMB_BOARDS.twoThumb);else url.searchParams.delete('board');win.history.pushState(null,'',url);choose();};
+ button.addEventListener('click',manual);selection?.addEventListener('change',change);win.addEventListener('popstate',choose);doc.addEventListener('visibilitychange',refresh);win.addEventListener('online',refresh);
+ const interval=win.setInterval(refresh,REFRESH_MS);choose();
+ return()=>{reader?.dispose();win.clearInterval(interval);button.removeEventListener('click',manual);selection?.removeEventListener('change',change);win.removeEventListener('popstate',choose);doc.removeEventListener('visibilitychange',refresh);win.removeEventListener('online',refresh);};
 }
 if(typeof document!=='undefined'){
  const root=document.querySelector('[data-game-leaderboards]');if(root){let dispose=mountGameBoard(root);window.addEventListener('pagehide',()=>{dispose?.();dispose=null;});window.addEventListener('pageshow',event=>{if(event.persisted&&!dispose)dispose=mountGameBoard(root);});}

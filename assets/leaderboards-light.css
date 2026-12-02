@@ -83,3 +83,28 @@ body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.chess-board-
   body[data-studio-polish="board"] #main .suite-board-card>img{background-color:#e9eefa}
   body[data-studio-polish="board"] #main :is(.suite-board-card,.suite-board-panel,.palace-board-panel){border-radius:12px}
 }
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.palace-board-table-wrap,.chess-board-table-wrap){
+ height:clamp(16rem,46dvh,33rem);max-height:none;min-height:0;overflow:auto;overflow-anchor:none;scrollbar-gutter:stable;box-sizing:border-box;
+}
+body[data-studio-polish="board"] #main :is(.suite-board-status,.chess-board-status,.palace-board-status),
+body[data-studio-polish="board"] #main .game-boards[data-state=unavailable] .suite-board-status{
+ display:block;box-sizing:border-box;min-height:3.75rem;padding:1rem clamp(.75rem,3vw,1.5rem);margin:0;font-size:.9rem;line-height:1.25;
+}
+body[data-studio-polish="board"] #main :is(.palace-board-champion-name,.suite-board-champion [data-suite-champion-name]){
+ display:block;min-height:1.4em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body[data-studio-polish="board"] #main :is(.palace-board-champion-score,.suite-board-champion [data-suite-champion-value],.suite-board-champion [data-suite-champion-metric]){
+ display:block;min-height:1.3em;
+}
+body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.chess-board-table-wrap) td:nth-child(2){
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.suite-board-global>footer,.chess-board-footer{justify-content:flex-end}
+.suite-board-hub-tools [data-suite-status]{min-height:2.7em}
+.suite-board-card [data-suite-availability]{min-height:2.8em}
+.suite-board-variant{display:flex;align-items:center;gap:.75rem;padding:.75rem clamp(.75rem,3vw,1.5rem);border-bottom:1px solid var(--rank-line)}
+.suite-board-variant label{font-weight:700;color:var(--rank-ink)}
+.suite-board-variant select{font:inherit;min-height:44px;min-width:7.5rem;padding:.35rem .75rem;border:1px solid #65779f;border-radius:.5rem;background:#f5f5ff;color:#10213b}
+.suite-board-variant select:focus-visible{outline:3px solid #2c60bc;outline-offset:3px}
+
+body[data-studio-polish="board"] #main .suite-board-champion[hidden]{display:block;visibility:hidden}
