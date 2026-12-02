@@ -27,6 +27,7 @@ await context.route('**/*',async r=>{
  paths.push(u.href);
  let json,status=200;
  if(u.pathname==='/games/v1/catalog')json=catalog(caps);
+ else if(u.pathname==='/games/thumb-command/v1/capabilities')json={schemaVersion:1,gameId:'thumb-command',...(twoReady?{twoThumb:{enabled:true,defaultBoard:THUMB_BOARDS.twoThumb}}:{})};
  else if(u.pathname.includes('/chess/api/')){
   calls.chess++;if(hold?.kind==='chess')await hold.promise;
   const pool=u.searchParams.get('pool'),players=Array.from({length:dropRows?10:25},(_,i)=>({publicId:'chess-'+i,handle:'Chess '+i,rating:1600-i+(i===0?version.chess:0),games:5,rank:i+1,provisional:true,category:'live',pool}));
@@ -61,7 +62,7 @@ try{
   const hub=await open('leaderboards.html',size);await hub.locator('[data-suite-card="thumb-command"]').click();await until(hub,()=>document.querySelector('[data-suite-rows]')?.rows.length===25);
   assert.equal(await hub.locator('[data-thumb-variant]').inputValue(),'classic');await checkClean(hub);
   await hub.getByLabel('Game mode').selectOption('twoThumb');
-  await until(hub,()=>document.querySelector('[data-suite-status]').textContent.includes('not available'));
+  await until(hub,()=>document.querySelector('[data-suite-status]').textContent.includes('aren’t live yet'));
   assert.equal(await hub.locator('[data-suite-rows] tr').count(),0);
   twoReady=true;await trigger(hub,'[data-suite-refresh]');await until(hub,()=>document.querySelector('[data-suite-rows]')?.rows.length===25);
   assert.match(await hub.locator('[data-suite-rows] tr').first().innerText(),/Two-Thumb 0/);assert.equal(new URL(hub.url()).searchParams.get('board'),THUMB_BOARDS.twoThumb);

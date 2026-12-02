@@ -4,6 +4,8 @@ export const GAME_ORIGIN='https://plankton-app-qgwhz.ondigitalocean.app';
 export const CATALOG_URL=GAME_ORIGIN+'/games/v1/catalog';
 export const REFRESH_MS=5000;
 export const THUMB_BOARDS=Object.freeze({classic:'tc-mission-v1-l1-medium-blueguard-m1-a0',twoThumb:'tc-two-thumb-v1-l1-medium-blueguard-m1-a0'});
+const THUMB_CAPABILITIES=GAME_ORIGIN+'/games/thumb-command/v1/capabilities';
+const TWO_THUMB_PENDING='Two-Thumb scores aren’t live yet.';
 export const WEB_GAMES=Object.freeze([
  {gameId:'bobby',name:'Bobby the Breadasaurus',shortName:'Bobby',route:'bobby-leaderboard.html',infoUrl:'bobby-the-breadasaurus.html',artwork:'assets/bobby/protector-builder/bobby-tile-480.webp',kind:'Tower defense adventure'},
  {gameId:'evil-doom-boy',name:'Evil Doom Boy',shortName:'Evil Doom Boy',route:'evil-doom-boy-leaderboard.html',infoUrl:'games/evil-doom-boy/',artwork:'assets/evil-doom/reference-20261027/boy-portrait-ac14a93083bf.webp',kind:'Tower defense'},
@@ -80,12 +82,24 @@ export function createGameBoardReader({gameId,boardKey=null,fetcher=fetch,onChan
     if(disposed||signal.aborted)return;
     if(gameId===null){publish({status:'ready',gameId,data:null,catalog,message:''});return;}
     const capability=catalog.games.find(game=>game.gameId===gameId);
-    if(!capability?.leaderboard.enabled||capability.leaderboard.public!==true){publish({status:'unavailable',gameId,data:null,catalog,message:'Ranked standings are not available for this game yet.'});return;}
+    if(!capability?.leaderboard.enabled||capability.leaderboard.public!==true){publish({status:'unavailable',gameId,data:null,catalog,message:gameId==='thumb-command'&&boardKey===THUMB_BOARDS.twoThumb?TWO_THUMB_PENDING:'Ranked standings are not available for this game yet.'});return;}
     const selectedBoard=boardKey??capability.leaderboard.defaultBoard;
+    if(gameId==='thumb-command'&&selectedBoard===THUMB_BOARDS.twoThumb){
+     let enabled=false;
+     try{
+      const check=await fetcher(THUMB_CAPABILITIES,options(signal));
+      if(check.ok){
+       const meta=await boundedJson(check),marker=meta?.twoThumb;
+       enabled=object(meta)&&meta.schemaVersion===1&&meta.gameId==='thumb-command'&&keys(marker,['enabled','defaultBoard'])&&marker.enabled===true&&marker.defaultBoard===THUMB_BOARDS.twoThumb;
+      }
+     }catch{/* Without the explicit capability, even a canonical empty feed is not proof of activation. */}
+     if(disposed)return;
+     if(!enabled){publish({status:'unavailable',gameId,data:null,catalog,message:TWO_THUMB_PENDING});return;}
+    }
     if(state.data&&(state.data.boardKey!==selectedBoard||state.data.rulesVersion!==capability.rulesVersion||state.data.policyVersion!==capability.leaderboard.policyVersion||['key','label','direction','tieBreak'].some(key=>state.data.metric[key]!==capability.leaderboard.metric[key])))publish({status:'loading',gameId,data:null,catalog,message:''});
     const boardResponse=await fetcher(GAME_ORIGIN+capability.publicLeaderboardPath+'?mode=ranked&limit=25'+(boardKey===null?'':'&board='+encodeURIComponent(boardKey)),options(signal));
     if(!boardResponse.ok){
-     if(gameId==='thumb-command'&&selectedBoard===THUMB_BOARDS.twoThumb&&[400,404,409,422,503].includes(boardResponse.status)){publish({status:'unavailable',gameId,data:null,catalog,message:'Two-Thumb standings are not available yet.'});return;}
+     if(gameId==='thumb-command'&&selectedBoard===THUMB_BOARDS.twoThumb&&[400,404,409,422,503].includes(boardResponse.status)){publish({status:'unavailable',gameId,data:null,catalog,message:TWO_THUMB_PENDING});return;}
      if(boardResponse.status===503){const failure=await boundedJson(boardResponse);if(failure?.code==='ranking_policy_unavailable'){publish({status:'unavailable',gameId,data:null,catalog,message:'Ranked standings are not available for this game yet.'});return;}}
      throw Error('Standings unavailable');
     }

@@ -73,3 +73,29 @@ test('HTTP failures, missing games, malformed/oversized responses and late compl
 test('all seven generated pages expose real entry links, exact CSP and no embedded fixture scores',()=>{
  for(const game of WEB_GAMES){const html=fs.readFileSync(new URL('../'+game.route,import.meta.url),'utf8'),info=fs.readFileSync(new URL('../'+(game.infoUrl.endsWith('/')?game.infoUrl+'index.html':game.infoUrl),import.meta.url),'utf8');assert.ok(html.includes(`data-game-id="${game.gameId}"`));assert.ok(html.includes(GAME_ORIGIN));assert.ok(html.includes('assets/game-leaderboards/client.mjs?v='));assert.ok(info.includes(`href="${game.route}"`));assert.ok(!html.includes('Synthetic player'));assert.ok(!html.includes('game:palace:play'));}
 });
+
+test('Two-Thumb requires its explicit live marker, not the legacy host empty HTTP 200',async()=>{
+ const two='tc-two-thumb-v1-l1-medium-blueguard-m1-a0',classic='tc-mission-v1-l1-medium-blueguard-m1-a0';
+ const spec=capability('thumb-command',{board:classic,rulesVersion:'tc-replay-v1',metric:{key:'score',label:'Points',direction:'desc',tieBreak:'earliest'}});
+ const urls=[],values={marker:null,rows:[]};
+ const fetcher=async(url,opts)=>{
+  assert.equal(opts.credentials,'omit');urls.push(new URL(url));
+  if(url===CATALOG_URL)return reply(catalog([spec]));
+  if(url.endsWith('/capabilities'))return reply({schemaVersion:1,gameId:'thumb-command',...(values.marker?{twoThumb:values.marker}:{})});
+  const requested=new URL(url).searchParams.get('board')||classic;
+  return reply({...board(spec,{rows:values.rows}),boardKey:requested});
+ };
+ const next=createGameBoardReader({gameId:'thumb-command',boardKey:two,fetcher});
+ const legacy=await fetcher(GAME_ORIGIN+spec.publicLeaderboardPath+'?mode=ranked&board='+two,{credentials:'omit'});assert.equal(legacy.status,200);assert.deepEqual((await legacy.json()).rows,[]);urls.length=0;
+ await next.load();assert.equal(next.snapshot().status,'unavailable');assert.equal(next.snapshot().data,null);assert.match(next.snapshot().message,/scores aren’t live yet/);assert.equal(urls.filter(x=>x.pathname.endsWith('/public-leaderboard')).length,0);
+ values.marker={enabled:true,defaultBoard:classic};await next.load();assert.equal(next.snapshot().status,'unavailable');assert.equal(urls.filter(x=>x.pathname.endsWith('/public-leaderboard')).length,0);
+ values.marker={enabled:true,defaultBoard:two};await next.load();assert.equal(next.snapshot().status,'empty');assert.equal(next.snapshot().data.boardKey,two);
+ values.rows=[row(1,{name:'Two-Thumb fixture'})];await next.load();assert.equal(next.snapshot().status,'ready');assert.equal(next.snapshot().data.rows[0].name,'Two-Thumb fixture');
+ values.marker=null;await next.load();assert.equal(next.snapshot().status,'unavailable');assert.equal(next.snapshot().data,null);next.dispose();
+ urls.length=0;values.rows=[row(1,{name:'Classic fixture'})];
+ const ordinary=createGameBoardReader({gameId:'thumb-command',fetcher});
+ await ordinary.load();assert.equal(ordinary.snapshot().data.boardKey,classic);
+ assert.equal(urls.some(x=>x.pathname.endsWith('/capabilities')),false);
+ assert.equal(urls.at(-1).searchParams.has('board'),false);
+ ordinary.dispose();
+});
