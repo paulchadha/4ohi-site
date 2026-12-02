@@ -1,5 +1,42 @@
 [
   {
+    "id": "palace-apple-weekend-test",
+    "slug": "palace-apple-weekend-test",
+    "title": "Palace Has a Weekend Job",
+    "description": "Palace’s next stop is private iPhone and iPad testing. There goes the weekend.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "productIds": [
+      "palace"
+    ],
+    "tags": [
+      "development",
+      "games",
+      "card-table"
+    ],
+    "status": "published",
+    "date": "2026-12-02",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/palace-apple-testing-web.jpg",
+    "imageAlt": "An ace of hearts hovers above a phone and tablet surrounded by chrome pachinko pins and a bright turquoise ring.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1200,
+      "height": 675,
+      "label": "Editorial illustration",
+      "caption": "An editorial illustration for Palace’s Apple testing update.",
+      "evidence": "Original Four of Hearts editorial illustration, approved December 2, 2026."
+    },
+    "intro": [
+      "Palace is our first game at Four of Hearts Interactive. It’s a card game with a simple goal: get rid of your cards before everyone else does. We’ve submitted the Android version to Google Play, and we’ve just finished a build for iPhone and iPad. We had plans this weekend. So did the deck. Guess who won.",
+      "Next up is TestFlight, Apple’s private testing app. We’ll check that players can sign in with Apple and play full games on both devices. The iPad has one job in particular: acknowledge that we played a card. An earlier build would sometimes ignore a perfectly legal tap, which is funny exactly once.",
+      "The Apple version isn’t available to download yet. First we have to finish a few hands without the iPad pretending it didn’t see our move."
+    ],
+    "body": [],
+    "publishedAt": "2026-12-02T19:47:32.379Z"
+  },
+  {
     "id": "palace-first-release",
     "slug": "palace-first-release",
     "title": "Palace Is Our First Release. Let’s Deal.",
@@ -17,7 +54,7 @@
     "status": "published",
     "date": "2026-11-30",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/palace-news/palace-google-play-leaderboard.jpg",
     "imageAlt": "Palace Android ranked leaderboard showing the Global Top 25 and top player.",
     "media": {
