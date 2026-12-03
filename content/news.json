@@ -1,5 +1,48 @@
 [
   {
+    "id": "thumb-command-two-pilots",
+    "slug": "thumb-command-two-pilots",
+    "title": "Thumb Command Has Two Pilots. They’re Both You.",
+    "description": "Two ships. One pilot. No one to blame.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "productIds": [
+      "thumb-command"
+    ],
+    "tags": [
+      "development",
+      "games",
+      "thumb-command"
+    ],
+    "status": "published",
+    "date": "2026-12-03",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/thumb-command-two-thumb-illustration.png",
+    "imageAlt": "A red ship and a blue ship fly side by side over a city as three alien craft approach from above.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Two ships. One pilot. No one to blame.",
+      "evidence": "Original Four of Hearts editorial illustration, approved December 3, 2026."
+    },
+    "intro": [
+      "We gave Thumb Command a wider battlefield. Then we tried to defend the whole thing with one thumb. Turns out the other thumb had been getting away with murder.",
+      "In the latest private Android test build, Campaign gives you two ships, one under each thumb. The battlefield stays wide, the invasion comes from the top, and the controls are wherever your thumbs land. We tried it on a real tablet, where there’s finally room to fly two ships without your hands holding a meeting in the middle of the screen.",
+      "Classic Ranked still has one ship so its scores stay comparable. The Thumb Command leaderboard now has separate Classic and Two-Thumb views. The existing Classic scores are still there; Two-Thumb scores aren’t live yet. For now, the second thumb has a ship. It doesn’t have bragging rights."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Thumb Command leaderboard",
+        "href": "https://4ohi.com/thumb-command-leaderboard.html"
+      }
+    ],
+    "body": [],
+    "publishedAt": "2026-12-03T16:46:53.143Z"
+  },
+  {
     "id": "palace-apple-weekend-test",
     "slug": "palace-apple-weekend-test",
     "title": "Palace Has a Weekend Job",
