@@ -1,5 +1,49 @@
 [
   {
+    "id": "gin-rummy-fewer-clicks",
+    "slug": "gin-rummy-fewer-clicks",
+    "title": "Gin Rummy: Fewer Clicks, More Dirty Looks",
+    "description": "Bigger cards, fewer steps to Ranked Play, and an offline opponent with nothing to say for itself.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "productIds": [
+      "gin-rummy"
+    ],
+    "tags": [
+      "development",
+      "games",
+      "gin-rummy"
+    ],
+    "status": "published",
+    "date": "2026-12-04",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/gin-rummy-first-score.png",
+    "imageAlt": "Editorial illustration for Four of Hearts’ Gin Rummy development update.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1734,
+      "height": 907,
+      "label": "Editorial illustration",
+      "caption": "Gin Rummy, from the Four of Hearts workshop.",
+      "evidence": "Original Four of Hearts editorial illustration approved December 4, 2026."
+    },
+    "intro": [
+      "Our first Gin Rummy playtest taught us two things: the cards were too small, and getting to the table felt like being transferred to another department. We kept the cards. We got rid of the departments.",
+      "Ranked Play is now the biggest button on the home screen. If you need to sign in, the game takes you straight to matchmaking afterward. Leaderboard, My Rankings, and offline Bot Play are easy to find. The bot is happy to play without Wi‑Fi and will not be taking questions about its discards.",
+      "At the table, the cards and draw piles are bigger. Your sets, runs, and unmatched cards each get their own space. Your latest draw wears a NEW tag, and when you pick a discard, the game shows how many points you’ll have left over. Ten or fewer and you can knock. Eleven and the door stays shut.",
+      "The new Android build is in testing. Ranked matches are two players, first to 100, and the public Top 25 counts verified match wins. No results have posted yet. For now, everyone is undefeated."
+    ],
+    "inlineLinks": [
+      {
+        "text": "public Top 25",
+        "href": "https://4ohi.com/gin-rummy-leaderboard.html"
+      }
+    ],
+    "body": [],
+    "publishedAt": "2026-12-04T21:25:45.591Z"
+  },
+  {
     "id": "thumb-command-two-pilots",
     "slug": "thumb-command-two-pilots",
     "title": "Thumb Command Has Two Pilots. They’re Both You.",
