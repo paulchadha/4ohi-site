@@ -59,6 +59,7 @@ const homeNews = ({news,articleFile,formatDate}) => `<section class="home-journa
 export const homepage=({groups,apps,news,articleFile,formatDate})=>{
   const games=Object.values(groups).flat();
   const picks=["reel-fun","gildenspire","sling-nouveau","chess","cribbage","princess-land"].map(key=>games.find(game=>game.key===key)).filter(Boolean);
+  const nextPicks=["gin-rummy","thumb-command","heartstack"].map(key=>games.find(game=>game.key===key)).filter(Boolean);
   const dispatch=news.find(item=>item.slug==="palace-first-release");
   const evergreen = `<section class="home-deal" aria-labelledby="home-deal-title">
     <div class="home-frame home-deal-grid">
@@ -81,8 +82,12 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
   <div class="home-lobby" id="studio-home" tabindex="-1">
     ${opening?`<nav class="home-skipbar home-frame" aria-label="Studio shortcuts"><a href="palace.html">Meet Palace</a><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a><a href="lifestyle-apps.html">Lifestyle apps</a></nav>`:''}
     <section class="home-shelf home-frame" aria-labelledby="home-shelf-title">
-      <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">Pick your kind of trouble.</h2><p>Palace is first out the door. Here’s what else we’ve been building. The fish and dragons remain in separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
-      <div class="production-card-grid home-picks">${picks.map(productCard).join("")}</div>
+      <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">The Four of Hearts lineup.</h2><p>Card tables, big adventures, and a few useful apps. The fish and dragons still have separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
+      <div class="production-card-grid home-picks">${[...picks,...nextPicks].map(productCard).join("")}</div>
+      <div class="home-app-shelf" style="margin-top:clamp(2rem,4vw,3.5rem)">
+        <header class="home-section-head"><div><p class="home-kicker">ALSO FROM 4OH</p><h3>Useful apps. No boss fights.</h3></div><a class="home-plain" href="lifestyle-apps.html">All apps <span aria-hidden="true">&#8599;</span></a></header>
+        <div class="production-card-grid home-picks">${apps.map(productCard).join("")}</div>
+      </div>
     </section>
     ${homeNews({news,articleFile,formatDate})}
     <section class="home-studio home-frame" aria-labelledby="home-studio-title"><div><p class="home-kicker">04 / THE STUDIO</p><h2 id="home-studio-title">Games with heart.<br>Apps with purpose.</h2><p>Independent software from South Dakota. Some of it has dragons. The negotiation app does not.</p><a class="home-plain" href="about.html">About Four of Hearts <span aria-hidden="true">↗</span></a></div><div class="home-app-links"><h3>Something useful for a change.</h3><ul>${apps.map(app=>`<li><a href="${app.infoUrl}">${app.title} <span>${app.type}</span></a></li>`).join("")}</ul><a class="home-plain" href="lifestyle-apps.html">Explore apps <span aria-hidden="true">↗</span></a></div></section>
