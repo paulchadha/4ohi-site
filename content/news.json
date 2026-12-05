@@ -1,5 +1,42 @@
 [
   {
+    "id": "fat-chops-and-friends-playtest",
+    "slug": "fat-chops-and-friends-playtest",
+    "title": "Fat Chops and Friends: The Cats Are in Testing. The Lunchbox Is Not Safe.",
+    "description": "A first look at Fat Chops and Friends: World Tour, now in playtesting.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "productIds": [],
+    "tags": [
+      "development",
+      "games"
+    ],
+    "status": "published",
+    "date": "2026-12-05",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/fat-chops-and-friends-world-tour.png",
+    "imageAlt": "An orange tabby, tuxedo kitten, and calico gather around a teal lunchbox beside the Fat Chops and Friends: World Tour title.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Fat Chops and Friends: World Tour.",
+      "evidence": "Original Four of Hearts editorial illustration approved December 5, 2026."
+    },
+    "intro": [
+      "Our newest game, Fat Chops and Friends: World Tour, starts with skinny cats, a lunchbox, and a deeply unserious ambition: become the roundest cat in town. In most games, you train to get stronger. Here, you see a snack and make a career decision.",
+      "The kids playing the early build are having a blast, and that’s the part we’re most excited about. A room full of kids is a pretty good test audience. If they’re bored, they don’t schedule a follow-up meeting. They leave.",
+      "We’re still testing. There’s no release date yet, but we’re excited to keep making this one. In the meantime, if anyone asks what happened to the snacks, the cats have retained counsel."
+    ],
+    "inlineStrong": [
+      "Fat Chops and Friends: World Tour"
+    ],
+    "body": [],
+    "publishedAt": "2026-12-05T16:37:39.163Z"
+  },
+  {
     "id": "gin-rummy-fewer-clicks",
     "slug": "gin-rummy-fewer-clicks",
     "title": "Gin Rummy: Fewer Clicks, More Dirty Looks",
