@@ -1,5 +1,71 @@
 [
   {
+    "id": "palace-is-out",
+    "slug": "palace-is-out",
+    "title": "Palace Is Live. Bragging Rights Are on the Board.",
+    "description": "Four of Hearts Interactive’s first release is available on Google Play. Play Palace and see who makes the Global Top 25.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "productIds": [
+      "palace"
+    ],
+    "tags": [
+      "games",
+      "card-table",
+      "palace"
+    ],
+    "status": "published",
+    "date": "2026-12-07",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/palace-opening-night.png",
+    "imageAlt": "A red heart card and two face-down cards beneath a brightly lit theater marquee.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Opening Night.",
+      "evidence": "Original Four of Hearts editorial illustration approved December 7, 2026."
+    },
+    "intro": [
+      "Four of Hearts Interactive just shipped its first game. Palace is out now on Google Play. And if you’ve spent years telling your family you’re unbeatable at cards, we’ve built a place for you to put that in writing.",
+      "The goal is simple: get rid of your cards first. The catch is that your last three are face down. Flip a card you can’t play and you pick up the pile. It’s a humbling thing to go from having one card left to needing both hands.",
+      "Play for a spot in the Top 25. Practice against bots offline, then take on real players in ranked matches with Palace Online. Only ranked matches between players count toward the public Palace leaderboard, which anyone can view. Winning at the kitchen table is still impressive. This is the version your cousins can’t dispute.",
+      "Your rating is public. Your email isn’t. The leaderboard shows your display name and rating. Bot practice stays on your device, and you don’t need an account to play it. We don’t sell personal information. Our privacy policy explains what online play uses and how to request deletion.",
+      "Palace is our first release, not our last. We’re preparing for iPhone and iPad testing, and more Four of Hearts games are in development. To everyone who helped us get this one out the door: thank you. Now let’s see who takes the top spot.",
+      "Get Palace on Google Play · $4.99 in the U.S. · Optional Palace Online subscription: $0.99/month in the U.S."
+    ],
+    "inlineStrong": [
+      "Play for a spot in the Top 25.",
+      "Your rating is public. Your email isn’t."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Palace is out now on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US"
+      },
+      {
+        "text": "Palace Online",
+        "href": "https://4ohi.com/palace-terms.html"
+      },
+      {
+        "text": "public Palace leaderboard",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      },
+      {
+        "text": "privacy policy",
+        "href": "https://4ohi.com/privacy.html"
+      },
+      {
+        "text": "Get Palace on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US"
+      }
+    ],
+    "body": [],
+    "publishedAt": "2026-12-07T13:28:31.505Z"
+  },
+  {
     "id": "fat-chops-and-friends-playtest",
     "slug": "fat-chops-and-friends-playtest",
     "title": "Fat Chops and Friends: The Cats Are in Testing. The Lunchbox Is Not Safe.",

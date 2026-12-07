@@ -32,3 +32,10 @@ test('malformed opening paragraphs and duplicate labels fail', () => {
   for (const intro of ['paragraph',[null],[' ']]) assert.throws(()=>validateArticleProse({intro}));
   assert.throws(()=>validateArticleProse({inlineLinks:[{text:'board',href:'https://4ohi.com/a'},{text:'board',href:'https://4ohi.com/b'}]}));
 });
+
+test('only the exact verified Palace Google Play link bypasses the first-party origin rule', () => {
+  const href = 'https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US';
+  const render = target => articleBody({intro:['Get Palace'], body:[], inlineLinks:[{text:'Get Palace',href:target}]});
+  assert.equal(render(href), '<p><a href="https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&amp;hl=en_US&amp;gl=US">Get Palace</a></p>');
+  assert.throws(() => render(href.replace('palacehostelrules', 'anothergame')));
+});

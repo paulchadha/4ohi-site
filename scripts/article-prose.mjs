@@ -9,7 +9,7 @@ export function validateArticleProse(article) {
   for (const link of article.inlineLinks) {
     if (!link || typeof link.text !== "string" || !link.text.trim() || labels.has(link.text) || typeof link.href !== "string") throw Error("Article inline link needs a unique label and URL");
     const url = new URL(link.href);
-    if (url.origin !== "https://4ohi.com" || url.username || url.password || /[\u0000-\u0020]/.test(link.href)) throw Error("Article inline links must use the public 4ohi.com HTTPS origin");
+    if ((url.origin !== "https://4ohi.com" && link.href !== "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US") || url.username || url.password || /[\u0000-\u0020]/.test(link.href)) throw Error("Article inline links must use the public 4ohi.com HTTPS origin or the verified Palace store listing");
     labels.add(link.text);
   }
 }
