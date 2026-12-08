@@ -85,7 +85,7 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
       <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">The Four of Hearts lineup.</h2><p>Card tables, big adventures, and a few useful apps. The fish and dragons still have separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
       <div class="production-card-grid home-picks">${[...picks,...nextPicks].map(productCard).join("")}</div>
       <div class="home-app-shelf" style="margin-top:clamp(2rem,4vw,3.5rem)">
-        <header class="home-section-head"><div><p class="home-kicker">ALSO FROM 4OH</p><h3>Useful apps. No boss fights.</h3></div><a class="home-plain" href="lifestyle-apps.html">All apps <span aria-hidden="true">&#8599;</span></a></header>
+        <header class="home-section-head"><div><p class="home-kicker">ALSO FROM 4OH</p><h3>Made for real life.</h3></div><a class="home-plain" href="lifestyle-apps.html">All apps <span aria-hidden="true">&#8599;</span></a></header>
         <div class="production-card-grid home-picks">${apps.map(productCard).join("")}</div>
       </div>
     </section>
