@@ -1,5 +1,42 @@
 [
   {
+    "id": "yotayeti-1000-puddles",
+    "slug": "yotayeti-1000-puddles",
+    "title": "YotaYeti 1000: We May Have Underestimated the Puddles",
+    "description": "A first look at YotaYeti 1000, our cross-country off-road game, from the New York waterfront to the Pacific.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [],
+    "tags": [
+      "games",
+      "development",
+      "racing"
+    ],
+    "status": "published",
+    "date": "2026-12-08",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/yotayeti-1000-river-crossing.png",
+    "imageAlt": "An expedition wagon splashes through a rocky creek as a yeti watches from the bank.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Original concept illustration, not a gameplay screenshot.",
+      "evidence": "Original Four of Hearts editorial artwork approved for this story."
+    },
+    "intro": [
+      "We’re building an off-road race across a fictional United States. YotaYeti 1000 starts on the New York waterfront and heads for the Pacific: eight days, sixteen stages, and several places where “road” is doing a lot of work.",
+      "Think Camel Trophy mud, G4 Challenge teamwork, and the cross-country personality of The Cannonball Run. You and your co-driver have to decide when to push, when to save the truck, and whether that shortcut is actually shorter once you’ve spent twenty minutes getting out of it.",
+      "Our orange No. 27 expedition wagon has already turned wheels on an Android phone in Utah’s Red Rock Run. A separate automated test drove all sixteen stages to the Pacific. The computer made it look very sensible. We don’t expect that to last once people start driving.",
+      "YotaYeti 1000 is in development. No release date yet. In the meantime, the map says there’s a road. We’re looking into that."
+    ],
+    "body": [],
+    "publishedAt": "2026-12-08T21:46:00.000Z"
+  },
+  {
     "id": "palace-is-out",
     "slug": "palace-is-out",
     "title": "Palace Is Live. Bragging Rights Are on the Board.",
