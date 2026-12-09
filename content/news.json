@@ -1,5 +1,56 @@
 [
   {
+    "id": "yotayeti-1000-the-shortcut",
+    "slug": "yotayeti-1000-the-shortcut",
+    "title": "YotaYeti 1000: The Shortcut Has a Complaint Department",
+    "description": "Two fictional off-road practice courses in YotaYeti 1000 take their cues from Moab and Big Bend.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [],
+    "tags": [
+      "games",
+      "development",
+      "racing"
+    ],
+    "status": "published",
+    "date": "2026-12-09",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/yotayeti-1000-trail-lab-route-boards.png",
+    "imageAlt": "Side-by-side route maps and elevation profiles for Slickrock Skyline and Arroyo Gap.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1040,
+      "height": 2250,
+      "label": "Trail Lab route diagrams",
+      "caption": "Route and elevation diagrams for the two fictional Trail Lab courses. Not a gameplay screenshot or a real-world trail map.",
+      "evidence": "Approved Four of Hearts route and elevation diagrams from the fictional Trail Lab courses."
+    },
+    "intro": [
+      "A good off-road shortcut should save time. A great one makes your co-driver ask whether you’ve considered the longer route. We built two practice tracks for YotaYeti 1000 to see how that conversation goes.",
+      "Slickrock Skyline takes its cues from Hell’s Revenge near Moab: rounded sandstone, narrow ridges, and a choice between the wider Mesa Loop and a steep climb called Knife Fin. Arroyo Gap, inspired by Big Bend’s Black Gap Road, trades sandstone ridges for loose rock and a dry wash. You can stay on Bench Road or cut down into the wash. The little line on the map is very persuasive. It does not have to drive the truck.",
+      "Both are fictional courses in Trail Lab, a practice area separate from the cross-country campaign. We drove the opening of each on an Android phone and checked that the expedition save stayed intact. They’re still in development, with no public release date."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Hell’s Revenge near Moab",
+        "href": "https://www.blm.gov/visit/hells-revenge-trailhead"
+      },
+      {
+        "text": "Big Bend’s Black Gap Road",
+        "href": "https://www.nps.gov/bibe/planyourvisit/black-gap-road.htm"
+      }
+    ],
+    "inlineStrong": [
+      "Slickrock Skyline",
+      "Arroyo Gap",
+      "Trail Lab"
+    ],
+    "body": [],
+    "publishedAt": "2026-12-09T18:43:14.849Z"
+  },
+  {
     "id": "yotayeti-1000-puddles",
     "slug": "yotayeti-1000-puddles",
     "title": "YotaYeti 1000: We May Have Underestimated the Puddles",

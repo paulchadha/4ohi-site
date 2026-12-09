@@ -9,7 +9,7 @@ export function validateArticleProse(article) {
   for (const link of article.inlineLinks) {
     if (!link || typeof link.text !== "string" || !link.text.trim() || labels.has(link.text) || typeof link.href !== "string") throw Error("Article inline link needs a unique label and URL");
     const url = new URL(link.href);
-    if ((url.origin !== "https://4ohi.com" && link.href !== "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US") || url.username || url.password || /[\u0000-\u0020]/.test(link.href)) throw Error("Article inline links must use the public 4ohi.com HTTPS origin or the verified Palace store listing");
+    if ((url.origin !== "https://4ohi.com" && link.href !== "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US" && link.href !== "https://www.blm.gov/visit/hells-revenge-trailhead" && link.href !== "https://www.nps.gov/bibe/planyourvisit/black-gap-road.htm") || url.username || url.password || /[\u0000-\u0020]/.test(link.href)) throw Error("Article inline links must use the public 4ohi.com HTTPS origin or an explicitly approved external link");
     labels.add(link.text);
   }
 }
