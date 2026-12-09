@@ -64,3 +64,105 @@ body[data-studio-polish="board"] #main :is(.suite-board-table-wrap,.chess-board-
  body[data-studio-polish="board"] #main :is(.suite-board-panel,.palace-board-panel){min-width:0}
  body[data-studio-polish="news"] #main .article-aside{padding:1rem}
 }
+
+/* Interior-only studio palette. Leave full-bleed game art and the homepage alone. */
+body[data-studio-polish] #main {
+  --interior-cream:#fff8ee;
+  --interior-blush:#fae6ee;
+  --interior-lavender:#eee9fc;
+  --interior-mint:#e7f4ef;
+  --interior-blue:#e8f1fc;
+  --interior-space:clamp(2.35rem,5.2vw,5rem);
+  --interior-shadow:0 14px 34px #24376314;
+}
+
+body[data-studio-polish] #main :is(.production-detail-body,.card-game-rules,.about-editorial,.journal-feed){
+  color:var(--polish-ink);background:var(--interior-cream);padding-block:var(--interior-space)
+}
+body[data-studio-polish] #main .product-swipe-gallery{
+  background:linear-gradient(118deg,var(--interior-lavender),var(--interior-cream) 77%)
+}
+body[data-studio-polish] #main .product-journal{
+  background:linear-gradient(120deg,var(--interior-cream) 32%,var(--interior-blush))
+}
+body[data-studio-polish] #main :is(.production-related,.card-game-company,.expansion-art-story,.whomly-process,.sleep-night,.sleep-patterns,.rf-fish-section,.gildenspire-feature){
+  background:var(--interior-lavender);color:var(--polish-ink);padding-block:var(--interior-space)
+}
+body[data-studio-polish] #main :is(.production-related,.card-game-company,.expansion-art-story,.whomly-process,.sleep-night,.sleep-patterns,.rf-fish-section,.gildenspire-feature) :is(h2,h3,.production-eyebrow){
+  color:var(--polish-ink)
+}
+body[data-studio-polish] #main :is(.production-related,.card-game-company,.expansion-art-story,.whomly-process,.sleep-night,.sleep-patterns,.rf-fish-section,.gildenspire-feature) :is(p,figcaption){
+  color:var(--polish-copy)
+}
+body[data-studio-polish] #main :is(.production-related,.card-game-company,.expansion-art-story,.whomly-process,.sleep-night,.sleep-patterns,.rf-fish-section,.gildenspire-feature) :is(.text-link,figcaption a,strong,.app-three-steps span){
+  color:#214b87
+}
+body[data-studio-polish] #main :is(.whomly-process,.rf-fish-section,.expansion-art-story){
+  background:var(--interior-mint)
+}
+body[data-studio-polish] #main .sleep-patterns .honesty-note{
+  color:var(--polish-copy);background:var(--polish-panel);border-color:#9375bf
+}
+body[data-studio-polish] #main :is(.sleep-capabilities article,.rf-availability){
+  background:var(--polish-panel);color:var(--polish-ink);border-color:var(--polish-line)
+}
+body[data-studio-polish] #main .whomly-process :is(.app-three-steps,.app-three-steps article){
+  border-color:#b4c8c3
+}
+body[data-studio-polish] #main :is(.card-game-company,.production-related,.rf-fish-section,.gildenspire-feature) :is(a:not(.button),.button.secondary){
+  color:#214b87
+}
+body[data-studio-polish] #main :is(.card-game-company,.production-related,.rf-fish-section,.gildenspire-feature) .button.secondary{
+  background:var(--polish-panel);border-color:#7386af
+}
+
+body[data-studio-polish] #main .production-detail-hero:not(.bobby-protector-hero){
+  --interior-product-wash:var(--interior-blue);
+  background:radial-gradient(ellipse at 85% 18%,var(--interior-product-wash),transparent 69%),var(--interior-cream);
+  color:var(--polish-ink);border-color:var(--polish-line)
+}
+body.product-fat-chops-and-friends[data-studio-polish] #main .production-detail-hero{--interior-product-wash:var(--interior-blush)}
+body.product-yotayeti-1000[data-studio-polish] #main .production-detail-hero{--interior-product-wash:var(--interior-mint)}
+body:is(.product-princess-land,.product-unicorn-land,.product-heartstack)[data-studio-polish] #main .production-detail-hero{--interior-product-wash:var(--interior-lavender)}
+body[data-studio-polish] #main .production-detail-hero:not(.bobby-protector-hero) :is(h1,figcaption,.production-detail-summary,.production-detail-status>span:last-child){
+  color:var(--polish-ink)
+}
+body[data-studio-polish] #main .production-detail-hero:not(.bobby-protector-hero) .production-eyebrow{color:var(--polish-red)}
+body[data-studio-polish] #main .production-detail-hero:not(.bobby-protector-hero) .button.secondary{
+  color:var(--polish-ink);background:var(--polish-panel);border-color:#7386af
+}
+body[data-studio-polish] #main .production-detail-hero:not(.bobby-protector-hero) figure img{box-shadow:var(--interior-shadow)}
+
+body[data-studio-polish] #main :is(.card-game-hero,.tt-hero){
+  background:radial-gradient(ellipse at 84% 18%,color-mix(in srgb,var(--game-accent,#bcb7f0) 28%,white),transparent 69%),var(--interior-cream);
+  color:var(--polish-ink);border-color:var(--polish-line)
+}
+body[data-studio-polish] #main :is(.card-game-hero,.tt-hero) :is(h1,h2,.card-game-tagline,.card-game-heading>p:last-of-type,.tt-lede,figcaption,figcaption a,.gin-build-capture summary,.gin-build-capture p){
+  color:var(--polish-ink)
+}
+body[data-studio-polish] #main :is(.card-game-hero,.tt-hero) .production-eyebrow{color:var(--polish-red)}
+body[data-studio-polish] #main :is(.card-game-hero,.tt-hero) .button.secondary{
+  color:var(--polish-ink);background:var(--polish-panel);border-color:#7386af
+}
+body[data-studio-polish] #main :is(.card-game-hero,.tt-hero) figure img{box-shadow:var(--interior-shadow)}
+body[data-studio-polish] #main :is(.card-game-facts span,.gin-build-capture){
+  border-color:#b9bfd4;background:#fffdfa9c
+}
+
+body[data-studio-polish="catalog"] #main :is(.card-collection,.production-lineup-intro){
+  color:var(--polish-ink);background:var(--interior-lavender);padding-block:var(--interior-space)
+}
+body[data-studio-polish="catalog"] #main :is(.card-collection,.production-lineup-intro) :is(h2,.production-eyebrow,p){
+  color:var(--polish-ink)
+}
+
+body[data-studio-polish] #main :is(.gildenspire-core,.gildenspire-dragons,.gildenspire-golden){
+  color:var(--polish-ink);padding-block:var(--interior-space)
+}
+body[data-studio-polish] #main .gildenspire-core{background:var(--interior-cream)}
+body[data-studio-polish] #main .gildenspire-dragons{background:var(--interior-blue)}
+body[data-studio-polish] #main .gildenspire-golden{background:var(--interior-blush)}
+body[data-studio-polish] #main :is(.gildenspire-dragons,.gildenspire-golden) :is(h2,p,strong,li span){color:var(--polish-ink)}
+body[data-studio-polish] #main .gildenspire-dragons li{background:var(--polish-panel);border-color:var(--polish-line)}
+body[data-studio-polish] #main :is(.gildenspire-dragons,.gildenspire-golden) :is(img,.gildenspire-picture){box-shadow:var(--interior-shadow)}
+body[data-studio-polish] #main :is(.gildenspire-dragons,.gildenspire-golden) .production-eyebrow{color:var(--polish-red)}
