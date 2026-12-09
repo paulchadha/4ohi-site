@@ -1,3 +1,6 @@
-/* Keep the entire launcher badge and title inside the site tile. */
-.palace-front-page .home-game-art img[src^="assets/card-family-2026/"],.production-card .production-card-art img[src^="assets/card-family-2026/"]{object-fit:contain}
-.palace-front-page .home-game-art:has(img[src^="assets/card-family-2026/"]),.production-card .production-card-art:has(img[src^="assets/card-family-2026/"]){background:#1c1524}
+/* The Nine Games: one frame and typography, distinct colors. */
+.palace-front-page .home-game-art img[src*="-unified.webp"],.production-card .production-card-art img[src*="-unified.webp"]{object-fit:contain}
+.palace-front-page .home-game-art:has(img[src*="-unified.webp"]),.production-card .production-card-art:has(img[src*="-unified.webp"]){background:#182131}
+.card-family-banner{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(5px,1.5vw,18px);width:100%;height:100%;min-height:0;padding:clamp(5px,2vw,22px);overflow:hidden;border-radius:inherit;background:linear-gradient(128deg,var(--card-family-tone),#131b2a);border:1px solid #ffffff24;color:#fff2dd}
+.showcase-art .card-family-banner img,.card-story-image .card-family-banner img{width:100%;height:auto;max-height:100%;aspect-ratio:1;object-fit:contain;min-width:0;background:none;border:0;border-radius:16%;box-shadow:0 4px 14px #0004}
+.card-family-banner strong{font:700 clamp(.75rem,3vw,2.5rem)/1.05 Georgia,serif;letter-spacing:-.025em;text-wrap:balance;color:inherit}.card-story-image .card-family-banner strong{font-size:clamp(.8rem,2vw,1.45rem)}
