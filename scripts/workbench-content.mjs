@@ -56,7 +56,7 @@ export function loadArticles(root) {
   return published;
 }
 
-export const notesFor = (articles, product) => articles.filter(a => a.productIds.includes(product.id));
+export const notesFor = (articles, product) => articles.filter(a => a.productIds.includes(product.id) || (product.relatedNews || []).includes(a.slug));
 export const productArchive = product => `news-product-${product.id}.html`;
 const meta = a => `<div class="workbench-meta"><span>${articleTypes[a.articleType]}</span><span>Published <time datetime="${a.date}">${formatDate(a.date)}</time></span></div>`;
 export const articleArtworkAttributes = image => image === "assets/sling-bling/money-monsters-512-b1b77b7ed32c.webp" ? ' style="aspect-ratio:1;object-fit:contain;max-width:512px;margin-inline:auto;background:#0dc5a6"' : "";
@@ -64,6 +64,8 @@ export const articleArtworkAttributes = image => image === "assets/sling-bling/m
 export const notePreview = (a, heading = "h3") => `<article class="workbench-note" lang="en" data-original-language translate="no">${newsVisual(a,{variant:"note"})}${meta(a)}${workDateContext(a,{compact:true})}<${heading}><a href="${articleFile(a.slug)}">${escapeHtml(a.title)}</a></${heading}><p>${escapeHtml(a.description)}</p><a class="text-link" href="${articleFile(a.slug)}">Read the development diary <span aria-hidden="true">→</span></a></article>`;
 
 export const workbenchGoals = Object.freeze({
+  "yotayeti-1000":["Route and driving","Make every overland route choice count."],
+  "fat-chops-and-friends":["Two-thumb playtesting","Make both cats easy to steer and hard to feed equally."],
   "gloze": ["Design direction · active development", "Make words. Make believe. A full 45-second spelling round, definition challenges and useful prizes are the design. Implementation and testing are underway; the concept gallery is not evidence of a playable release. Confidence, regrettably, is available without a dictionary."],
   "reel-fun": [
     "Design direction · active development",

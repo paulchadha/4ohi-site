@@ -85,8 +85,26 @@
 .palace-front-page :is(#palace-photo-0:focus-visible ~ .p4-marquee-poster label[for="palace-photo-0"],#palace-photo-1:focus-visible ~ .p4-marquee-poster label[for="palace-photo-1"],#palace-photo-2:focus-visible ~ .p4-marquee-poster label[for="palace-photo-2"]){outline:3px solid #123aa5;outline-offset:2px}
 .palace-front-page .home-lobby:focus{outline:none}
 .palace-front-page .home-lobby{scroll-margin-top:80px}
-.palace-front-page .home-skipbar{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin:0 0 28px;padding:0 0 1rem;border-bottom:1px solid #ddc9bd}
+.palace-front-page .home-skipbar{display:flex;flex-wrap:wrap;gap:.65rem 1.4rem;margin:0 auto 28px;padding:0 0 1rem;border-bottom:1px solid #ddc9bd}
 .palace-front-page .home-skipbar a{color:inherit;text-decoration:underline;text-underline-offset:.21em;font-weight:750}
 .palace-front-page .palace-opening[data-palace-campaign="live"]{background:radial-gradient(ellipse at 92% 10%,#aee6fa 0,transparent 43%),radial-gradient(ellipse at 72% 110%,#ffe4a9 0,transparent 49%),#fff5e2}
 @media(max-width:760px){.palace-front-page .p4-marquee-shell{width:calc(100% - 34px)}.palace-front-page .p4-marquee-grid{grid-template-columns:minmax(0,1fr);gap:.9rem}.palace-front-page .p4-marquee-copy h1{font-size:clamp(4.3rem,15vw,7rem)}.palace-front-page .p4-marquee-detail{margin-bottom:.75rem}.palace-front-page .p4-marquee-mast{margin-bottom:1.15rem}.palace-front-page .palace-opening::before{width:95%;top:-10%}}
 @media(max-width:380px){.palace-front-page .p4-marquee-shell{width:calc(100% - 28px)}.palace-front-page .p4-marquee-controls label span{display:none}.palace-front-page .p4-marquee-poster-top{font-size:.56rem}}
+
+/* Compact game shelf; keep news and lifestyle cards at their existing sizes. */
+.palace-front-page #home-shelf-title{font-size:clamp(1.8rem,3.3vw,3rem)}
+.palace-front-page .home-game-lineup{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem;list-style:none;margin:0;padding:0}
+.palace-front-page .home-game-lineup li{min-width:0;display:flex}
+.palace-front-page .home-game-tile{display:flex;flex-direction:column;flex:1;min-width:0;border:1px solid #ddc9bd;border-radius:.65rem;overflow:hidden;color:#292031;background:#fffaf3;text-decoration:none}
+.palace-front-page .home-game-tile:hover{border-color:#8e3551}
+.palace-front-page .home-game-tile:focus-visible{outline:3px solid #2948a6;outline-offset:3px}
+.palace-front-page .home-game-art{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#172739}
+.palace-front-page .home-game-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.palace-front-page .home-game-copy{display:grid;gap:.25rem;padding:.55rem .65rem .65rem}
+.palace-front-page .home-game-copy strong{font-size:clamp(.92rem,1.15vw,1.08rem);line-height:1.2;overflow-wrap:anywhere}
+.palace-front-page .home-game-copy small{font-size:.74rem;line-height:1.2;color:#5f4a54}
+@media(max-width:1000px){.palace-front-page .home-game-lineup{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:660px){.palace-front-page .home-game-lineup{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.palace-front-page .home-game-copy{padding:.5rem}}
+@media(max-width:355px){.palace-front-page .home-game-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.palace-front-page .home-game-tile[href="fat-chops-and-friends.html"] img{object-fit:contain;background:#fff4e5}
