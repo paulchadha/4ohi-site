@@ -10,3 +10,13 @@
 
 .lifestyle-product-marks{display:grid;grid-template-columns:repeat(2,minmax(0,210px));gap:1rem;justify-content:center}.lifestyle-product-marks img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:28px;border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.28)}
 @media(max-width:700px){.lifestyle-product-marks{justify-content:start;grid-template-columns:repeat(2,minmax(0,140px))}}
+
+/* Purpose-built launchers in catalog cards; do not crop marks or alter editorial art. */
+.production-page .production-card-art img[src*="app-launchers-2026/sovinto.webp"],.palace-front-page .home-picks .production-card-art img[src*="app-launchers-2026/sovinto.webp"],.production-card-art img[src*="app-launchers-2026/sovinto.webp"]{object-fit:contain;background:#f8ead5}
+.production-page .production-card-art img[src*="app-launchers-2026/sleep-amigo.webp"],.palace-front-page .home-picks .production-card-art img[src*="app-launchers-2026/sleep-amigo.webp"],.production-card-art img[src*="app-launchers-2026/sleep-amigo.webp"]{object-fit:contain;background:#4b3d93}
+.production-page .production-card-art img[src*="app-launchers-2026/whomly.webp"],.palace-front-page .home-picks .production-card-art img[src*="app-launchers-2026/whomly.webp"],.production-card-art img[src*="app-launchers-2026/whomly.webp"]{object-fit:contain;background:#b4eaf8}
+.home-game-art img[src*="app-launchers-2026/unicorn-land-adventures.webp"],.production-card-art img[src*="app-launchers-2026/unicorn-land-adventures.webp"],.production-tile-art img[src*="app-launchers-2026/unicorn-land-adventures.webp"]{object-position:center 26%;background:#57bcea}
+
+.palace-front-page .home-game-lineup .home-game-art img[src*="app-launchers-2026/unicorn-land-adventures.webp"],.production-card .production-card-art img[src*="app-launchers-2026/unicorn-land-adventures.webp"],.production-tile .production-tile-art img[src*="app-launchers-2026/unicorn-land-adventures.webp"]{object-fit:cover;object-position:center 26%}
+
+.showcase-art[href] img[src*="app-launchers-2026/unicorn-land-adventures.webp"]{object-fit:cover!important;object-position:center 26%!important;background:#57bcea}
