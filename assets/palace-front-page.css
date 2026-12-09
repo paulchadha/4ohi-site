@@ -107,4 +107,5 @@
 @media(max-width:660px){.palace-front-page .home-game-lineup{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.palace-front-page .home-game-copy{padding:.5rem}}
 @media(max-width:355px){.palace-front-page .home-game-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-.palace-front-page .home-game-tile[href="fat-chops-and-friends.html"] img{object-fit:contain;background:#fff4e5}
+.palace-front-page .home-game-tile[href="fat-chops-and-friends.html"] img{object-fit:contain;background:#fd533a}
+.palace-front-page .home-game-tile[href="yotayeti-1000.html"] img{object-fit:contain;background:#00292d}
