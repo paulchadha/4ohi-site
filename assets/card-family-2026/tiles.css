@@ -1,0 +1,3 @@
+/* Keep the entire launcher badge and title inside the site tile. */
+.palace-front-page .home-game-art img[src^="assets/card-family-2026/"],.production-card .production-card-art img[src^="assets/card-family-2026/"]{object-fit:contain}
+.palace-front-page .home-game-art:has(img[src^="assets/card-family-2026/"]),.production-card .production-card-art:has(img[src^="assets/card-family-2026/"]){background:#1c1524}

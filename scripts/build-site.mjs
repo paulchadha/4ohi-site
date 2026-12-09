@@ -206,7 +206,7 @@ const head = ({ title, description, path, image = "assets/og-palace-app-world.jp
   <link rel="stylesheet" href="assets/news-visuals.css">${path === "/news.html" && !noindex ? '\n  <link rel="stylesheet" href="assets/news-editorial-20261107.css">' : ""}
   ${['/','/games.html','/games/evil-doom-boy/'].includes(path)?'<link rel="stylesheet" href="assets/evil-doom-reference.css">':''}
   <link rel="stylesheet" href="assets/sling-bling.css">
-  <link rel="stylesheet" href="assets/swipe-carousel.css">
+  <link rel="stylesheet" href="assets/swipe-carousel.css">${["/","/games.html"].includes(path)?'\n  <link rel="stylesheet" href="assets/card-family-2026/tiles.css">':""}
   <noscript><link rel="stylesheet" href="assets/workbench-nojs.css"></noscript>
   <link rel="alternate" type="application/rss+xml" title="Notes from the Workbench" href="feed.xml">
   <script src="assets/asset-manifest.js" defer></script>
