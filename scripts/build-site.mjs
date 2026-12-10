@@ -1,4 +1,5 @@
 import { withStudioPolish } from "./studio-polish.mjs";
+import { gameSearchMetadata } from "./game-search-metadata.mjs";
 import { palaceProductPage, palaceProductAlt, palaceProductImage, palaceIsLive } from "./palace-product-page.mjs";
 import { retargetRetiredPalaceLinks } from "./rewrite-retired-palace.mjs";
 import { newsMediaInfo, newsVisual, workDateContext, developmentTimeline } from "./news-visuals.mjs";
@@ -235,7 +236,10 @@ const head = ({ title, description, path, image = "assets/og-palace-app-world.jp
 const page = ({ title, description, path, current, content, image, imageAlt, type, jsonLd, noindex, script, bodyClass = "" }) => {
   const journalProduct = !noindex && productCatalog.find(product => path === `/${product.infoUrl.replace(/index\.html$/, "")}`);
   const suiteBoardProduct = WEB_GAMES.find(game => path === '/' + game.infoUrl);
-  return `${head({ title, description, path, image, imageAlt, type, jsonLd, noindex, script, originalLanguage: current === "news" })}
+  const search = journalProduct?.category === "game"
+    ? gameSearchMetadata({ product: journalProduct, title, description, path, image, previous: jsonLd, siteUrl, company })
+    : { title, description, jsonLd };
+  return `${head({ ...search, path, image, imageAlt, type, noindex, script, originalLanguage: current === "news" })}
 <body class="${bodyClass}">
   <a class="skip-link" href="#main">Skip to content</a>
   ${nav(current)}
@@ -280,7 +284,7 @@ write("index.html", page({
   bodyClass: "company-home palace-front-page",
   image: "assets/palace-news/palace-google-play-leaderboard.jpg",
   imageAlt: "Palace Android screenshot of the Global Top 25 ranked leaderboard",
-  jsonLd: { "@context":"https://schema.org", "@type":"Organization", name:company, alternateName:"4OH", slogan:"Independent software. Built with a point of view.", url:siteUrl + "/", logo:siteUrl + "/assets/brand-mark-4oh.webp", email:"support@4ohi.com", description:"An independent South Dakota software studio creating original games, practical software solutions, and custom applications." },
+  jsonLd: { "@context":"https://schema.org", "@type":"Organization", "@id":siteUrl + "/#organization", name:company, alternateName:"4OH", slogan:"Independent software. Built with a point of view.", url:siteUrl + "/", logo:siteUrl + "/assets/brand-mark-4oh.webp", email:"support@4ohi.com", description:"An independent South Dakota software studio creating original games, practical software solutions, and custom applications." },
   script: '<link rel="stylesheet" href="assets/palace-front-page.css">',
   content: homepage({ groups:productGroups, apps:appCatalog, news, articleFile, formatDate })
 }));
@@ -635,9 +639,12 @@ const sitemapFiles = [
   "palace-faq.html", "about.html", "support.html", "privacy.html", "security.html", "terms.html", "contact.html"
 ];
 
+const sitemapRoute = file => file === "index.html" ? "" : file === "thumb-command.html" ? "games/thumb-command/" : file.replace(/index\.html$/, "");
+const sitemapRoutes = [...new Set([...sitemapFiles.map(sitemapRoute), ...gameCatalog.map(game => sitemapRoute(game.infoUrl))])];
+
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemapFiles.map((file) => `  <url><loc>${siteUrl}/${file === "index.html" ? "" : file === "thumb-command.html" ? "games/thumb-command/" : file === "games/evil-doom-boy/index.html" ? "games/evil-doom-boy/" : file}</loc></url>`).join("\n")}
+${sitemapRoutes.map((route) => `  <url><loc>${siteUrl}/${route}</loc></url>`).join("\n")}
 </urlset>`);
 
 write("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
