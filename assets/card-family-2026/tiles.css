@@ -1,3 +1,18 @@
-/* Keep the entire launcher badge and title inside the site tile. */
-.palace-front-page .home-game-art img[src^="assets/card-family-2026/"],.production-card .production-card-art img[src^="assets/card-family-2026/"]{object-fit:contain}
-.palace-front-page .home-game-art:has(img[src^="assets/card-family-2026/"]),.production-card .production-card-art:has(img[src^="assets/card-family-2026/"]){background:#1c1524}
+/* Square launcher art needs a square frame: preserve the complete badge and title without side bars. */
+.palace-front-page .home-game-art:has(>img[src^="assets/card-family-2026/"]),
+.production-card .production-card-art:has(>img[src^="assets/card-family-2026/"]),
+.card-story-image:has(>img[src^="assets/card-family-2026/"]){
+  aspect-ratio:1;
+}
+.showcase-card .showcase-art:has(>img[src^="assets/card-family-2026/"]){
+  aspect-ratio:1;
+  height:auto;
+  width:min(100%,380px);
+  justify-self:center;
+}
+:where(.home-game-art,.production-card-art,.card-story-image,.showcase-art)>img[src^="assets/card-family-2026/"]{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
