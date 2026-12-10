@@ -1,3 +1,4 @@
+import { gameSearchMarkup } from "./game-search-content.mjs";
 import { cardFamilyArt } from "./card-family-art.mjs";
 import { palaceOpening } from "./palace-home-campaign.mjs";
 import { bobbyHero } from "./bobby-protector-content.mjs";
@@ -97,6 +98,7 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
 };
 
 export const gamesPage=({groups})=>`<section class="production-hero production-games-hero"><div class="production-shell production-hero-grid"><div class="production-hero-copy"><p class="production-eyebrow">${text("GAMES WITH HEART · BUILT IN SOUTH DAKOTA","GAMES WITH HEART · BUILT ON THE PRAIRIE")}</p><h1>${text("Fun is serious work.","Fun is serious work.")}<em>${text("We brought snacks.","We brought snacks. And a toque.")}</em></h1><p>${text("Dragons, card tables, and a bread dinosaur with a defense budget. We have several excellent explanations. None are particularly brief.","Dragons, card tables, and a bread dinosaur with a defence budget. Several excellent explanations, all delivered politely.")}</p></div></div></section>
+${gameSearchMarkup()}
 ${collection("new-tabletop-games","NEW AT THE TABLE","Chess and Cribbage. Pull up a chair.",groups["card-games"].filter(p=>["chess","cribbage"].includes(p.key)))}
 ${productShowcase([...groups["arcade-adventure"],...groups["puzzle-creative"],...groups["card-games"]],{id:"catalog-game-showcase"})}
 <section class="production-lineup-intro"><div class="production-shell"><p class="production-eyebrow">THE CURRENT 4OH LINEUP</p><h2>Games with a point of view.</h2><p>Some games ask for a plan. Some ask for good aim. The queen of spades asks whether you have considered having a more difficult afternoon.</p></div></section>

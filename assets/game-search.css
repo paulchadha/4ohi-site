@@ -1,0 +1,45 @@
+.game-search {
+  margin-block: clamp(1.25rem, 4vw, 2.5rem);
+}
+.game-search[hidden], #game-search-results[hidden] { display: none; }
+.game-search form, .game-search-status, #game-search-results { max-inline-size: 44rem; }
+.game-search label { display: block; font-weight: 700; margin-block-end: .45rem; }
+.game-search-controls { display: flex; gap: .5rem; align-items: stretch; }
+.game-search-controls input, .game-search-controls button {
+  font: inherit;
+  min-block-size: 44px;
+  border: 1px solid #a7a4b6;
+  border-radius: .65rem;
+  background: #fff;
+  color: #252339;
+  padding: .55rem .75rem;
+}
+.game-search-controls input { flex: 1; min-inline-size: 0; }
+.game-search-controls input::placeholder { color: #605b72; }
+.game-search-controls button:disabled { color: #6a6678; }
+.game-search-controls button:not(:disabled) { cursor: pointer; }
+.game-search :is(input, button, a):focus-visible { outline: 3px solid #533da1; outline-offset: 3px; }
+.game-search-status { margin-block: .55rem; }
+.game-search-status:empty { margin: 0; }
+#game-search-results {
+  display: grid;
+  gap: .45rem;
+  list-style: none;
+  margin-block: 0;
+  padding: 0;
+}
+#game-search-results a {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .25rem .7rem;
+  min-block-size: 44px;
+  padding: .4rem .7rem;
+  border-radius: .6rem;
+  background: #f6f4fd;
+  color: #27243d;
+  text-decoration: none;
+}
+#game-search-results a:hover strong { text-decoration: underline; }
+#game-search-results small { color: #5b5670; }
