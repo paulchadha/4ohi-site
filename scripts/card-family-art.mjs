@@ -11,7 +11,7 @@ export const cardFamilyArt=Object.freeze({
     "size": 600
   },
   "solitaire": {
-    "src": "assets/card-family-2026/solitaire.webp",
+    "src": "assets/card-family-2026/solitaire-jade.webp",
     "alt": "Four of Hearts Solitaire app icon",
     "size": 600
   },
