@@ -1,5 +1,48 @@
 [
   {
+    "id": "find-your-game-faster",
+    "slug": "find-your-game-faster",
+    "title": "From Gin Rummy to YotaYeti 1000: Find Your Game Faster",
+    "description": "Search the Four of Hearts Games catalog by name and jump straight to a game’s page.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [
+      "gin-rummy",
+      "yotayeti-1000"
+    ],
+    "tags": [
+      "games",
+      "development",
+      "company"
+    ],
+    "status": "published",
+    "date": "2026-12-11",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/4ohi-find-your-game-four-hearts.png",
+    "imageAlt": "A magnifying glass highlights four cards, each with one red heart, between an orange off-road truck and a chess knight.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1536,
+      "height": 1024,
+      "label": "Editorial illustration",
+      "caption": "A closer look at the Four of Hearts game shelf. Editorial illustration.",
+      "evidence": "Exact revised editorial illustration approved December 11, 2026."
+    },
+    "intro": [
+      "You can now search the Four of Hearts Games catalog by name. Type “Gin” for Gin Rummy or “Yota Yeti” for YotaYeti 1000, then tap the result to go straight to the game’s page. If you don’t know what you’re in the mood for, you can still browse the whole shelf. And what you type stays in your browser.",
+      "From all of us at Four of Hearts, have a great weekend. We hope you get to do something fun, even if it’s just one quick game of cards. Around here, that usually means three."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Four of Hearts Games catalog",
+        "href": "https://4ohi.com/games.html"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "yotayeti-1000-the-shortcut",
     "slug": "yotayeti-1000-the-shortcut",
     "title": "YotaYeti 1000: Two Trails, No Easy Way Out",
@@ -295,7 +338,7 @@
     "status": "published",
     "date": "2026-12-02",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/palace-apple-testing-web.jpg",
     "imageAlt": "An ace of hearts hovers above a phone and tablet surrounded by chrome pachinko pins and a bright turquoise ring.",
     "media": {
