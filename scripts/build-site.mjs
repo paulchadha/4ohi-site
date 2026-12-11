@@ -20,6 +20,7 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { thumbCommandPage } from "./thumb-command-content.mjs";
 import { appCatalog, featuredGames, gameByKey, gameCatalog, primaryGames, productCatalog, productGroups } from "./studio-product-manifest.mjs";
+import { addGameStores, gameStoreRoutes, storeCssFile } from "./game-store-panels.mjs";
 import { gamesPage, homepage, lifestylePage, productPage } from "./production-pages.mjs";
 import { privacyCopy } from "./privacy-copy.mjs";
 import { bobbyPage, evilDoomPage, heartStackPage, princessLandPage, unicornLandPage } from "./studio-world-pages.mjs";
@@ -44,7 +45,10 @@ const siteUrl = "https://4ohi.com";
 const company = "Four of Hearts Interactive, LLC";
 const locales = ["en", "fr", "es", "hi", "zh-Hans", "he", "ar", "en-CA"];
 
+const storeRoutes = gameStoreRoutes(gameCatalog);
+const storeStyles = readFileSync(resolve(root,storeCssFile));
 const write = (file, content) => {
+  if (storeRoutes.has(file)) content = addGameStores(content,storeRoutes.get(file),storeStyles);
   if ((homepageOnly && file !== "index.html") || (palaceOnly && file !== "palace.html")) return;
   const target=resolve(root,file); let bytes=`${(file.endsWith(".html") ? fingerprintMarkup(withStudioPolish(retargetRetiredPalaceLinks(content))) : content).trim().replace(/[ \t]+$/gm, "")}\n`;
   if (homepageOnly && existsSync(target)) {

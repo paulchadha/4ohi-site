@@ -1,0 +1,19 @@
+.game-store-panel{box-sizing:border-box;width:min(100% - 2rem,69rem);margin:clamp(1.05rem,2.5vw,2rem) auto;padding:clamp(1rem,2.6vw,1.6rem);background:#fffaf4;color:#211e2b;border:1px solid #e4d4c7;border-radius:1rem;text-align:left}
+.game-store-panel.game-store-panel--palace{width:100%;margin:1.1rem 0 .85rem;padding:.85rem;background:#fbf3e9;border-color:#dbc9bb}
+.game-store-panel h2#game-store-heading{margin:0 0 .65rem;font:700 clamp(1.08rem,2vw,1.35rem)/1.15 system-ui,sans-serif;letter-spacing:0;color:#211e2b;text-transform:none}
+.game-store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.45rem,1.4vw,.8rem)}
+.game-store-panel .game-store-box{display:flex;align-items:center;gap:.55rem;min-width:0;box-sizing:border-box;min-height:4.2rem;padding:.7rem;background:#f1e9f8;color:#27223b;border:1px solid #ddd0ec;border-radius:.67rem;text-decoration:none;font:inherit;text-align:left}
+.game-store-panel .game-store-box:first-child{background:#e5f0eb;color:#183b34;border-color:#c5ded3}
+.game-store-panel a.game-store-live:first-child{background:#124c3d;color:#fff;border-color:#124c3d}
+.game-store-panel a.game-store-live:hover{background:#0d392e;color:#fff}
+.game-store-panel a.game-store-live:focus-visible{outline:3px solid #a23258;outline-offset:3px}
+.game-store-mark{display:grid;place-items:center;flex:0 0 1.55rem;width:1.55rem;height:1.55rem;opacity:.95}
+.game-store-mark svg{width:1.2rem;height:1.2rem}
+.game-store-label{display:flex;flex-flow:column;gap:.12rem;min-width:0}
+.game-store-platform{font:650 .63rem/1.15 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.065em}
+.game-store-label strong{font:750 clamp(.81rem,2vw,1.06rem)/1.15 system-ui,sans-serif}
+.game-store-detail{font:550 clamp(.7rem,1.65vw,.87rem)/1.25 system-ui,sans-serif}
+.game-store-arrow{margin-left:auto;font:700 1rem/1 system-ui,sans-serif}
+.game-store-panel .game-store-note{margin:.6rem 0 0;font:500 .8rem/1.35 system-ui,sans-serif;color:#53485d}
+@media(max-width:420px){.game-store-panel .game-store-box{gap:.38rem;padding:.55rem .4rem}.game-store-mark{flex-basis:1.05rem;width:1.05rem}.game-store-mark svg{width:.95rem;height:.95rem}.game-store-arrow{display:none}}
+@media(max-width:340px){.game-store-panel{width:calc(100% - 1.2rem);padding:.65rem}.game-store-panel.game-store-panel--palace{padding:.6rem}}
