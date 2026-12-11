@@ -109,3 +109,14 @@
 
 .palace-front-page .home-game-tile[href="fat-chops-and-friends.html"] img{object-fit:contain;background:#fd533a}
 .palace-front-page .home-game-tile[href="yotayeti-1000.html"] img{object-fit:contain;background:#00292d}
+/* Compact release details for the homepage shelf only. */
+.palace-front-page .home-game-copy .home-release-window{justify-self:start;padding:.18rem .42rem;margin-top:.1rem;border-radius:.35rem;background:#f1e7ed;color:#66344c;font-size:.72rem;font-weight:700}
+.palace-front-page .home-game-lineup .home-game-with-stores{flex-direction:column;border:1px solid #ddc9bd;border-radius:.65rem;background:#fffaf3}
+.palace-front-page .home-game-with-stores .home-game-tile{border:0;border-radius:.6rem .6rem 0 0}
+.palace-front-page .home-store-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.2rem),1fr));gap:.25rem;margin:.05rem .42rem .42rem;font:700 .72rem/1.2 system-ui,sans-serif}
+.palace-front-page .home-store-strip > *{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;box-sizing:border-box;min-width:0;min-height:2rem;padding:.3rem .4rem;border-radius:.38rem}
+.palace-front-page .home-store-google{background:#dfeee7;color:#184237;text-decoration:none}
+.palace-front-page .home-store-google:hover{background:#cee4d9;text-decoration:underline}
+.palace-front-page .home-store-google:focus-visible{outline:2px solid #2948a6;outline-offset:2px}
+.palace-front-page .home-store-apple{background:#eee7f3;color:#3c2d53}
+.palace-front-page .home-store-apple small{font-size:.66rem;font-weight:500}

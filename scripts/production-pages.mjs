@@ -1,3 +1,4 @@
+import { plannedWindows, playUrl } from "./game-store-panels.mjs";
 import { gameSearchMarkup } from "./game-search-content.mjs";
 import { cardFamilyArt } from "./card-family-art.mjs";
 import { palaceOpening } from "./palace-home-campaign.mjs";
@@ -63,6 +64,8 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
   const byKey=new Map(games.map(game=>[game.key,game]));
   const featured=["reel-fun","gildenspire","sling-nouveau","chess","cribbage","princess-land","gin-rummy","thumb-command","heartstack"];
   const lineup=[...["yotayeti-1000","fat-chops-and-friends",...featured].map(key=>byKey.get(key)).filter(Boolean),...byKey.values()].filter((game,i,list)=>list.indexOf(game)===i);
+  const shelfRelease = game => game.key === "palace" ? "" : `<small class="home-release-window" data-release-window="${plannedWindows[game.key === "evil-doom" ? "evil-doom-boy" : game.key]}" title="Target release window">${plannedWindows[game.key === "evil-doom" ? "evil-doom-boy" : game.key]}</small>`;
+  const palaceStores = `<div class="home-store-strip" role="group" aria-label="Palace store availability"><a class="home-store-google" href="${playUrl}" aria-label="Get Palace on Google Play">Google Play</a><span class="home-store-apple">App Store <small>Coming soon</small></span></div>`;
   const dispatch=news.find(item=>item.slug==="palace-first-release");
   const evergreen = `<section class="home-deal" aria-labelledby="home-deal-title">
     <div class="home-frame home-deal-grid">
@@ -86,7 +89,7 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
     ${opening?`<nav class="home-skipbar home-frame" aria-label="Studio shortcuts"><a href="palace.html">Meet Palace</a><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a><a href="lifestyle-apps.html">Lifestyle apps</a></nav>`:''}
     <section class="home-shelf home-frame" aria-labelledby="home-shelf-title">
       <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">The Four of Hearts lineup.</h2><p>Card tables, big adventures, and a few useful apps. The fish and dragons still have separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
-      <ul class="home-game-lineup" aria-label="Games by Four of Hearts">${lineup.map(game=>`<li><a class="home-game-tile" href="${game.infoUrl}"><span class="home-game-art">${picture(game)}</span><span class="home-game-copy"><strong>${game.key==="bobby" ? "Bobby the Breadasaurus" : game.title}</strong><small>${game.featureHeading ? game.status : game.type}</small></span></a></li>`).join("")}</ul>
+      <ul class="home-game-lineup" aria-label="Games by Four of Hearts">${lineup.map(game=>`<li${game.key==="palace" ? ' class="home-game-with-stores"' : ""}><a class="home-game-tile" href="${game.infoUrl}"><span class="home-game-art">${picture(game)}</span><span class="home-game-copy"><strong>${game.key==="bobby" ? "Bobby the Breadasaurus" : game.title}</strong><small>${game.featureHeading ? game.status : game.type}</small>${shelfRelease(game)}</span></a>${game.key==="palace" ? palaceStores : ""}</li>`).join("")}</ul>
       <div class="home-app-shelf" style="margin-top:clamp(2rem,4vw,3.5rem)">
         <header class="home-section-head"><div><p class="home-kicker">ALSO FROM 4OH</p><h3>Made for real life.</h3></div><a class="home-plain" href="lifestyle-apps.html">All apps <span aria-hidden="true">&#8599;</span></a></header>
         <div class="production-card-grid home-picks">${apps.map(productCard).join("")}</div>
