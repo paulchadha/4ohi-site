@@ -37,5 +37,8 @@ test('only the exact verified Palace Google Play link bypasses the first-party o
   const href = 'https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US';
   const render = target => articleBody({intro:['Get Palace'], body:[], inlineLinks:[{text:'Get Palace',href:target}]});
   assert.equal(render(href), '<p><a href="https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&amp;hl=en_US&amp;gl=US">Get Palace</a></p>');
+  const globalHref = href.split('&')[0];
+  assert.equal(render(globalHref), '<p><a href="'+globalHref+'">Get Palace</a></p>');
+  assert.throws(() => render(globalHref+'&other=1'));
   assert.throws(() => render(href.replace('palacehostelrules', 'anothergame')));
 });

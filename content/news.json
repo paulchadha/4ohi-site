@@ -1,5 +1,61 @@
 [
   {
+    "id": "palace-is-out-whats-next-gin-rummy",
+    "slug": "palace-is-out-whats-next-gin-rummy",
+    "title": "Palace Is Out. Here’s What’s Next, Starting With Gin Rummy.",
+    "description": "Palace is on Google Play. Here’s where to find our planned release windows, starting with Gin Rummy.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [
+      "palace",
+      "gin-rummy"
+    ],
+    "tags": [
+      "games",
+      "development",
+      "company"
+    ],
+    "status": "published",
+    "date": "2026-12-12",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/4ohi-release-windows-art.png",
+    "imageAlt": "A four of hearts and a face-down blue card beside a calendar with one square circled in red.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1536,
+      "height": 1024,
+      "label": "Editorial illustration",
+      "caption": "Our next deal, penciled in. Illustration by Four of Hearts Interactive.",
+      "evidence": "Exact editorial illustration approved December 12, 2026."
+    },
+    "intro": [
+      "Palace was the first game we put out at Four of Hearts Interactive. It’s on Google Play, and the Top 25 is there for anyone who’d rather settle the argument with numbers. The iPhone version is still coming soon.",
+      "We’ve put our planned release windows right in the game lineup. Gin Rummy is targeted for Winter 2026. Cribbage, Hearts, Spades, Euchre, Solitaire, and War are all penciled in for Spring 2027. And yes, we put the schedule on the site in pencil. We have met software before.",
+      "The game pages now show Google Play and App Store availability separately. If there’s a download, you’ll see the link. If there’s a season instead, that’s what we’re aiming for, not a day you need to take off."
+    ],
+    "inlineLinks": [
+      {
+        "text": "on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules"
+      },
+      {
+        "text": "Top 25",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      },
+      {
+        "text": "game lineup",
+        "href": "https://4ohi.com/#home-shelf-title"
+      },
+      {
+        "text": "Gin Rummy",
+        "href": "https://4ohi.com/gin-rummy.html"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "find-your-game-faster",
     "slug": "find-your-game-faster",
     "title": "From Gin Rummy to YotaYeti 1000: Find Your Game Faster",
@@ -19,7 +75,7 @@
     "status": "published",
     "date": "2026-12-11",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/4ohi-find-your-game-four-hearts.png",
     "imageAlt": "A magnifying glass highlights four cards, each with one red heart, between an orange off-road truck and a chess knight.",
     "media": {
