@@ -1,5 +1,45 @@
 [
   {
+    "id": "pink-putt-party-little-dino-golf",
+    "slug": "pink-putt-party-little-dino-golf",
+    "title": "Pink Putt Party and Little Dino Golf: Two Takes on Mini Golf",
+    "description": "Four of Hearts Interactive is designing two mini-golf games, with 36 different holes planned for each.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [],
+    "tags": [
+      "games",
+      "development",
+      "company"
+    ],
+    "status": "published",
+    "date": "2026-12-13",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/4ohi-mini-golf-hero.png",
+    "imageAlt": "A pink party course joins a prehistoric mini-golf green where a small triceratops watches a golf ball.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1536,
+      "height": 1024,
+      "label": "Editorial illustration",
+      "caption": "Editorial illustration.",
+      "evidence": "Exact editorial illustration approved December 13, 2026."
+    },
+    "intro": [
+      "The best part of mini golf is when somebody says, “Watch this,” and the ball comes right back to their feet. We’d like to get a little of that into our next two games.",
+      "At Four of Hearts Interactive, we’re designing Pink Putt Party and Little Dino Golf as two separate games. One is a bright, playful party course. The other takes the putting green back to dinosaur country, where we assume nobody has bothered to mow.",
+      "We’re planning 36 different holes for each game. Some should be quick enough for kids to pick up and play right away. Others should make you stop, look at the course, and realize that going straight at the cup was a terrific idea about two seconds ago.",
+      "Both games are still in development. Right now, the part we’re having the most fun with is figuring out what makes each hole worth playing again, even after you’ve figured out how to beat it."
+    ],
+    "body": [],
+    "inlineStrong": [
+      "Pink Putt Party",
+      "Little Dino Golf"
+    ]
+  },
+  {
     "id": "palace-is-out-whats-next-gin-rummy",
     "slug": "palace-is-out-whats-next-gin-rummy",
     "title": "Palace Is Out. Here’s What’s Next, Starting With Gin Rummy.",
@@ -19,7 +59,7 @@
     "status": "published",
     "date": "2026-12-12",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/4ohi-release-windows-art.png",
     "imageAlt": "A four of hearts and a face-down blue card beside a calendar with one square circled in red.",
     "media": {
