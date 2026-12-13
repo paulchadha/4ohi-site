@@ -325,8 +325,6 @@ news.forEach((item, index) => {
   const seriesNext = series[seriesIndex+1];
   const visual = newsMediaInfo(item);
   const body = articleBody(item);
-  const products = item.productIds.map(id => productCatalog.find(p => p.id === id));
-  const latestAvailability = products.length ? products.map(p => p.id === "palace" ? "<p><strong>Palace:</strong> Public ranked standings are available.</p><a href=\"palace-leaderboard.html\">Palace leaderboard →</a> · <a href=\"index.html\">Android release updates →</a>" : `<p><strong>${escapeHtml(p.title)}:</strong> ${escapeHtml(p.availability)}.</p><a href="${p.infoUrl}">Meet ${escapeHtml(p.title)} →</a>`).join("") : "<p>This studio note does not announce a public product release.</p>";
   write(articleFile(item.slug), page({
     title: `${item.title} | Four of Hearts News`,
     description: item.description,
@@ -363,7 +361,7 @@ news.forEach((item, index) => {
         <div class="shell">${newsVisual(item,{variant:"hero"})}</div>
         <section class="section"><div class="shell article-layout">
           <div class="prose">${body}</div>
-          <aside class="article-aside">${item.historicalPeriod ? `<h2>Period covered</h2><p>${escapeHtml(item.historicalPeriod)}</p>` : ""}<h2>Current availability</h2>${latestAvailability}<p>The article text records its original publication context.</p>${series.length ? `<h2>From the beginning</h2><p>${item.seriesRole ? escapeHtml(item.seriesRole) : `Part ${item.seriesOrder} of the origin stories.`}</p>${seriesNext ? `<a href="${articleFile(seriesNext.slug)}">Next origin story: ${escapeHtml(seriesNext.title)} →</a>` : ""}<a href="news-origins.html">All origin stories →</a>` : ""}</aside>
+          ${series.length ? `<aside class="article-aside"><h2>From the beginning</h2><p>${item.seriesRole ? escapeHtml(item.seriesRole) : `Part ${item.seriesOrder} of the origin stories.`}</p>${seriesNext ? `<a href="${articleFile(seriesNext.slug)}">Next origin story: ${escapeHtml(seriesNext.title)} →</a>` : ""}<a href="news-origins.html">All origin stories →</a></aside>` : ""}
         </div></section>
         <nav class="shell workbench-article-nav" aria-label="Read through the journal">${older ? `<a href="${articleFile(older.slug)}">← Older: ${escapeHtml(older.title)}</a>` : ""}${newer ? `<a href="${articleFile(newer.slug)}">Newer: ${escapeHtml(newer.title)} →</a>` : ""}<a href="news.html">All notes from the workbench</a></nav>
       </article>
