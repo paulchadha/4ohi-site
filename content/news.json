@@ -1,5 +1,55 @@
 [
   {
+    "id": "four-of-hearts-segk",
+    "slug": "four-of-hearts-segk",
+    "title": "Four of Hearts × SEGK",
+    "description": "Four of Hearts Interactive and SEGK are exploring what music could bring to our games.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [],
+    "tags": [
+      "games",
+      "development",
+      "company"
+    ],
+    "status": "published",
+    "date": "2026-12-13",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/four-of-hearts-segk-hero.png",
+    "imageAlt": "A blue vinyl record becomes an off-road trail, with a four-of-hearts card and a cat peeking around the edge.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Editorial illustration.",
+      "evidence": "Original record artwork approved for this story on December 13, 2026."
+    },
+    "intro": [
+      "A card table, an off-road truck, and a cat who’s never heard the words “save room for dinner.” That’s a weird brief to hand a band. It’s also a pretty fair description of what we make at Four of Hearts Interactive. We’ve sent SEGK a batch of our games to play, and we’re seriously excited to work with them on what those worlds could sound like.",
+      "Start with The Kigali Sessions: Vol. 1, with its live cuts and guest collaborators, then put on Grooves for the Apocalypse: Vol. 1. That title alone is a pretty good reason to press play. And The Heat Is Always Hot! has separate montages for the good guy and the bad guy. I respect a record that gives both sides a fair shot.",
+      "That range is why we think this is such a good fit. We’re the studio that went from a card game to an off-road race to a game about cats eating dinner. Palace should sound like its own room. YotaYeti 1000 should make you want to keep driving after you’ve cleared the hill. And I’m genuinely curious what SEGK does with the cats.",
+      "We’re just getting started. The fun part for us is hearing what another artist finds in these games that we wouldn’t have thought of ourselves."
+    ],
+    "inlineLinks": [
+      {
+        "text": "The Kigali Sessions: Vol. 1",
+        "href": "https://music.apple.com/us/album/the-kigali-sessions-vol-1/1761412340"
+      },
+      {
+        "text": "Grooves for the Apocalypse: Vol. 1",
+        "href": "https://music.apple.com/us/album/grooves-for-the-apocalypse-vol-1/1848170122"
+      },
+      {
+        "text": "The Heat Is Always Hot!",
+        "href": "https://music.apple.com/us/album/the-heat-is-always-hot/1778513244"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "pink-putt-party-little-dino-golf",
     "slug": "pink-putt-party-little-dino-golf",
     "title": "Pink Putt Party and Little Dino Golf: Two Takes on Mini Golf",
@@ -16,7 +66,7 @@
     "status": "published",
     "date": "2026-12-13",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/4ohi-mini-golf-hero.png",
     "imageAlt": "A pink party course joins a prehistoric mini-golf green where a small triceratops watches a golf ball.",
     "media": {
