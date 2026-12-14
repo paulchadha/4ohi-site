@@ -4,6 +4,7 @@ import { gameCatalog } from "./studio-product-manifest.mjs";
 const aliases = {
   "gin-rummy": ["Gin"],
   "yotayeti-1000": ["Yota Yeti 1000", "Yeti Yeti 1000"],
+  gloze: ["Gloze", "Glaz", "Selcouth"],
   "fat-chops-and-friends": ["Fat Chops", "Fat Chops and Friends World Tour"],
   "reel-fun": ["Real Fun"],
   "thumb-command": ["Thumbcmd"],
