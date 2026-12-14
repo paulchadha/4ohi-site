@@ -15,7 +15,7 @@ export function validateArticleProse(article) {
   for (const link of article.inlineLinks) {
     if (!link || typeof link.text !== "string" || !link.text.trim() || labels.has(link.text) || typeof link.href !== "string") throw Error("Article inline link needs a unique label and URL");
     const url = new URL(link.href);
-    if ((url.origin !== "https://4ohi.com" && link.href !== "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US" && link.href !== "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules" && link.href !== "https://www.blm.gov/visit/hells-revenge-trailhead" && link.href !== "https://www.nps.gov/bibe/planyourvisit/black-gap-road.htm" && !approvedMusicAlbumLinks.has(link.href)) || url.username || url.password || /[\u0000-\u0020]/.test(link.href)) throw Error("Article inline links must use the public 4ohi.com HTTPS origin or an explicitly approved external link");
+    if ((url.origin !== "https://4ohi.com" && link.href !== "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules&hl=en_US&gl=US" && link.href !== "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules" && link.href !== "https://www.blm.gov/visit/hells-revenge-trailhead" && link.href !== "https://www.nps.gov/bibe/planyourvisit/black-gap-road.htm" && link.href !== "https://www.huntington.org/collections/lib-62211" && !approvedMusicAlbumLinks.has(link.href)) || url.username || url.password || /[\u0000-\u0020]/.test(link.href)) throw Error("Article inline links must use the public 4ohi.com HTTPS origin or an explicitly approved external link");
     labels.add(link.text);
   }
 }
@@ -35,6 +35,11 @@ export function articleParagraph(text, links = [], strong = []) {
 
 export function articleBody(article) {
   validateArticleProse(article);
-  const paragraph = text => `<p>${articleParagraph(text, article.inlineLinks, article.inlineStrong)}</p>`;
+  let firstParagraph = true;
+  const paragraph = text => {
+    const strong = !article.inlineStrongOpeningOnly || firstParagraph ? article.inlineStrong : [];
+    firstParagraph = false;
+    return `<p>${articleParagraph(text, article.inlineLinks, strong)}</p>`;
+  };
   return (article.intro || []).map(paragraph).join("") + article.body.map(section => `<h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map(paragraph).join("")}`).join("");
 }

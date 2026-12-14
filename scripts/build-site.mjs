@@ -352,7 +352,7 @@ news.forEach((item, index) => {
       <article class="workbench-article" lang="en" dir="ltr" translate="no" data-original-language>
         <header class="article-header shell">
           <div class="workbench-meta"><span>${articleTypes[item.articleType]}</span><span>Published <time datetime="${item.date}">${formatDate(item.date)}</time></span></div>
-          <h1>${escapeHtml(item.title)}</h1><p class="lede">${escapeHtml(item.description)}</p>
+          <h1>${escapeHtml(item.title)}</h1>${item.hideDescriptionInArticle ? "" : `<p class="lede">${escapeHtml(item.description)}</p>`}
           ${workDateContext(item)}
           <p>By ${escapeHtml(item.author)}${item.revisedDate ? ` · ${escapeHtml(item.revisionLabel || "Visuals and timeline updated")} <time datetime="${item.revisedDate}">${formatDate(item.revisedDate)}</time>` : ""}</p>
           ${item.historicalPeriod ? `<p>Looking back at: ${escapeHtml(item.historicalPeriod)}</p>` : ""}

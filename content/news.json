@@ -1,5 +1,56 @@
 [
   {
+    "id": "gloze-is-now-witcraft",
+    "slug": "gloze-is-now-witcraft",
+    "title": "Gloze Is Now Witcraft",
+    "description": "Our word game has a new name: Witcraft.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [
+      "gloze"
+    ],
+    "tags": [
+      "games",
+      "development"
+    ],
+    "status": "published",
+    "date": "2026-12-14",
+    "language": "en",
+    "featured": true,
+    "image": "assets/news/witcraft-rename-header.png",
+    "imageAlt": "A red-framed ivory W tile tilted over blue, beside WITCRAFT and four red hearts.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1600,
+      "height": 900,
+      "label": "Editorial illustration",
+      "caption": "Witcraft editorial illustration.",
+      "evidence": "Artwork approved for this article on December 14, 2026."
+    },
+    "intro": [
+      "Our word game has a new name: Witcraft. If you’ve been following it as Gloze, you’re in the right place. We liked Gloze right up until we had to say it out loud. By the time we said “no, with a Z,” we’d accidentally made the title the first puzzle.",
+      "Witcraft is a real word, too. In 1573, Ralph Lever used it for the art of reasoning. We figure that’s close enough to what happens when a handful of letters looks like absolutely nothing until, all at once, it looks like a word.",
+      "The game page already has the new name and artwork. The iPhone build is headed to testing. In the meantime, if someone asks what happened to Gloze: same game, better name."
+    ],
+    "inlineStrong": [
+      "Witcraft"
+    ],
+    "inlineStrongOpeningOnly": true,
+    "inlineLinks": [
+      {
+        "text": "Ralph Lever used it for the art of reasoning",
+        "href": "https://www.huntington.org/collections/lib-62211"
+      },
+      {
+        "text": "game page",
+        "href": "https://4ohi.com/gloze.html"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "four-of-hearts-segk",
     "slug": "four-of-hearts-segk",
     "title": "Four of Hearts × SEGK",
@@ -16,7 +67,7 @@
     "status": "published",
     "date": "2026-12-13",
     "language": "en",
-    "featured": true,
+    "featured": false,
     "image": "assets/news/four-of-hearts-segk-hero.png",
     "imageAlt": "A blue vinyl record becomes an off-road trail, with a four-of-hearts card and a cat peeking around the edge.",
     "media": {
