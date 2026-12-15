@@ -51,8 +51,8 @@
   {
     "id": "gloze-is-now-witcraft",
     "slug": "gloze-is-now-witcraft",
-    "title": "Gloze Is Now Witcraft",
-    "description": "Our word game has a new name: Witcraft.",
+    "title": "Meet Witcraft, Our Word Game With a Bluff",
+    "description": "Our word game has a new name, a new look, and the same bluff.",
     "hideDescriptionInArticle": true,
     "author": "The 4OH Workshop",
     "articleType": "development-update",
@@ -68,20 +68,20 @@
     "date": "2026-12-14",
     "language": "en",
     "featured": true,
-    "image": "assets/news/witcraft-rename-header.png",
-    "imageAlt": "A red-framed ivory W tile tilted over blue, beside WITCRAFT and four red hearts.",
+    "image": "assets/gloze/witcraft-emerald-pachinko-20261214.jpg",
+    "imageAlt": "An emerald Witcraft game tile with an ivory W and Four of Hearts branding.",
     "media": {
       "kind": "studio-artwork",
-      "width": 1600,
-      "height": 900,
+      "width": 512,
+      "height": 512,
       "label": "Editorial illustration",
-      "caption": "Witcraft editorial illustration.",
-      "evidence": "Artwork approved for this article on December 14, 2026."
+      "caption": "The emerald Witcraft game tile.",
+      "evidence": "Approved emerald game tile for the revised article on December 15, 2026."
     },
     "intro": [
-      "Our word game has a new name: Witcraft. If you’ve been following it as Gloze, you’re in the right place. We liked Gloze right up until we had to say it out loud. By the time we said “no, with a Z,” we’d accidentally made the title the first puzzle.",
-      "Witcraft is a real word, too. In 1573, Ralph Lever used it for the art of reasoning. We figure that’s close enough to what happens when a handful of letters looks like absolutely nothing until, all at once, it looks like a word.",
-      "The game page already has the new name and artwork. The iPhone build is headed to testing. In the meantime, if someone asks what happened to Gloze: same game, better name."
+      "If you’ve been following Gloze, you haven’t lost it. We renamed it Witcraft. Same word game, new name, and an emerald tile you can actually pick out of a lineup.",
+      "We wanted a name with a little mischief in it. Witcraft fits a game where making a word is only half the fun. The other half is sounding absolutely sure of yourself when somebody asks, “Is that a word?” The trick is not to answer too quickly. Or too slowly. Good luck with that.",
+      "You can find it on the Witcraft game page. If you’ve already bookmarked Gloze, that link still works."
     ],
     "inlineStrong": [
       "Witcraft"
@@ -89,11 +89,7 @@
     "inlineStrongOpeningOnly": true,
     "inlineLinks": [
       {
-        "text": "Ralph Lever used it for the art of reasoning",
-        "href": "https://www.huntington.org/collections/lib-62211"
-      },
-      {
-        "text": "game page",
+        "text": "Witcraft game page",
         "href": "https://4ohi.com/gloze.html"
       }
     ],
