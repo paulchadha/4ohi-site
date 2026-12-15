@@ -6,6 +6,14 @@
     <description>Company and game news from Four of Hearts Interactive.</description>
     <language>en-us</language>
     <item>
+      <title>Four of Hearts × SEGK: A Look Inside the Studio</title>
+      <link>https://4ohi.com/news-four-of-hearts-segk-studio.html</link>
+      <guid>https://4ohi.com/news-four-of-hearts-segk-studio.html</guid>
+      <pubDate>Tue, 15 Dec 2026 12:00:00 GMT</pubDate>
+      <description>We got a look at SEGK’s keyboards and studio setup, and we’re excited about what comes next.</description>
+      <category>Development update</category>
+    </item>
+    <item>
       <title>Gloze Is Now Witcraft</title>
       <link>https://4ohi.com/news-gloze-is-now-witcraft.html</link>
       <guid>https://4ohi.com/news-gloze-is-now-witcraft.html</guid>
@@ -61,7 +69,7 @@
       <description>A first look at YotaYeti 1000, our cross-country off-road game, from the New York waterfront to the Pacific.</description>
       <category>Development update</category>
     </item>
-  <item>
+    <item>
       <title>Palace Is Live. Bragging Rights Are on the Board.</title>
       <link>https://4ohi.com/news-palace-is-out.html</link>
       <guid>https://4ohi.com/news-palace-is-out.html</guid>

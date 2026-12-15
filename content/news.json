@@ -1,5 +1,54 @@
 [
   {
+    "id": "four-of-hearts-segk-studio",
+    "slug": "four-of-hearts-segk-studio",
+    "title": "Four of Hearts × SEGK: A Look Inside the Studio",
+    "description": "We got a look at SEGK’s keyboards and studio setup, and we’re excited about what comes next.",
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [],
+    "tags": [
+      "games",
+      "development",
+      "company"
+    ],
+    "status": "published",
+    "date": "2026-12-15",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/four-of-hearts-segk-studio-hero.png",
+    "imageAlt": "Editorial illustration of two synthesizer keyboards, orange patch cables, and a four of hearts card.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Editorial illustration.",
+      "evidence": "Original keyboard artwork approved December 15, 2026."
+    },
+    "intro": [
+      "On Sunday, we told you we’d sent SEGK a few of our games. Today we got to see some of the keyboards and the studio setup they’re working with. We’re already excited. Apparently, looking at keyboards is enough to derail a perfectly good afternoon around here.",
+      "We’ve spent a lot of time getting the card table in Palace and the trails in YotaYeti 1000 to feel like places you’d want to spend time. Seeing SEGK’s setup made us excited to find out what those places could sound like in their hands. That’s the fun of working with another artist: they’ll notice things in our games that we’ve been looking right past.",
+      "If you’re new to the band, listen to SEGK on Apple Music. We’d start with The Kigali Sessions: Vol. 1."
+    ],
+    "inlineLinks": [
+      {
+        "text": "On Sunday",
+        "href": "https://4ohi.com/news-four-of-hearts-segk.html"
+      },
+      {
+        "text": "listen to SEGK on Apple Music",
+        "href": "https://music.apple.com/us/artist/segk/1761410999"
+      },
+      {
+        "text": "The Kigali Sessions: Vol. 1",
+        "href": "https://music.apple.com/us/album/the-kigali-sessions-vol-1/1761412340"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "gloze-is-now-witcraft",
     "slug": "gloze-is-now-witcraft",
     "title": "Gloze Is Now Witcraft",
@@ -80,8 +129,8 @@
     },
     "intro": [
       "A card table, an off-road truck, and a cat who’s never heard the words “save room for dinner.” That’s a weird brief to hand a band. It’s also a pretty fair description of what we make at Four of Hearts Interactive. We’ve sent SEGK a batch of our games to play, and we’re seriously excited to work with them on what those worlds could sound like.",
-      "Start with The Kigali Sessions: Vol. 1, with its live cuts and guest collaborators, then put on Grooves for the Apocalypse: Vol. 1. That title alone is a pretty good reason to press play. And The Heat Is Always Hot! has separate montages for the good guy and the bad guy. I respect a record that gives both sides a fair shot.",
-      "That range is why we think this is such a good fit. We’re the studio that went from a card game to an off-road race to a game about cats eating dinner. Palace should sound like its own room. YotaYeti 1000 should make you want to keep driving after you’ve cleared the hill. And I’m genuinely curious what SEGK does with the cats.",
+      "Start with The Kigali Sessions: Vol. 1, with its live cuts and guest collaborators, then put on Grooves for the Apocalypse: Vol. 1. That title alone is a pretty good reason to press play. And The Heat Is Always Hot! has separate montages for the good guy and the bad guy. We respect a record that gives both sides a fair shot.",
+      "That range is why we think this is such a good fit. We’re the studio that went from a card game to an off-road race to a game about cats eating dinner. Palace should sound like its own room. YotaYeti 1000 should make you want to keep driving after you’ve cleared the hill. And we’re genuinely curious what SEGK does with the cats.",
       "We’re just getting started. The fun part for us is hearing what another artist finds in these games that we wouldn’t have thought of ourselves."
     ],
     "inlineLinks": [
@@ -1161,8 +1210,8 @@
       {
         "heading": "Actual names. Actual standings.",
         "paragraphs": [
-          "At this morning’s check, Palace’s board showed Paul Chadha at 1,606, LEGO at 1,600, and TheChamp at 1,594.",
-          "Paul is still first in today’s screenshot. He has already warned us not to expect that to last. We have postponed the statue.",
+          "At this morning’s check, Palace’s top three ratings were 1,606, 1,600, and 1,594.",
+          "The top three are only six points apart at each step. We have postponed the statue.",
           "Three people competed on November 8, giving the board something better to display than our intentions. Getting here took work on account access, the leaderboard connection, and keeping the tested account and standing intact after restarting the app. Passing tests was encouraging. Opening the app and seeing the board was considerably more satisfying."
         ]
       },
@@ -1173,7 +1222,7 @@
           "Hearts and Spades have responding boards, but no eligible ranked players yet. Bobby the Breadasaurus, Evil Doom Boy, Gin Rummy, and Sling Bling still show that ranked standings are not available.",
           "That is where things stand today. More games and complete player journeys still need testing before we can call the whole lineup connected.",
           "The larger goal is straightforward: finish a game, have the eligible result recorded, and see how it compares with other players. Public boards show display names and results; personal standing belongs inside the signed-in game.",
-          "For now, the scoreboard has names on it. The friendly competition has somewhere to live. And Paul has a screenshot he may wish to keep.",
+          "For now, the scoreboard has names on it. The friendly competition has somewhere to live. And we have a screenshot worth keeping.",
           "Check the 4OH leaderboards."
         ]
       }
@@ -1242,7 +1291,7 @@
         "heading": "The website is keeping score, too",
         "paragraphs": [
           "The public Palace leaderboard now draws standings from the game service. Personal standing appears in the signed-in app, while local practice ratings remain separate.",
-          "At the time of our screenshot, three players were on the board, and Paul was in first place. He’s asked us not to expect that to last. We appreciate his humility and will be checking the standings with entirely professional interest."
+          "At the time of our screenshot, three players were on the board. We don’t expect the order to last, and we’ll be checking the standings with entirely professional interest."
         ]
       },
       {
@@ -4992,7 +5041,7 @@
       {
         "heading": "November 7: the leaderboard is still the struggle",
         "paragraphs": [
-          "A controlled local test completed a synthetic game and recorded a result and rating. That is useful engineering evidence. Paul reports that there is still no leaderboard in the live app. A test score has not given him a leaderboard he can open and use. Useful progress, if our product were a number.",
+          "A controlled local test completed a synthetic game and recorded a result and rating. That is useful engineering evidence. In our testing at the time, there was still no leaderboard we could open and use in the live app. Useful progress, if our product were a number.",
           "The real multi-account journey across Google and email sign-in remains unverified. So do the production services, the current phone build and the connection between each account and its game identity. Synthetic players have been impressively cooperative. Real accounts still need their turn."
         ]
       },

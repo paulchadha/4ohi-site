@@ -1,5 +1,6 @@
 const approvedMusicAlbumLinks = new Set([
   "https://music.apple.com/us/album/the-kigali-sessions-vol-1/1761412340",
+  "https://music.apple.com/us/artist/segk/1761410999",
   "https://music.apple.com/us/album/grooves-for-the-apocalypse-vol-1/1848170122",
   "https://music.apple.com/us/album/the-heat-is-always-hot/1778513244"
 ]);
