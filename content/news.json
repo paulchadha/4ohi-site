@@ -1,5 +1,48 @@
 [
   {
+    "id": "palace-android-one-app",
+    "slug": "palace-android-one-app",
+    "title": "Palace on Android: One App, One Leaderboard",
+    "description": "We’re working on making Palace free on Android, with the same Google Play listing and Top 25 leaderboard.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [
+      "palace"
+    ],
+    "tags": [
+      "games",
+      "development"
+    ],
+    "status": "published",
+    "date": "2026-12-16",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/palace-android-one-app-hero.png",
+    "imageAlt": "Two hands of cards on a blue table overlooking a sunlit palace terrace, with the four of hearts face up.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "The Palace table, set for two. Editorial illustration.",
+      "evidence": "Approved December 16, 2026."
+    },
+    "intro": [
+      "We’re working on making Palace free on Android. We’re keeping the Palace you already know on the same Google Play listing, with the same Top 25 leaderboard. No second app to find, and no subscription to get into ranked play. You’ll still sign in to play ranked. We can make it easier to get to the table; winning is still your problem.",
+      "We’ve brightened up the ranked lobby and made it easier to find a match. In testing, we’re focusing on the whole trip from sign-in to final score, including getting your win onto the Top 25. Practice against the bots if you want to get a few hands in; the Top 25 is for matches against real people.",
+      "We’re testing short ads between games, after you’ve seen the result. If you just dropped a ten and cleared the pile, you’ve earned a few seconds to look pleased with yourself. The Android update still has a few checks to pass before we put it on Google Play."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Top 25 leaderboard",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "four-of-hearts-segk-studio",
     "slug": "four-of-hearts-segk-studio",
     "title": "Four of Hearts × SEGK: A Look Inside the Studio",
