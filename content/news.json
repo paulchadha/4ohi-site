@@ -1,5 +1,64 @@
 [
   {
+    "id": "palace-free-on-android",
+    "slug": "palace-free-on-android",
+    "title": "Palace Is Now Free on Android. Pull Up a Chair.",
+    "description": "Palace is free on Google Play. Play against bots, take on real opponents in Ranked Play, and see who made the worldwide Top 25.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "palace"
+    ],
+    "tags": [
+      "games",
+      "card-table"
+    ],
+    "status": "published",
+    "date": "2026-12-17",
+    "publishedAt": "2026-12-17T16:26:17Z",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/palace-free-launch.png",
+    "imageAlt": "A four of hearts stands on a blue card table in a sunny palace courtyard.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "The Palace table is open.",
+      "evidence": "Approved December 17, 2026."
+    },
+    "intro": [
+      "Palace is free to download on Google Play. Same game, but only the 25 best players on the planet make the Palace leaderboard. Your friend who swears they’d beat you can finally put their name on it.",
+      "If you’re new to Palace, the goal is simple: get rid of your cards first. The catch is that some of your last cards are face down, so that brilliant strategy of yours may come down to what’s under a card you’ve never seen. We’ve been there. We still call it strategy.",
+      "Start with a bot game to get the hang of it, or sign in, pick a player name, and jump into Ranked Play against real opponents. The Palace Top 25 is open for anyone to see. If you already play, update the app you have. Your account and ranking stay with you.",
+      "There’s no subscription required for Ranked Play. Ads, when available, run between games, so nobody’s interrupting you halfway through a hand.",
+      "We made Palace to be the card game you sit down to play once and then somehow play three more times. Grab a seat. We’ll see you at the table.",
+      "Get Palace free on Google Play · See the Top 25"
+    ],
+    "inlineLinks": [
+      {
+        "text": "Palace leaderboard",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      },
+      {
+        "text": "Palace Top 25",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      },
+      {
+        "text": "Get Palace free on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules"
+      },
+      {
+        "text": "See the Top 25",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "palace-android-one-app",
     "slug": "palace-android-one-app",
     "title": "Palace on Android: One App, One Leaderboard",
