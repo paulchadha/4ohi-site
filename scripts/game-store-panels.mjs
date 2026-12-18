@@ -1,5 +1,7 @@
+import { isOmeter } from "./angry-o-meter-content.mjs";
 import { createHash } from "node:crypto";
 export const plannedWindows = Object.freeze({
+  "angry-dad-o-meter":"In Google Play review", "angry-mom-o-meter":"In Google Play review",
   "yotayeti-1000":"Summer 2027", "fat-chops-and-friends":"Spring 2027", "reel-fun":"Spring 2027", gildenspire:"2028", "sling-nouveau":"Summer 2027", chess:"Spring 2027", cribbage:"Spring 2027", "princess-land":"Summer 2027", "gin-rummy":"Winter 2026", "thumb-command":"Spring 2027", heartstack:"Spring 2027", hearts:"Spring 2027", spades:"Spring 2027", euchre:"Spring 2027", solitaire:"Spring 2027", war:"Spring 2027", bobby:"Fall 2027", "evil-doom-boy":"Summer 2027", gloze:"Fall 2027", "press-ahead":"Spring 2027", "booyang-city":"Winter 2027", "funky-town":"Winter 2027", "unicorn-land":"Summer 2027",
 });
 export const playUrl="https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules";
@@ -22,7 +24,7 @@ export function renderGameStores(id){
   const palace=id==="palace";
   const detail=palace?"Coming soon":plannedWindows[id];
   if(!detail)throw Error("Missing release window for "+id);
-  return '<section class="game-store-panel'+(palace?' game-store-panel--palace':'')+'" data-game-stores="'+id+'" aria-labelledby="game-store-heading"><h2 id="game-store-heading">'+(palace?'Get Palace':'Planned release')+'</h2><div class="game-store-grid">'+box("Google Play","Android",playMark,palace?"Available now":detail,palace?playUrl:null)+box("App Store","iOS",appleMark,detail,null)+'</div>'+(!palace?'<p class="game-store-note">Target window. Release timing may change.</p>':'')+'</section>';
+  return '<section class="game-store-panel'+(palace?' game-store-panel--palace':'')+'" data-game-stores="'+id+'" aria-labelledby="game-store-heading"><h2 id="game-store-heading">'+(palace?'Get Palace':isOmeter(id)?'Where to play':'Planned release')+'</h2><div class="game-store-grid">'+box("Google Play","Android",playMark,palace?"Available now":detail,palace?playUrl:null)+box("App Store","iOS",appleMark,isOmeter(id)?"No release announced":detail,null)+'</div>'+(isOmeter(id)?'<p class="game-store-note">Submitted to Google Play for review. It’ll be published once Google approves it.</p>':!palace?'<p class="game-store-note">Target window. Release timing may change.</p>':'')+'</section>';
 }
 export function addGameStores(html,id,styleBytes){
   if(!id || html.includes('data-game-stores='))return html;
