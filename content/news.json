@@ -1,5 +1,58 @@
 [
   {
+    "id": "palace-last-three-cards",
+    "slug": "palace-last-three-cards",
+    "title": "How to Play Palace: The Last Three Cards Are the Fun Part",
+    "description": "How to set up your face-up reserve and play the last three cards in Palace.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "palace"
+    ],
+    "tags": [
+      "games",
+      "card-table"
+    ],
+    "status": "published",
+    "date": "2026-12-18",
+    "publishedAt": "2026-12-18T14:57:05Z",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/palace-last-three-cards.png",
+    "imageAlt": "Three face-down cards with four-heart patterns sit on a blue table on a sunlit palace terrace.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Three cards left. What could possibly go wrong?",
+      "evidence": "Approved December 18, 2026."
+    },
+    "intro": [
+      "The first rule of Palace is easy: match the card on top or play higher. The last three cards are where we find out how much faith you put in a card you haven’t seen.",
+      "Here’s how it works. In the Four of Hearts version of Palace, you play through your hand first, then the cards you’ve set aside face-up. Think of that face-up row as a second hand you build at the start. If you get the chance, tuck a two or a ten there. A two resets what can be played next; a ten clears the pile and lets you lead again. Either is handy when you’re running out of choices.",
+      "Once the face-up row is gone, you flip your remaining cards one at a time. If the card can’t be played, you pick up the pile. That’s why we like the ending: you can play a smart hand and still find yourself holding what used to be the middle of the table.",
+      "Palace is free on Google Play. Try a few hands against the bots, then take a seat in ranked play if you think you belong in the Top 25. The bots won’t tell anyone how the warm-up went."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Four of Hearts version of Palace",
+        "href": "https://4ohi.com/palace.html"
+      },
+      {
+        "text": "Palace is free on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules"
+      },
+      {
+        "text": "Top 25",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "palace-free-on-android",
     "slug": "palace-free-on-android",
     "title": "Palace Is Now Free on Android. Pull Up a Chair.",
