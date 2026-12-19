@@ -90,7 +90,7 @@ window.FOUR_HEARTS_ASSETS = Object.freeze({
   "assets/tabletop-preview-20261123.css": "assets/tabletop-preview-20261123.css?v=a540003bdcef",
   "assets/thumb-command.css": "assets/thumb-command.css?v=78f59cf96671",
   "assets/workbench-nojs.css": "assets/workbench-nojs.css?v=bd027f56fb88",
-  "assets/workbench-products.js": "assets/workbench-products.js?v=fd47951663c8",
+  "assets/workbench-products.js": "assets/workbench-products.js?v=40024932e9e5",
   "assets/workbench.css": "assets/workbench.css?v=6ae3d3a783e0",
   "assets/workbench.js": "assets/workbench.js?v=2975ad0290ea"
 });

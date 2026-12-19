@@ -2,8 +2,7 @@ export const ometerStory = "news-we-built-angry-dad-o-meter.html";
 export const ometerCover = "assets/angry-o-meters/paint-cans.webp";
 export const ometerAlt = "Two brothers look at spilled paint in the living room as Yota1 pulls up outside.";
 export const ometerStatus = "In Google Play review";
-export const ometerRelease = "Both games have been submitted to Google Play for review. They’ll be published once Google approves them.";
-export const isOmeter = key => ["angry-dad-o-meter", "angry-mom-o-meter"].includes(key);
+export const isOmeter = key => key === "angry-dad-o-meter";
 
 export const ometerProducts = [
   {
@@ -15,17 +14,6 @@ export const ometerProducts = [
     scenes:[
       "You and your little brother used paint cans as weights. One hit the living room floor. You’re both very strong now, by the way.",
       "Try a scenario or make up your own. Give cartoon Dad the news and see where the needle lands. Then cool him down and end things with a hug."
-    ]
-  },
-  {
-    id:"angry-mom-o-meter", title:"Angry Mom-O-Meter", aliases:["Angry Mom","Mom-O-Meter","Mom O Meter","Momometer"],
-    summary:"Mom said, ‘Let me see.’ It wasn’t a request.",
-    description:"A family comedy game with its own scenarios and punchlines. Tell cartoon Mom what happened, see how she takes it, and finish with a hug.",
-    alt:"Cartoon mom on purple with a puff of steam and a lightning bolt", primary:"#963e56", accent:"#ffd1ba",
-    sceneTitle:"It’s fine. We put towels on it.",
-    scenes:[
-      "You thought telling Mom first would buy you some time. She’s already in the living room, standing exactly where you hoped she wouldn’t stand.",
-      "Pick a scenario or make one up. This time it’s cartoon Mom’s turn to hear your side of the story. Her reactions are her own, but the ending’s the same: a hug."
     ]
   }
 ];
@@ -40,7 +28,6 @@ export const ometerFeature = (games) => `<section class="home-frame ometer-featu
 </section>`;
 
 export const ometerProductPage = product => {
-  const other = ometerProducts.find(candidate => candidate.id !== product.id);
   return `<article class="production-detail ometer-product">
     <header class="ometer-product-hero production-shell">
       <div><p class="production-eyebrow">FOUR OF HEARTS INTERACTIVE · FAMILY COMEDY</p>
@@ -51,7 +38,6 @@ export const ometerProductPage = product => {
     <section class="ometer-product-story production-shell"><p class="production-eyebrow">THE SETUP</p><h2>${product.sceneTitle}</h2>
       ${product.scenes.map(scene => `<p>${scene}</p>`).join("")}
       <p>It’s a comedy game, not a real mood detector.</p>
-      <a class="text-link" href="${other.id}.html">Meet ${other.title} <span aria-hidden="true">↗</span></a>
     </section>
   </article>`;
 };

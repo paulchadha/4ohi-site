@@ -3,20 +3,18 @@
     "id": "we-built-angry-dad-o-meter",
     "slug": "we-built-angry-dad-o-meter",
     "title": "We Built Angry Dad-O-Meter. We Didn’t Tell Dad.",
-    "description": "Two new family comedy games, one spilled paint can. Angry Dad-O-Meter and Angry Mom-O-Meter are in Google Play review.",
+    "description": "One spilled paint can and a new family comedy game. Angry Dad-O-Meter is in Google Play review.",
     "hideDescriptionInArticle": true,
     "author": "The 4OH Workshop",
     "articleType": "studio-story",
     "category": "From the Workbench",
     "productIds": [
-      "angry-dad-o-meter",
-      "angry-mom-o-meter"
+      "angry-dad-o-meter"
     ],
     "tags": [
       "games",
       "family-comedy",
-      "angry-dad-o-meter",
-      "angry-mom-o-meter"
+      "angry-dad-o-meter"
     ],
     "status": "published",
     "date": "2026-12-18",
@@ -34,20 +32,16 @@
       "evidence": "Approved December 18, 2026."
     },
     "intro": [
-      "We’ve been working on Angry Dad-O-Meter and Angry Mom-O-Meter for months. We didn’t tell Dad because he’d get mad. We felt pretty confident about that one without the app.",
+      "We've been working on Angry Dad-O-Meter for months. We didn't tell Dad because he'd get mad. We felt pretty confident about that one without the app.",
       "Dad just pulled into the driveway. You’ve got thirty seconds before he finds out you and your little brother decided to do some weightlifting in the living room, used paint cans as weights, and dropped one. Paint went everywhere.",
-      "The premise is simple: you did something stupid. How mad is Dad going to be? We made a Mom version, too, for anyone whose plan was to tell Mom first and hope she’d handle it. Nice try. We grew up in houses, too.",
-      "Both games end with a hug. You still have to clean up the paint.",
-      "Angry Dad-O-Meter and Angry Mom-O-Meter have been submitted to Google Play for review. They’ll be published once Google approves them."
+      "The premise is simple: you did something stupid. How mad is Dad going to be?",
+      "The game ends with a hug. You still have to clean up the paint.",
+      "Angry Dad-O-Meter has been submitted to Google Play for review. We'll publish it once Google approves it."
     ],
     "inlineLinks": [
       {
         "text": "Angry Dad-O-Meter",
         "href": "https://4ohi.com/angry-dad-o-meter.html"
-      },
-      {
-        "text": "Angry Mom-O-Meter",
-        "href": "https://4ohi.com/angry-mom-o-meter.html"
       }
     ],
     "body": []

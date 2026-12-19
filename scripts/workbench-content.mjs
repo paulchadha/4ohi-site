@@ -65,7 +65,6 @@ export const notePreview = (a, heading = "h3") => `<article class="workbench-not
 
 export const workbenchGoals = Object.freeze({
   "angry-dad-o-meter": ["Playful family comedy", "Give cartoon Dad the bad news, then end with a hug."],
-  "angry-mom-o-meter": ["Playful family comedy", "Give cartoon Mom her own stories, reactions, and punchlines."],
   "yotayeti-1000":["Route and driving","Make every overland route choice count."],
   "fat-chops-and-friends":["Two-thumb playtesting","Make both cats easy to steer and hard to feed equally."],
   "gloze": ["Design direction · active development", "Make words. Make believe. A full 45-second spelling round, definition challenges and useful prizes are the design. Implementation and testing are underway; the concept gallery is not evidence of a playable release. Confidence, regrettably, is available without a dictionary."],
