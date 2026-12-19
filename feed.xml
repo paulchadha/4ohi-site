@@ -6,6 +6,14 @@
     <description>Company and game news from Four of Hearts Interactive.</description>
     <language>en-us</language>
     <item>
+      <title>Palace Card Game: What Happened in Your Last Ten Games?</title>
+      <link>https://4ohi.com/news-palace-statistics-preview.html</link>
+      <guid>https://4ohi.com/news-palace-statistics-preview.html</guid>
+      <pubDate>Sat, 19 Dec 2026 14:24:08 GMT</pubDate>
+      <description>A preview of Palace’s private Statistics screen for your last ten ranked or bot games.</description>
+      <category>Development update</category>
+    </item>
+    <item>
       <title>We Built Angry Dad-O-Meter. We Didn’t Tell Dad.</title>
       <link>https://4ohi.com/news-we-built-angry-dad-o-meter.html</link>
       <guid>https://4ohi.com/news-we-built-angry-dad-o-meter.html</guid>

@@ -1,5 +1,54 @@
 [
   {
+    "id": "palace-statistics-preview",
+    "slug": "palace-statistics-preview",
+    "title": "Palace Card Game: What Happened in Your Last Ten Games?",
+    "description": "A preview of Palace’s private Statistics screen for your last ten ranked or bot games.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "development-update",
+    "category": "From the Workbench",
+    "productIds": [
+      "palace"
+    ],
+    "tags": [
+      "palace",
+      "card-game",
+      "statistics"
+    ],
+    "status": "published",
+    "date": "2026-12-19",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/palace-statistics-preview.png",
+    "imageAlt": "A moonlit Palace terrace behind a Statistics screen with example win and loss rates and a list of ten matches.",
+    "media": {
+      "kind": "product-artwork",
+      "width": 1440,
+      "height": 650,
+      "label": "Design preview",
+      "caption": "A design preview of Palace Statistics, using sample results.",
+      "evidence": "The 4OH design mockup with sample data, approved with the story on December 19, 2026."
+    },
+    "intro": [
+      "The Palace Top 25 tells you who’s winning. It won’t tell you whether you’re getting better or just remembering the games you won. We’ve noticed our memories are very generous about that second part.",
+      "We’re testing a new Statistics screen for Palace. It gives your last ten finished games their own spot off the lobby, with your finishes and win and loss rates at a glance. You can look at ranked matches against other players, games against bots, or both together. If you want to see how you’ve done against people, the bots don’t get to pad the numbers.",
+      "This is a personal record, not another leaderboard. We’ve opened the screen on our Android test build, and we’re still checking how match results appear there. In the meantime, the public Top 25 is right where we left it."
+    ],
+    "inlineLinks": [
+      {
+        "text": "Palace Top 25",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      },
+      {
+        "text": "public Top 25",
+        "href": "https://4ohi.com/palace-leaderboard.html"
+      }
+    ],
+    "body": [],
+    "publishedAt": "2026-12-19T14:24:08Z"
+  },
+  {
     "id": "we-built-angry-dad-o-meter",
     "slug": "we-built-angry-dad-o-meter",
     "title": "We Built Angry Dad-O-Meter. We Didn’t Tell Dad.",
