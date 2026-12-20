@@ -10,7 +10,7 @@ test('Witcraft leads the homepage without displacing Palace and the studio links
   const hero=home.match(/<section class="wc-opening"[^>]*>[\s\S]+?<\/section>/)?.[0];
   assert.ok(hero);
   assert.match(hero,/href="#studio-home">Explore the studio/);
-  assert.match(hero,/href="witcraft-leaderboard.html">Daily Top 25/);
+  assert.match(hero,/href="witcraft-leaderboard.html">Chase the Daily Top 25/);
   assert.match(hero,/Get it on Google Play/);
   assert.match(hero,/App Store <strong>Coming soon/);
   assert.doesNotMatch(home,/data-palace-campaign=/);
