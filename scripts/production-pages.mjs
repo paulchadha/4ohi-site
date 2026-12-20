@@ -1,4 +1,4 @@
-import { isOmeter, ometerFeature } from "./angry-o-meter-content.mjs";
+import { isOmeter } from "./angry-o-meter-content.mjs";
 import { plannedWindows, liveGameStores } from "./game-store-panels.mjs";
 import { gameSearchMarkup } from "./game-search-content.mjs";
 import { cardFamilyArt } from "./card-family-art.mjs";
@@ -13,6 +13,7 @@ import { cardTableCollection } from "./card-game-pages.mjs";
 import { sovintoStory } from "./sovinto-content.mjs";
 import { slingFeature, slingTreatment } from "./workbench-content.mjs";
 import { privacyCopy } from "./privacy-copy.mjs";
+import { homeRankPassage, homeLeadStory, homeEveryday } from "./home-landing-sections.mjs";
 const text=(en,ca)=>`<span data-copy-en="${en.replaceAll('"','&quot;')}" data-copy-ca="${ca.replaceAll('"','&quot;')}">${en}</span>`;
 const canadianStatus={"Interactive Preview":"Interactive preview. Pull up a chair.","Internal Alpha":"Internal alpha. Still wearing work boots.","In Development":"In development. We measured twice."};
 const canadianCta={gildenspire:"Discover GildenSpire",palace:"Play Palace, bud",hearts:"Meet Hearts",spades:"Meet Spades",euchre:"Meet Euchre",solitaire:"Meet Solitaire",war:"Meet War","thumb-command":"Save Earth, bud",bobby:"See Bobby’s defences","evil-doom":"Meet both heroes",heartstack:"See Unicorn Blast","princess-land":"Visit Princess Land","unicorn-land":"Meet the unicorns",whomly:"Discover Whomly","sleep-amigo":"Meet Sleep Amigo"};
@@ -58,7 +59,7 @@ const collection=(id,eyebrow,title,products)=>`<section class="production-collec
 
 const homeNews = ({news,articleFile,formatDate}) => `<section class="home-journal home-frame" aria-labelledby="home-journal-title">
   <header class="home-section-head"><div><p class="home-kicker">03 / STUDIO JOURNAL</p><h2 id="home-journal-title">Fresh from the workbench.</h2></div><a class="home-plain" href="news.html">All news <span aria-hidden="true">↗</span></a></header>
-  <div class="home-dispatches">${news.slice(0,3).map(item=>`<a href="${articleFile(item.slug)}">${newsCardImage(item)}<time datetime="${item.date}">${formatDate(item.date)}</time><strong>${item.title}</strong><span>${item.description}</span><em>Read the dispatch <span aria-hidden="true">↗</span></em></a>`).join("")}</div>
+  <div class="home-dispatches">${news.slice(1,4).map(item=>`<a href="${articleFile(item.slug)}">${newsCardImage(item)}<time datetime="${item.date}">${formatDate(item.date)}</time><strong>${item.title}</strong><span>${item.description}</span><em>Read the dispatch <span aria-hidden="true">↗</span></em></a>`).join("")}</div>
 </section>`;
 
 export const homepage=({groups,apps,news,articleFile,formatDate})=>{
@@ -73,20 +74,17 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
 <p class="wc-deck">Five tries.<br><em>Make them count.</em></p><p class="wc-intro">Earn tiles by answering tricky definitions. Then you have 90 seconds to build a word. Five rounds to make the world’s Daily Top 25.</p>
 <div class="wc-actions"><a class="wc-play" href="https://play.google.com/store/apps/details?id=com.fouroh.gloze">Get it on Google Play <span aria-hidden="true">↗</span></a><a class="wc-more" href="witcraft-leaderboard.html">Chase the Daily Top 25 <span aria-hidden="true">↗</span></a></div>
 <p class="wc-ios">App Store <strong>Coming soon</strong></p></div>
-<div class="wc-stage"><div class="wc-halo"></div><img src="assets/gloze/witcraft-pachinko-cobalt-20261220.png" width="1024" height="1024" alt="Cobalt and coral Witcraft arcade tile with ivory W and question-mark keys" fetchpriority="high"><span class="wc-spark wc-spark-a" aria-hidden="true">✦</span><span class="wc-spark wc-spark-b" aria-hidden="true">✦</span><span class="wc-stage-caption">408 / FOUR OF HEARTS ORIGINAL</span></div></div>
+<div class="wc-stage"><div class="wc-halo"></div><img src="assets/gloze/witcraft-pachinko-cobalt-20261220.png" width="1024" height="1024" alt="Cobalt and coral Witcraft arcade tile with ivory W and question-mark keys" fetchpriority="high"><span class="wc-spark wc-spark-a" aria-hidden="true">✦</span><span class="wc-spark wc-spark-b" aria-hidden="true">✦</span></div></div>
 <div class="wc-foot"><p>FIVE ROUNDS. 25 SPOTS WORLDWIDE.</p><nav aria-label="More about Witcraft"><a href="gloze.html">How to play <span aria-hidden="true">↗</span></a><a href="news-witcraft-is-out.html">Read the launch story <span aria-hidden="true">↗</span></a></nav></div></div></section>`;
   return `${opening}
   <div class="home-lobby" id="studio-home" tabindex="-1">
-    ${opening?`<nav class="home-skipbar home-frame" aria-label="Studio shortcuts"><a href="palace.html">Meet Palace</a><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a><a href="lifestyle-apps.html">Lifestyle apps</a></nav>`:''}
-    ${ometerFeature(lineup.filter(game => isOmeter(game.key)))}
+    ${homeRankPassage()}
+    ${homeLeadStory(news[0],articleFile,formatDate)}
     <section class="home-shelf home-frame" aria-labelledby="home-shelf-title">
       <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">The Four of Hearts lineup.</h2><p>Card tables, big adventures, and a few useful apps. The fish and dragons still have separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
       <ul class="home-game-lineup" aria-label="Games by Four of Hearts">${lineup.map(game=>`<li${liveGameStores[game.key] ? ' class="home-game-with-stores"' : ""}><a class="home-game-tile" href="${game.infoUrl}"><span class="home-game-art">${picture(game)}</span><span class="home-game-copy"><strong>${game.key==="bobby" ? "Bobby the Breadasaurus" : game.title}</strong><small>${game.featureHeading ? game.status : game.type}</small>${shelfRelease(game)}</span></a>${homeStoreStrip(game.key)}</li>`).join("")}</ul>
-      <div class="home-app-shelf" style="margin-top:clamp(2rem,4vw,3.5rem)">
-        <header class="home-section-head"><div><p class="home-kicker">ALSO FROM 4OH</p><h3>Made for real life.</h3></div><a class="home-plain" href="lifestyle-apps.html">All apps <span aria-hidden="true">&#8599;</span></a></header>
-        <div class="production-card-grid home-picks">${apps.map(productCard).join("")}</div>
-      </div>
     </section>
+    ${homeEveryday(apps,picture)}
     ${homeNews({news,articleFile,formatDate})}
     <section class="home-studio home-frame" aria-labelledby="home-studio-title"><div><p class="home-kicker">04 / THE STUDIO</p><h2 id="home-studio-title">Games with heart.<br>Apps with purpose.</h2><p>Independent software from South Dakota. Some of it has dragons. The negotiation app does not.</p><a class="home-plain" href="about.html">About Four of Hearts <span aria-hidden="true">↗</span></a></div><div class="home-app-links"><h3>Something useful for a change.</h3><ul>${apps.map(app=>`<li><a href="${app.infoUrl}">${app.title} <span>${app.type}</span></a></li>`).join("")}</ul><a class="home-plain" href="lifestyle-apps.html">Explore apps <span aria-hidden="true">↗</span></a></div></section>
   </div>`;

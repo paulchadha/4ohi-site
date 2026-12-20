@@ -21,8 +21,15 @@ test('Witcraft leads the homepage without displacing Palace and the studio links
   assert.match(read("games.html"),/Get Witcraft on Google Play/);
   assert.match(read("gloze.html"),/game-store-box game-store-live" aria-label="Get Witcraft on Google Play"/);
   assert.doesNotMatch(read("gloze.html"),/Fall 2027|No public playable build|45-second spelling round/);
-  assert.match(home,/href="palace-leaderboard.html">Palace leaderboard/);
-  assert.match(home,/href="leaderboards.html">All leaderboards/);
+  const ranks=home.match(/<section class="hf-ranks[^"]*"[^>]*>[\s\S]+?<\/section>/)?.[0];
+  assert.ok(ranks);
+  for(const href of ["leaderboards.html","witcraft-leaderboard.html","palace-leaderboard.html"])assert.ok(ranks.includes('href="'+href+'"'));
+  assert.doesNotMatch(home,/class="home-skipbar/);
+  const order=["wc-opening","hf-ranks","hf-story","home-shelf","hf-apps","home-journal","home-studio"].map(c=>home.indexOf('class="'+c));
+  assert.ok(order.every((x,i)=>x>=0&&(i===0||x>order[i-1])));
+  assert.match(home,/id="hf-story-title">[^<]+<\/h2>/);
+  assert.doesNotMatch(hero,/408 \/ FOUR OF HEARTS ORIGINAL/);
+  assert.match(home,/home-landing-flow-20261220\.css/);
   assert.match(home,/href="games.html">Explore games/);
   assert.match(home,/href="lifestyle-apps.html">Explore apps/);
   assert.match(read('palace-leaderboard.html'),/data-palace-leaderboard/);

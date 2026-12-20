@@ -72,15 +72,15 @@
     "date": "2026-12-19",
     "language": "en",
     "featured": false,
-    "image": "assets/news/palace-statistics-preview.png",
-    "imageAlt": "A moonlit Palace terrace behind a Statistics screen with example win and loss rates and a list of ten matches.",
+    "image": "assets/news/palace-statistics-scorebook-cover.png",
+    "imageAlt": "A hand turns a scorebook page beside a deck of cards on a sunlit Palace terrace.",
     "media": {
-      "kind": "product-artwork",
-      "width": 1440,
-      "height": 650,
-      "label": "Design preview",
-      "caption": "A design preview of Palace Statistics, using sample results.",
-      "evidence": "The 4OH design mockup with sample data, approved with the story on December 19, 2026."
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Looking back at the last few hands.",
+      "evidence": "Editorial artwork created December 20, 2026 for the existing Palace Statistics story."
     },
     "intro": [
       "The Palace Top 25 tells you who’s winning. It won’t tell you whether you’re getting better or just remembering the games you won. We’ve noticed our memories are very generous about that second part.",
