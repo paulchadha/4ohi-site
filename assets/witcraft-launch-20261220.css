@@ -4,3 +4,5 @@
 .wc-actions .wc-more{background:#263ea3;border-color:#8395ff;box-shadow:0 3px 0 #182259}.wc-actions .wc-more:hover{background:#344fbf}.wc-actions .wc-play:hover{background:#fffdf5}
 
 .wc-stage img{border-radius:8%;transform:rotate(-5deg)}
+
+.wc-foot nav{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.75rem 1.15rem}.wc-foot nav a{font-size:.69rem}.wc-catalog-story{display:inline-flex;gap:.4rem;margin:.55rem .1rem .2rem;font-weight:750;text-underline-offset:.22em}.wc-read-story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1rem,4vw,3.25rem);align-items:center;padding:clamp(1.15rem,4vw,3.2rem) 0}.wc-read-story img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:.8rem}.wc-read-story h2{line-height:1.03;margin:.35rem 0 .8rem}.wc-read-story .button{display:inline-flex;gap:.45rem}@media(max-width:720px){.wc-read-story{grid-template-columns:1fr}.wc-foot nav{gap:.48rem .77rem}.wc-foot nav a{font-size:.61rem}}

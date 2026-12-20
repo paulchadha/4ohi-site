@@ -439,6 +439,7 @@ write("news-unicorn-land-adventures-development.html", legacyRedirectPage("Unico
 write("news-welcome-to-four-of-hearts.html", legacyRedirectPage("Studio news", "news.html"));
 write("news-why-were-building-palace.html", legacyRedirectPage("Palace story", "news-palace-019-founder-review.html"));
 ["chess","cribbage","gloze","reel-fun","press-ahead","sling-nouveau","bobby","heartstack","princess-land","unicorn-land","solitaire","war","sovinto","yotayeti-1000","fat-chops-and-friends","angry-dad-o-meter"].forEach((key) => write(gameByKey[key].infoUrl, productMarkup(gameByKey[key])));
+write("witcraft.html", legacyRedirectPage("Witcraft", "gloze.html"));
 write("booyang-city.html", booyangCityPage({page,company,siteUrl,game:gameByKey["booyang-city"]}));
 write("funky-town.html", funkyTownPage({page,company,siteUrl,game:gameByKey["funky-town"]}));
 const evilDoomMarkup = evilDoomPage({ page, company, siteUrl, game: gameByKey["evil-doom"] });

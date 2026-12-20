@@ -1,5 +1,57 @@
 [
   {
+    "id": "witcraft-is-out",
+    "slug": "witcraft-is-out",
+    "title": "Witcraft Is Out. Your Move.",
+    "description": "Five tries, 90 seconds each, and worldwide bragging rights on the Daily Top 25. Witcraft is out now on Google Play.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "gloze"
+    ],
+    "tags": [
+      "games",
+      "witcraft",
+      "launch"
+    ],
+    "status": "published",
+    "date": "2026-12-20",
+    "publishedAt": "2026-12-20T21:18:44.815Z",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/witcraft-cafe-story-cover.png",
+    "imageAlt": "A hand lifts an ivory tile above a cobalt table in a sunlit café with a coral awning.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "The moment before the tile turns.",
+      "evidence": "Paul approved the café version on December 20, 2026."
+    },
+    "intro": [
+      "The hottest new word game in town is out. It’s called Witcraft™. You get five tries to build your best words, 90 seconds each. All five go on the Magic W.",
+      "Sounds easy. We haven’t told you how you get your tiles.",
+      "Make the global Daily Top 25 and the bragging rights are yours. Send the screenshot to the group chat. If they say they weren’t even trying, you’ll know it worked.",
+      "See how you rank against everybody else on planet Earth →",
+      "Get Witcraft on Google Play →",
+      "App Store coming soon."
+    ],
+    "inlineLinks": [
+      {
+        "text": "See how you rank against everybody else on planet Earth →",
+        "href": "https://4ohi.com/witcraft-leaderboard.html"
+      },
+      {
+        "text": "Get Witcraft on Google Play →",
+        "href": "https://play.google.com/store/apps/details?id=com.fouroh.gloze"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "palace-statistics-preview",
     "slug": "palace-statistics-preview",
     "title": "Palace Card Game: What Happened in Your Last Ten Games?",
