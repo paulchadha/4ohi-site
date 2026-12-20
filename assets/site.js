@@ -147,6 +147,7 @@
   const targets = [
     ".brand-copy small", ".site-nav strong", ".footer-group a",
     "main h1", "main h2", "main h3", "main h4", "main a", "main strong",
+    "main [data-workbench-product] option[value]",
     "main .production-eyebrow", "main .eyebrow", "main .lede", "main .workbench-meta"
   ].join(", ");
   const skip = ".sr-only, [aria-hidden=true], [contenteditable], code, pre, svg, form, table, .footer-bottom, .production-card-copy > em, .production-card-copy > span, .home-dispatches a > span";
@@ -190,6 +191,16 @@
     });
     for (const node of seen) mark(node, node.parentElement.closest("h1,h2"));
   }
+  // The game finder replaces its own items on every search. Only mark its labels.
+  const results = document.getElementById("game-search-results");
+  if (results) {
+    new MutationObserver(() => {
+      for (const title of results.querySelectorAll("strong")) {
+        if (title.firstChild?.nodeType === Node.TEXT_NODE) mark(title.firstChild, false);
+      }
+    }).observe(results, { childList: true });
+  }
+
   // Run after the shared locale and catalog scripts have filled the labels.
   const refresh = () => requestAnimationFrame(applyMarks);
   document.addEventListener("DOMContentLoaded", applyMarks, { once: true });
