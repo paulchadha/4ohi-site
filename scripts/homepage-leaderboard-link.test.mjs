@@ -17,7 +17,7 @@ test('Witcraft leads the homepage without displacing Palace and the studio links
   assert.match(home,/Get Witcraft on Google Play/);
   assert.match(read("games.html"),/Get Witcraft on Google Play/);
   assert.match(read("gloze.html"),/game-store-box game-store-live" aria-label="Get Witcraft on Google Play"/);
-  assert.doesNotMatch(read("gloze.html"),/Fall 2027|No public playable build/);
+  assert.doesNotMatch(read("gloze.html"),/Fall 2027|No public playable build|45-second spelling round/);
   assert.match(home,/href="palace-leaderboard.html">Palace leaderboard/);
   assert.match(home,/href="leaderboards.html">All leaderboards/);
   assert.match(home,/href="games.html">Explore games/);

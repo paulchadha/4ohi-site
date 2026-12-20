@@ -67,7 +67,7 @@ export const workbenchGoals = Object.freeze({
   "angry-dad-o-meter": ["Playful family comedy", "Give cartoon Dad the bad news, then end with a hug."],
   "yotayeti-1000":["Route and driving","Make every overland route choice count."],
   "fat-chops-and-friends":["Two-thumb playtesting","Make both cats easy to steer and hard to feed equally."],
-  "gloze": ["Design direction · active development", "Make words. Make believe. A full 45-second spelling round, definition challenges and useful prizes are the design. Implementation and testing are underway; the concept gallery is not evidence of a playable release. Confidence, regrettably, is available without a dictionary."],
+  "gloze": ["Out now on Android", "Start with two definition challenges. The tiles you earn help you build a word in 90 seconds. After five rounds, see what you built on the Magic W and whether your first daily run made the worldwide Top 25."],
   "reel-fun": [
     "Design direction · active development",
     "A friendly aim, cast and reel loop using the supplied original fish and world artwork. Runtime implementation and testing are underway; these previews do not announce a public playable release. The fish have arrived. The plumbing is receiving our full attention."
