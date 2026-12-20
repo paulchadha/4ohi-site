@@ -48,7 +48,7 @@ export function leaderboardsHub(){return`<div class="rank-room" data-rank-room>
             <tbody></tbody>
           </table>
         </div>
-        <footer class="rr-board-footer"><span>Public rankings · No sign-in needed</span><a href="palace-leaderboard.html" data-rank-full>Open full board <span aria-hidden="true">↗</span></a></footer>
+        <footer class="rr-board-footer"><a href="palace-leaderboard.html" data-rank-full>Open full board <span aria-hidden="true">↗</span></a></footer>
       </section>
     </div>
   </div>
