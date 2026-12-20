@@ -2,3 +2,5 @@
 .wc-catalog-card .home-store-strip{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin-top:.55rem}.wc-catalog-card .home-store-strip>*{padding:.48rem .6rem;border-radius:.45rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;min-height:2.4rem;font:700 .8rem/1.3 system-ui}.wc-catalog-card .home-store-google{background:#2444ac;color:white}.wc-catalog-card .home-store-apple{background:#f1eafb;color:#342553}.wc-catalog-card .home-store-apple small{font-weight:500}
 
 .wc-actions .wc-more{background:#263ea3;border-color:#8395ff;box-shadow:0 3px 0 #182259}.wc-actions .wc-more:hover{background:#344fbf}.wc-actions .wc-play:hover{background:#fffdf5}
+
+.wc-stage img{border-radius:8%;transform:rotate(-5deg)}

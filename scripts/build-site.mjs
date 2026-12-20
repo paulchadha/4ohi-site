@@ -287,8 +287,8 @@ write("index.html", page({
   path: "/",
   current: "home",
   bodyClass: "company-home palace-front-page",
-  image: "assets/gloze/witcraft-icon-20261214.png",
-  imageAlt: "Witcraft’s cobalt, ivory and red W tile",
+  image: "assets/gloze/witcraft-pachinko-cobalt-20261220.png",
+  imageAlt: "Witcraft’s cobalt and coral arcade tile",
   jsonLd: { "@context":"https://schema.org", "@type":"Organization", "@id":siteUrl + "/#organization", name:company, alternateName:"4OH", slogan:"Independent software. Built with a point of view.", url:siteUrl + "/", logo:siteUrl + "/assets/brand-mark-4oh.webp", email:"support@4ohi.com", description:"An independent South Dakota software studio creating original games, practical software solutions, and custom applications." },
   script: '<link rel="stylesheet" href="assets/palace-front-page.css"><link rel="stylesheet" href="assets/witcraft-launch-20261220.css"><link rel="stylesheet" href="assets/angry-o-meters/ometer.css">',
   content: homepage({ groups:productGroups, apps:appCatalog, news, articleFile, formatDate })
