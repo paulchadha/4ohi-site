@@ -378,7 +378,7 @@ write("games.html", page({
 
 const relatedFor = product => product.relatedProducts ? product.relatedProducts.map(key => gameByKey[key]) : productCatalog.filter(candidate => candidate.key !== product.key && candidate.category === product.category && candidate.group === product.group).slice(0,3);
 const productMarkup = (product) => page({
-  title:`${product.title} | 4OH Interactive`,
+  title:product.key === "gloze" ? "Witcraft: Daily Word Game for Android | Four of Hearts Interactive" : `${product.title} | 4OH Interactive`,
   description:product.description,
   path:`/${product.infoUrl.replace(/index\.html$/,"")}`,
   current:product.category === "game" ? product.key : "lifestyle",
@@ -401,6 +401,8 @@ write("gildenspire.html", gildenspireMarkup);
 const thumbCommandMarkup = productMarkup(gameByKey["thumb-command"]);
 write("thumb-command.html", thumbCommandMarkup);
 write("games/thumb-command/index.html", thumbCommandMarkup.replace("<head>", '<head><base href="../../">'));
+
+const witcraftRedirectPage = () => "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Witcraft has moved</title>\n  <link rel=\"canonical\" href=\"https://4ohi.com/witcraft.html\">\n  <script src=\"assets/route-redirect.js\" defer></script>\n  <noscript><meta http-equiv=\"refresh\" content=\"0;url=/witcraft.html\"></noscript>\n</head>\n<body>\n  <main data-route-target=\"/witcraft.html\"><a href=\"/witcraft.html\">Continue to Witcraft</a></main>\n</body>\n</html>\n";
 
 const legacyRedirectPage = (title, target) => page({
   title: `${title} | Moved`, description: "This Four of Hearts Interactive page has moved to its canonical product route.",
@@ -437,7 +439,8 @@ write("news-unicorn-land-adventures-development.html", legacyRedirectPage("Unico
 write("news-welcome-to-four-of-hearts.html", legacyRedirectPage("Studio news", "news.html"));
 write("news-why-were-building-palace.html", legacyRedirectPage("Palace story", "news-palace-019-founder-review.html"));
 ["chess","cribbage","gloze","reel-fun","press-ahead","sling-nouveau","bobby","heartstack","princess-land","unicorn-land","solitaire","war","sovinto","yotayeti-1000","fat-chops-and-friends","angry-dad-o-meter"].forEach((key) => write(gameByKey[key].infoUrl, productMarkup(gameByKey[key])));
-write("witcraft.html", legacyRedirectPage("Witcraft", "gloze.html"));
+write("gloze.html", witcraftRedirectPage());
+write("claws.html", witcraftRedirectPage());
 write("booyang-city.html", booyangCityPage({page,company,siteUrl,game:gameByKey["booyang-city"]}));
 write("funky-town.html", funkyTownPage({page,company,siteUrl,game:gameByKey["funky-town"]}));
 const evilDoomMarkup = evilDoomPage({ page, company, siteUrl, game: gameByKey["evil-doom"] });
@@ -452,7 +455,7 @@ write("lifestyle-apps.html", page({
 write("whomly.html", whomlyPage({page,company,siteUrl,product:gameByKey.whomly}));
 write("sleep-amigo.html", sleepAmigoPage({page,company,siteUrl,product:gameByKey["sleep-amigo"]}));
 
-write("palace.html",page({title:"Palace for Android | Four of Hearts Interactive",description:"Meet Palace, the first card game from Four of Hearts Interactive. See Android screenshots, read the rules and browse the public ranked standings.",path:"/palace.html",current:"games",bodyClass:"card-game-page",image:palaceProductImage,imageAlt:palaceProductAlt,script:'<link rel="stylesheet" href="assets/meet-palace.css">',content:palaceProductPage(cardGames.palace.steps)}));
+write("palace.html",page({title:"Palace for Android | Four of Hearts Interactive Interactive",description:"Meet Palace, the first card game from Four of Hearts Interactive. See Android screenshots, read the rules and browse the public ranked standings.",path:"/palace.html",current:"games",bodyClass:"card-game-page",image:palaceProductImage,imageAlt:palaceProductAlt,script:'<link rel="stylesheet" href="assets/meet-palace.css">',content:palaceProductPage(cardGames.palace.steps)}));
 if(palaceOnly)process.exit(0);
 for(const [key,g] of Object.entries(cardGames)){if(key==="palace")continue;write(cardRoute(key),page({title:g.title+" | Four of Hearts Interactive",description:g.intro,path:"/"+cardRoute(key),current:"games",bodyClass:"card-game-page",image:cardRoomMedia[key].phone.src,imageAlt:cardRoomMedia[key].phone.alt,content:cardGamePage(key)}));}
 write("palace-leaderboard.html",page({title:"Palace Leaderboard | Four of Hearts Interactive",description:"The public Palace Global Top 25, current champion and fixed placement points for accepted ranked player-versus-player matches.",path:"/palace-leaderboard.html",current:"games",bodyClass:"palace-leaderboard-page",content:palaceLeaderboardPage(),script:`<script type="module" src="${assetVersion("assets/palace-leaderboard/client.mjs")}"></script>`}));
@@ -625,7 +628,7 @@ Object.entries(routeAliases).forEach(([file, target]) => {
 const sitemapFiles = [
   "chess.html", "cribbage.html", "chess-leaderboard.html",
   "leaderboards.html", ...WEB_GAMES.map(game => game.route),
-  "index.html", "gloze.html", "reel-fun.html", "press-ahead.html", "gildenspire.html", "booyang-city.html", "funky-town.html", "palace.html", "palace-leaderboard.html", "palace-story.html", "thumb-command.html", "solitaire.html", "war.html", "gin-rummy.html", "bobby-the-breadasaurus.html", "games/evil-doom-boy/index.html", "heartstack-unicorn-blast.html", "princess-land-adventures.html", "unicorn-land-adventures.html", "lifestyle-apps.html", "whomly.html", "sleep-amigo.html", "sovinto.html", "news.html",
+  "index.html", "witcraft.html", "reel-fun.html", "press-ahead.html", "gildenspire.html", "booyang-city.html", "funky-town.html", "palace.html", "palace-leaderboard.html", "palace-story.html", "thumb-command.html", "solitaire.html", "war.html", "gin-rummy.html", "bobby-the-breadasaurus.html", "games/evil-doom-boy/index.html", "heartstack-unicorn-blast.html", "princess-land-adventures.html", "unicorn-land-adventures.html", "lifestyle-apps.html", "whomly.html", "sleep-amigo.html", "sovinto.html", "news.html",
   ...news.map((item) => articleFile(item.slug)),
   "sling-nouveau.html", "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.map(productArchive),
   "games.html", "play.html", "hearts-play.html", "spades-play.html", "euchre-play.html",

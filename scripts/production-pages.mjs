@@ -76,7 +76,7 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
 <div class="wc-actions"><a class="wc-play" href="https://play.google.com/store/apps/details?id=com.fouroh.gloze">Get it on Google Play <span aria-hidden="true">↗</span></a><a class="wc-more" href="witcraft-leaderboard.html">Chase the Daily Top 25 <span aria-hidden="true">↗</span></a></div>
 <p class="wc-ios">App Store <strong>Coming soon</strong></p></div>
 <div class="wc-stage"><div class="wc-halo"></div><img src="assets/gloze/witcraft-pachinko-cobalt-20261220.png" width="1024" height="1024" alt="Cobalt and coral Witcraft arcade tile with ivory W and question-mark keys" fetchpriority="high"><span class="wc-spark wc-spark-a" aria-hidden="true">✦</span><span class="wc-spark wc-spark-b" aria-hidden="true">✦</span></div></div>
-<div class="wc-foot"><p>FIVE ROUNDS. 25 SPOTS WORLDWIDE.</p><nav aria-label="More about Witcraft"><a href="gloze.html">How to play <span aria-hidden="true">↗</span></a><a href="news-witcraft-is-out.html">Read the launch story <span aria-hidden="true">↗</span></a></nav></div></div></section>`;
+<div class="wc-foot"><p>FIVE ROUNDS. 25 SPOTS WORLDWIDE.</p><nav aria-label="More about Witcraft"><a href="witcraft.html">How to play <span aria-hidden="true">↗</span></a><a href="news-witcraft-is-out.html">Read the launch story <span aria-hidden="true">↗</span></a></nav></div></div></section>`;
   return `${opening}
   <div class="home-lobby" id="studio-home" tabindex="-1">
     ${homeRankPassage()}

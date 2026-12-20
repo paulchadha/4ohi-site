@@ -11,7 +11,7 @@ test('Witcraft leads the homepage without displacing Palace and the studio links
   assert.ok(hero);
   assert.match(hero,/Five tries\.<br><em>Make them count\./);
   assert.doesNotMatch(hero,/wc-tile-[ai]|Make believe/);
-  assert.match(read('gloze.html'),/Five tries\.<br>Make them count\./);
+  assert.match(read('witcraft.html'),/Five tries\.<br>Make them count\./);
   assert.match(hero,/href="#studio-home">Explore the studio/);
   assert.match(hero,/href="witcraft-leaderboard.html">Chase the Daily Top 25/);
   assert.match(hero,/Get it on Google Play/);
@@ -19,8 +19,8 @@ test('Witcraft leads the homepage without displacing Palace and the studio links
   assert.doesNotMatch(home,/data-palace-campaign=/);
   assert.match(home,/Get Witcraft on Google Play/);
   assert.match(read("games.html"),/Get Witcraft on Google Play/);
-  assert.match(read("gloze.html"),/game-store-box game-store-live" aria-label="Get Witcraft on Google Play"/);
-  assert.doesNotMatch(read("gloze.html"),/Fall 2027|No public playable build|45-second spelling round/);
+  assert.match(read("witcraft.html"),/game-store-box game-store-live" aria-label="Get Witcraft on Google Play"/);
+  assert.doesNotMatch(read("witcraft.html"),/Fall 2027|No public playable build|45-second spelling round/);
   const ranks=home.match(/<section class="hf-ranks[^"]*"[^>]*>[\s\S]+?<\/section>/)?.[0];
   assert.ok(ranks);
   for(const href of ["leaderboards.html","witcraft-leaderboard.html","palace-leaderboard.html"])assert.ok(ranks.includes('href="'+href+'"'));
