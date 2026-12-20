@@ -1,8 +1,8 @@
 import { isOmeter, ometerFeature } from "./angry-o-meter-content.mjs";
-import { plannedWindows, playUrl } from "./game-store-panels.mjs";
+import { plannedWindows, liveGameStores } from "./game-store-panels.mjs";
 import { gameSearchMarkup } from "./game-search-content.mjs";
 import { cardFamilyArt } from "./card-family-art.mjs";
-import { palaceOpening } from "./palace-home-campaign.mjs";
+
 import { bobbyHero } from "./bobby-protector-content.mjs";
 import { newsCardImage } from "./news-visuals.mjs";
 import { productVoice } from "./product-voice.mjs";
@@ -53,7 +53,8 @@ const productPanel=(games)=>`<div class="production-product-panel" aria-label="A
 
 export const nameStory=()=>`<section class="production-name-story" aria-labelledby="name-story-title"><div class="name-motif" aria-hidden="true">4OH</div><div class="production-shell production-name-grid"><div><p class="production-eyebrow">${text("THE NAME","THE NAME, EH")}</p><h2 id="name-story-title">${text("4. Ohhh. I get it.","4. Ohhh. Beauty.")}</h2></div><div><h3>${text("Four of Hearts. Somebody said it out loud. The name stuck.","Four of Hearts. Somebody said it out loud. We gave a polite little nod and kept the name.")}</h3><p>${text("That is the whole story: Four of Hearts became 4OH. We began at the card table and kept building—original games, imaginative worlds, and useful apps made independently in South Dakota.","No secret acronym, bud. Just Four of Hearts shortened into a tiny prairie revelation. We started at the card table and kept going—original games, imaginative worlds, and useful apps made with care and a responsible amount of coffee.")}</p><p class="production-name-aside">${text("No secret acronym. No corporate mythology. Just Four of Hearts said out loud.","No corporate mythology. Just the full yarn, told politely.")}</p><a href="about.html#the-name">${text("The unnecessarily complete explanation ↗","The full yarn ↗")}</a></div></div></section>`;
 export const privacySection=()=>`<section class="production-privacy" aria-labelledby="privacy-promise-title"><div class="production-shell production-privacy-grid"><div><p class="production-eyebrow">PRIVACY IS PART OF THE PRODUCT</p><h2 id="privacy-promise-title">${text(privacyCopy.headline,privacyCopy.headlineCanadian)}</h2><p>${text(privacyCopy.shortStatement,privacyCopy.shortStatementCanadian)}</p><p class="production-privacy-aside">${text("We do not need to know what kind of toilet paper you buy. We are sure it is fine.","We do not need to know what kind of toilet paper you buy. We trust your judgment, bud.")}</p><a class="text-link" href="privacy.html">${privacyCopy.learnMore}</a></div><ul class="production-trust-list"><li><span aria-hidden="true">↛</span>${privacyCopy.noAds}</li><li><span aria-hidden="true">◇</span>${privacyCopy.noSale}</li><li><span aria-hidden="true">⌂</span>${privacyCopy.localFirst}</li></ul></div></section>`;
-const collection=(id,eyebrow,title,products)=>`<section class="production-collection" id="${id}"><div class="production-shell"><header><p class="production-eyebrow">${eyebrow}</p><h2>${title}</h2></header><div class="production-card-grid">${products.map(productCard).join("")}</div></div></section>`;
+const homeStoreStrip=key=>{const store=liveGameStores[key];return store?`<div class="home-store-strip" role="group" aria-label="${store.name} store availability"><a class="home-store-google" href="${store.url}" aria-label="Get ${store.name} on Google Play">Google Play</a><span class="home-store-apple">App Store <small>Coming soon</small></span></div>`:"";};
+const collection=(id,eyebrow,title,products)=>`<section class="production-collection" id="${id}"><div class="production-shell"><header><p class="production-eyebrow">${eyebrow}</p><h2>${title}</h2></header><div class="production-card-grid">${products.map(p=>p.key==="gloze"?`<div class="wc-catalog-card">${productCard(p)}${homeStoreStrip(p.key)}</div>`:productCard(p)).join("")}</div></div></section>`;
 
 const homeNews = ({news,articleFile,formatDate}) => `<section class="home-journal home-frame" aria-labelledby="home-journal-title">
   <header class="home-section-head"><div><p class="home-kicker">03 / STUDIO JOURNAL</p><h2 id="home-journal-title">Fresh from the workbench.</h2></div><a class="home-plain" href="news.html">All news <span aria-hidden="true">↗</span></a></header>
@@ -64,34 +65,23 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
   const games=Object.values(groups).flat().filter(product=>product.category==="game");
   const byKey=new Map(games.map(game=>[game.key,game]));
   const featured=["reel-fun","gildenspire","sling-nouveau","chess","cribbage","princess-land","gin-rummy","thumb-command","heartstack"];
-  const lineup=[...["angry-dad-o-meter","yotayeti-1000","fat-chops-and-friends",...featured].map(key=>byKey.get(key)).filter(Boolean),...byKey.values()].filter((game,i,list)=>list.indexOf(game)===i);
-  const shelfRelease = game => game.key === "palace" ? "" : `<small class="home-release-window" data-release-window="${plannedWindows[game.key === "evil-doom" ? "evil-doom-boy" : game.key]}" title="Target release window">${plannedWindows[game.key === "evil-doom" ? "evil-doom-boy" : game.key]}</small>`;
-  const palaceStores = `<div class="home-store-strip" role="group" aria-label="Palace store availability"><a class="home-store-google" href="${playUrl}" aria-label="Get Palace on Google Play">Google Play</a><span class="home-store-apple">App Store <small>Coming soon</small></span></div>`;
-  const dispatch=news.find(item=>item.slug==="palace-first-release");
-  const evergreen = `<section class="home-deal" aria-labelledby="home-deal-title">
-    <div class="home-frame home-deal-grid">
-      <div class="home-deal-copy"><p class="home-kicker">FOUR OF HEARTS INTERACTIVE <span aria-hidden="true">/</span> SOUTH DAKOTA</p>
-      <p class="home-status">THE FOUR OF HEARTS CARD TABLE</p>
-      <h1 id="home-deal-title">Palace.<br><em>Pull up a chair.</em></h1>
-      <p class="home-intro">Four of Hearts started at a card table. Follow the ranked standings or explore the rest of the studio.</p>
-      <div class="home-deal-actions"><a class="home-main-button" href="palace-leaderboard.html">See the leaderboard <span aria-hidden="true">↗</span></a><a class="home-plain" href="${dispatch?articleFile(dispatch.slug):'palace.html'}">${dispatch?'Read the milestone':'Meet Palace'} <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <figure class="home-deal-art"><img src="assets/palace-news/palace-google-play-leaderboard.jpg" alt="Palace Android screenshot of the Global Top 25 ranked leaderboard" width="1920" height="1080" fetchpriority="high"><figcaption><span>4OH / 01</span><span>PALACE • GOOGLE PLAY SCREENSHOT</span></figcaption></figure>
-    </div>
-    <div class="home-frame home-table-bar">
-      <p><span aria-hidden="true">♥</span> Good games. Better company.</p>
-      <nav aria-label="More from the card table"><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a></nav>
-    </div>
-  </section>
-`;
-  const opening=palaceOpening(dispatch?articleFile(dispatch.slug):'palace.html');
-  return `${opening || evergreen}
+  const lineup=[...["gloze","palace","angry-dad-o-meter","yotayeti-1000","fat-chops-and-friends",...featured].map(key=>byKey.get(key)).filter(Boolean),...byKey.values()].filter((game,i,list)=>list.indexOf(game)===i);
+  const shelfRelease = game => liveGameStores[game.key] ? "" : `<small class="home-release-window" data-release-window="${plannedWindows[game.key === "evil-doom" ? "evil-doom-boy" : game.key]}" title="Target release window">${plannedWindows[game.key === "evil-doom" ? "evil-doom-boy" : game.key]}</small>`;
+  const opening = `<section class="wc-opening" data-witcraft-launch aria-labelledby="wc-title"><div class="home-frame wc-frame">
+<div class="wc-mast"><span>FOUR OF HEARTS INTERACTIVE™ / RELEASE NIGHT</span><a href="#studio-home">Explore the studio <span aria-hidden="true">↓</span></a></div>
+<div class="wc-grid"><div class="wc-copy"><p class="wc-pill"><span></span> OUT NOW ON ANDROID</p><h1 id="wc-title">Witcraft<sup>™</sup><span>.</span></h1>
+<p class="wc-deck">Make words.<br><em>Make believe.</em></p><p class="wc-intro">We built this one from scratch. Five words, one Magic W, and a daily leaderboard that gives you a reason to come back swinging.</p>
+<div class="wc-actions"><a class="wc-play" href="https://play.google.com/store/apps/details?id=com.fouroh.gloze">Get it on Google Play <span aria-hidden="true">↗</span></a><a class="wc-more" href="gloze.html">Meet Witcraft <span aria-hidden="true">↗</span></a></div>
+<p class="wc-ios">App Store <strong>Coming soon</strong></p></div>
+<div class="wc-stage"><div class="wc-halo"></div><span class="wc-tile wc-tile-a" aria-hidden="true">A<small>1</small></span><span class="wc-tile wc-tile-i" aria-hidden="true">I<small>1</small></span><img src="assets/gloze/witcraft-icon-20261214.png" width="1024" height="1024" alt="Witcraft’s cobalt, ivory and red W tile" fetchpriority="high"><span class="wc-spark wc-spark-a" aria-hidden="true">✦</span><span class="wc-spark wc-spark-b" aria-hidden="true">✦</span><span class="wc-stage-caption">408 / FOUR OF HEARTS ORIGINAL</span></div></div>
+<div class="wc-foot"><p>FALL 2027 HAD OTHER PLANS.</p><a href="witcraft-leaderboard.html">Daily Top 25 <span aria-hidden="true">↗</span></a></div></div></section>`;
+  return `${opening}
   <div class="home-lobby" id="studio-home" tabindex="-1">
     ${opening?`<nav class="home-skipbar home-frame" aria-label="Studio shortcuts"><a href="palace.html">Meet Palace</a><a href="palace-leaderboard.html">Palace leaderboard</a><a href="leaderboards.html">All leaderboards</a><a href="lifestyle-apps.html">Lifestyle apps</a></nav>`:''}
     ${ometerFeature(lineup.filter(game => isOmeter(game.key)))}
     <section class="home-shelf home-frame" aria-labelledby="home-shelf-title">
       <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">The Four of Hearts lineup.</h2><p>Card tables, big adventures, and a few useful apps. The fish and dragons still have separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
-      <ul class="home-game-lineup" aria-label="Games by Four of Hearts">${lineup.map(game=>`<li${game.key==="palace" ? ' class="home-game-with-stores"' : ""}><a class="home-game-tile" href="${game.infoUrl}"><span class="home-game-art">${picture(game)}</span><span class="home-game-copy"><strong>${game.key==="bobby" ? "Bobby the Breadasaurus" : game.title}</strong><small>${game.featureHeading ? game.status : game.type}</small>${shelfRelease(game)}</span></a>${game.key==="palace" ? palaceStores : ""}</li>`).join("")}</ul>
+      <ul class="home-game-lineup" aria-label="Games by Four of Hearts">${lineup.map(game=>`<li${liveGameStores[game.key] ? ' class="home-game-with-stores"' : ""}><a class="home-game-tile" href="${game.infoUrl}"><span class="home-game-art">${picture(game)}</span><span class="home-game-copy"><strong>${game.key==="bobby" ? "Bobby the Breadasaurus" : game.title}</strong><small>${game.featureHeading ? game.status : game.type}</small>${shelfRelease(game)}</span></a>${homeStoreStrip(game.key)}</li>`).join("")}</ul>
       <div class="home-app-shelf" style="margin-top:clamp(2rem,4vw,3.5rem)">
         <header class="home-section-head"><div><p class="home-kicker">ALSO FROM 4OH</p><h3>Made for real life.</h3></div><a class="home-plain" href="lifestyle-apps.html">All apps <span aria-hidden="true">&#8599;</span></a></header>
         <div class="production-card-grid home-picks">${apps.map(productCard).join("")}</div>

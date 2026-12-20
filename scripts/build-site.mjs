@@ -287,10 +287,10 @@ write("index.html", page({
   path: "/",
   current: "home",
   bodyClass: "company-home palace-front-page",
-  image: "assets/palace-news/palace-google-play-leaderboard.jpg",
-  imageAlt: "Palace Android screenshot of the Global Top 25 ranked leaderboard",
+  image: "assets/gloze/witcraft-icon-20261214.png",
+  imageAlt: "Witcraft’s cobalt, ivory and red W tile",
   jsonLd: { "@context":"https://schema.org", "@type":"Organization", "@id":siteUrl + "/#organization", name:company, alternateName:"4OH", slogan:"Independent software. Built with a point of view.", url:siteUrl + "/", logo:siteUrl + "/assets/brand-mark-4oh.webp", email:"support@4ohi.com", description:"An independent South Dakota software studio creating original games, practical software solutions, and custom applications." },
-  script: '<link rel="stylesheet" href="assets/palace-front-page.css"><link rel="stylesheet" href="assets/angry-o-meters/ometer.css">',
+  script: '<link rel="stylesheet" href="assets/palace-front-page.css"><link rel="stylesheet" href="assets/witcraft-launch-20261220.css"><link rel="stylesheet" href="assets/angry-o-meters/ometer.css">',
   content: homepage({ groups:productGroups, apps:appCatalog, news, articleFile, formatDate })
 }));
 
@@ -374,7 +374,7 @@ write("games.html", page({
   title: "Games | Four of Hearts Interactive",
   description: "Explore independent card, arcade, defense, adventure, puzzle, and creative games from 4OH Interactive, including Sling Bling.",
   path: "/games.html", current: "games", bodyClass: "production-page games-page",
-  script: pressAheadStyles,
+  script: pressAheadStyles + '<link rel="stylesheet" href="assets/witcraft-launch-20261220.css">',
   content: gamesPage({groups:productGroups})
 }));
 
