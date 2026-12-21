@@ -17,8 +17,6 @@ export function mountRankRoom(root,{fetcher=fetch,win=root.ownerDocument.default
  function render({state,rows,metric='Score',detail=''}){
   const visible=!!rows?.length;
   q('content').setAttribute('aria-busy',String(state==='loading'));
-  q('badge').hidden=state!=='ready'&&state!=='empty';
-  q('badge').textContent=state==='empty'?'Board open':'Standings loaded';
   q('status').textContent=state==='stale'?'Refresh failed. Showing the last standings.':detail;
   q('metric').textContent=metric;
   table.hidden=podium.hidden=!visible;q('empty').hidden=visible;
@@ -42,7 +40,7 @@ export function mountRankRoom(root,{fetcher=fetch,win=root.ownerDocument.default
   }else{
    const copy={
     loading:['Fetching standings','Checking the public scores for this game.'],
-    empty:selected?.dataset.rankGame==='witcraft'?['No scores yet today','Finish today’s Daily Five to get on the board.']:['The board is wide open','No eligible results have been posted yet.'],
+    empty:selected?.dataset.rankGame==='witcraft'?['No scores yet today','Finish today’s Daily Five to get on the board.']:['The board is wide open','No scores have been posted yet.'],
     unavailable:['Not ranked yet','This game doesn’t have public ranked standings yet.'],
     error:['Standings unavailable','Try refreshing, or open the game’s full board.']
    }[state]||['Standings unavailable','Try refreshing, or open the game’s full board.'];
@@ -64,7 +62,7 @@ export function mountRankRoom(root,{fetcher=fetch,win=root.ownerDocument.default
   const apply=patch=>{if(current===generation)render(patch);};
   if(setUrl){const url=new URL(win.location.href);url.searchParams.set('game',id);try{win.history.pushState(null,'',url);}catch{}}
   if(id==='palace'){
-   reader=createPublicLeaderboardReader({fetcher,onChange:({status,data})=>apply({state:status,rows:data?.rows.map(r=>({rank:r.rank,name:r.name,score:r.rating})),metric:'Ranked rating',detail:data?data.eligibleCount+' eligible '+(data.eligibleCount===1?'player':'players'):''})});
+   reader=createPublicLeaderboardReader({fetcher,onChange:({status,data})=>apply({state:status,rows:data?.rows.map(r=>({rank:r.rank,name:r.name,score:r.rating})),metric:'Ranked rating'})});
   }else if(id==='witcraft'){
    let pending=null,saved=null;
    reader={load(){if(pending)return pending;pending=fetchWitcraft(fetcher).then(value=>{
@@ -72,7 +70,7 @@ export function mountRankRoom(root,{fetcher=fetch,win=root.ownerDocument.default
     apply(saved);
    }).catch(()=>apply(saved?.rows.length?{...saved,state:'stale'}:{state:'error'})).finally(()=>{pending=null;});return pending;}};
   }else if(id==='chess'){
-   const chess=createChessReader({fetcher,onChange:({status,data})=>apply({state:status,rows:data?.rows.map(r=>({rank:r.rank,name:r.handle,score:r.rating})),metric:'Rating',detail:data?data.total+' rated '+(data.total===1?'player':'players'):''})});
+   const chess=createChessReader({fetcher,onChange:({status,data})=>apply({state:status,rows:data?.rows.map(r=>({rank:r.rank,name:r.handle,score:r.rating})),metric:'Rating'})});
    reader={load:()=>chess.load(pool),dispose:()=>chess.dispose()};
   }else{
    reader=createGameBoardReader({gameId:suiteId,fetcher,onChange:({status,data})=>apply({state:status,rows:data?.rows.map(r=>({rank:r.rank,name:r.name,score:r.value})),metric:data?.metric.label||'Score'})});

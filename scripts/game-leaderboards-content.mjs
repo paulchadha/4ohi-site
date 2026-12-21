@@ -40,7 +40,7 @@ export function leaderboardsHub(){return`<div class="rank-room" data-rank-room>
           <button type="button" data-pool="bullet" aria-pressed="false">Bullet</button>
         </div>
         <div class="rr-board-content" data-rank-content>
-          <div class="rr-meta"><span data-rank-badge hidden></span><p data-rank-status role="status" aria-live="polite"></p></div>
+          <div class="rr-meta"><p data-rank-status role="status" aria-live="polite"></p></div>
           <ol class="rr-podium" data-rank-podium aria-label="Leading players" hidden></ol>
           <div class="rr-empty" data-rank-empty><p data-rank-empty-title>Open a leaderboard</p><span data-rank-empty-copy>Choose any game to see its full public standings.</span></div>
           <table class="rr-table" data-rank-table hidden>
