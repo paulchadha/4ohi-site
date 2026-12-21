@@ -12,8 +12,6 @@
 .rank-room h1{font-size:clamp(2.45rem,6vw,5.1rem);font-weight:900;margin:.19rem 0 .48rem}
 .rank-room h1 span{color:var(--red)}
 .rank-room .rr-intro{color:#d9e0ed;margin:0;line-height:1.5;font-size:clamp(.92rem,2vw,1.13rem)}
-.rank-room .rr-emblem{display:grid;grid-template-columns:repeat(2,1fr);gap:.18rem .8rem;margin-inline-end:clamp(.1rem,3vw,3rem);transform:rotate(-11deg);border:1px solid #f49a9e53;border-radius:18px;box-shadow:0 0 50px #eb406039,inset 0 0 30px #f4689130;padding:.65rem 1.2rem;background:#111a2a94;color:var(--gold);font-size:clamp(1.4rem,3.8vw,3.6rem);line-height:1}
-.rank-room .rr-emblem span:nth-child(2),.rank-room .rr-emblem span:nth-child(4){color:var(--red)}
 .rank-room .rr-layout{display:grid;grid-template-columns:minmax(215px,270px) minmax(0,1fr);gap:1.25rem;align-items:start}
 .rank-room .rr-selector,.rank-room .rr-board{border-radius:15px;border:1px solid var(--line);background:var(--panel);min-width:0;overflow:hidden}
 .rank-room .rr-nav-heading{display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding:.85rem .85rem .7rem;color:#e6edf8;font-size:.65rem;font-weight:850;letter-spacing:.09em}
@@ -60,7 +58,7 @@
 .rank-room :is(a,button):focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 .rank-room .rr-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:720px){.rank-room .rr-shell{width:calc(100% - 24px)}.rank-room .rr-layout{grid-template-columns:minmax(0,1fr);gap:.7rem}.rank-room .rr-hero{margin-bottom:.7rem}.rank-room .rr-games{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#86586a #192437}.rank-room .rr-games li{flex:none;scroll-snap-align:start}.rank-room .rr-game{grid-template-columns:28px auto;max-width:148px;padding:.45rem .6rem;min-height:44px}.rank-room .rr-game img{width:28px;height:28px}.rank-room .rr-game b{display:none}.rank-room .rr-nav-heading{padding:.53rem .65rem .45rem}.rank-room .rr-podium{display:flex;overflow-x:auto;scrollbar-color:#86586a #192437}.rank-room .rr-leader{flex:1 0 118px}}
-@media(max-width:410px){.rank-room .rr-hero{padding:1.2rem .85rem}.rank-room .rr-emblem{display:none}.rank-room .rr-board-header{padding:.7rem}.rank-room .rr-board-header img{width:42px;height:42px}.rank-room .rr-board-content{padding-inline:.65rem}.rank-room .rr-table tr>*{padding:.47rem .38rem}.rank-room .rr-table th:first-child{width:3.15rem}.rank-room .rr-board-footer{padding-inline:.65rem}}
+@media(max-width:410px){.rank-room .rr-hero{padding:1.2rem .85rem}.rank-room .rr-board-header{padding:.7rem}.rank-room .rr-board-header img{width:42px;height:42px}.rank-room .rr-board-content{padding-inline:.65rem}.rank-room .rr-table tr>*{padding:.47rem .38rem}.rank-room .rr-table th:first-child{width:3.15rem}.rank-room .rr-board-footer{padding-inline:.65rem}}
 @media(max-width:575px){.rank-room .rr-podium{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:.35rem;overflow:visible}.rank-room .rr-leader{padding:.48rem .42rem;gap:.35rem}.rank-room .rr-leader-rank{font-size:.8rem}.rank-room .rr-leader-name{font-size:.79rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rank-room .rr-leader-score{font-size:.73rem}}
 
 /* Static marquee lighting: show the leaders without flashing or motion. */
@@ -85,3 +83,45 @@
 .rank-room .rr-leader-score{color:var(--bulb)}
 .rank-room .rr-board-footer{justify-content:flex-end}
 @media(max-width:575px){.rank-room .rr-leader{min-height:65px;padding-block:.7rem}.rank-room .rr-leader-rank{font-size:.87rem}.rank-room .rr-leader::before,.rank-room .rr-leader::after{background-size:7px 5px}}
+
+/* Daylight edition: cream paper, cobalt ink and the news desk’s scorebook art. */
+.rank-room{--paper:#f9f2e5;--panel:#fffcf5;--line:#dbccbb;--ink:#172947;--muted:#4f5a6b;--gold:#825012;--red:#a92640;--hot:#bb3249;background:radial-gradient(ellipse at 85% 0,#f8dec1 0,transparent 42%),linear-gradient(180deg,#faf0df,#fffaf0 47%,#f4e8d7)}
+.rank-room .rr-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(195px,37%);gap:clamp(.8rem,3vw,2.5rem);padding:0;margin-bottom:1.25rem;border-color:#d4b798;border-top:3px solid var(--hot);background:#fff5e6;box-shadow:0 12px 34px #61371613}
+.rank-room .rr-hero:before{background:repeating-linear-gradient(132deg,transparent 0 25px,#ba784415 26px 27px);mask-image:linear-gradient(100deg,transparent 5%,#000 86%)}
+.rank-room .rr-hero-copy{padding:clamp(1.35rem,4vw,3.35rem);padding-inline-end:0;min-width:0}
+.rank-room .rr-hero h1{font-size:clamp(2.15rem,5.55vw,4.75rem);overflow-wrap:anywhere}
+.rank-room .rr-intro{color:#3d4c64}
+.rank-room .rr-slash{color:#826f65}
+.rank-room .rr-feature-art{position:relative;align-self:stretch;min-height:190px;overflow:hidden;background:#234577;isolation:isolate;margin:0}
+.rank-room .rr-feature-art>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:74% 55%}
+.rank-room .rr-feature-art:after{content:"";position:absolute;pointer-events:none;inset:8px;border:1px solid #ffe0a4aa}
+.rank-room .rr-feature-mark{position:absolute;inset:auto 18px 18px auto;display:inline-flex;align-items:center;gap:.35rem;padding:.37rem .55rem;border:1px solid #edc484;background:#16315c;color:#fff0cf;box-shadow:2px 3px 0 #26181369;font-size:.62rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.rank-room .rr-feature-mark>span{color:#ff8a8d;font-size:.74rem;letter-spacing:.13em}
+.rank-room .rr-selector,.rank-room .rr-board{box-shadow:0 8px 22px #70503010}
+.rank-room .rr-nav-heading,.rank-room .rr-game{color:var(--ink)}
+.rank-room .rr-nav-heading{border-bottom:1px solid var(--line);margin-bottom:.4rem}
+.rank-room .rr-game:hover{background:#eff4ff;color:#253a64}
+.rank-room .rr-game[aria-current]{background:#fbe8e1;border-color:#e2b6ac;color:#842238}
+.rank-room .rr-board-header{background:linear-gradient(112deg,#f9ead6 0,#fff9eb 58%,#e8effb 100%)}
+.rank-room .rr-refresh,.rank-room .rr-controls button{color:#273e64;background:#f8f3e8;border-color:#c0ad97}
+.rank-room .rr-refresh:hover,.rank-room .rr-controls button:hover{background:#e8effb}
+.rank-room .rr-controls button[aria-pressed=true]{background:#21477e;border-color:#21477e;color:#fff9ee}
+.rank-room .rr-board-content{padding-top:.88rem}
+.rank-room .rr-table{color:var(--ink)}
+.rank-room .rr-table tr>*{border-bottom-color:#e4d8c7}
+.rank-room .rr-table thead tr{background:#234576;color:#fff8e6}
+.rank-room .rr-table tbody tr:nth-child(even){background:#f7efdf}
+.rank-room .rr-empty{background:#f7edda;border-color:#c6a67e}
+.rank-room .rr-empty p{color:var(--ink)}
+.rank-room .rr-empty span{color:var(--muted)}
+.rank-room .rr-board-footer a{color:#20487c}
+.rank-room :is(a,button):focus-visible{outline-color:#284f91}
+@media(max-width:720px){
+ .rank-room .rr-hero{grid-template-columns:minmax(0,1fr);gap:0;margin-bottom:.8rem}
+ .rank-room .rr-hero-copy{padding:1.15rem .85rem 1rem}
+ .rank-room .rr-feature-art{min-height:120px}
+ .rank-room .rr-feature-art>img{object-position:72% 51%}
+ .rank-room .rr-feature-mark{inset:auto 15px 15px auto}
+ .rank-room .rr-games{scrollbar-color:#ba8d7f #f1e2cd}
+}
+@media(max-width:370px){.rank-room .rr-hero h1{font-size:2.02rem}}

@@ -8,9 +8,9 @@ export const leaderboardEntry=game=>game.gameId==='thumb-command'
 export function leaderboardsHub(){return`<div class="rank-room" data-rank-room>
   <div class="rr-shell">
     <header class="rr-hero">
-      <div><p class="rr-eyebrow"><span aria-hidden="true">♥</span> FOUR OF HEARTS INTERACTIVE™ <span class="rr-slash">/</span> THE COMPETITION ROOM</p>
+      <div class="rr-hero-copy"><p class="rr-eyebrow"><span aria-hidden="true">♥</span> FOUR OF HEARTS INTERACTIVE™ <span class="rr-slash">/</span> THE COMPETITION ROOM</p>
       <h1>Leaderboards<span>.</span></h1><p class="rr-intro">See who’s on top. Pick your game and chase a spot.</p></div>
-      <div class="rr-emblem" aria-hidden="true"><span>♠</span><span>♥</span><span>♣</span><span>♦</span></div>
+      <div class="rr-feature-art" aria-hidden="true"><img src="assets/news/leaderboard-scorebook-960.jpg" alt="" width="960" height="540" fetchpriority="high"><span class="rr-feature-mark"><span>&hearts;&hearts;&hearts;&hearts;</span> 4OH Scoreboard</span></div>
     </header>
     <div class="rr-layout">
       <nav class="rr-selector" aria-label="Game leaderboards">
