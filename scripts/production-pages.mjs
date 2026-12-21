@@ -82,7 +82,7 @@ export const homepage=({groups,apps,news,articleFile,formatDate})=>{
     ${homeRankPassage()}
     ${homeLeadStory(news[0],articleFile,formatDate)}
     <section class="home-shelf home-frame" aria-labelledby="home-shelf-title">
-      <header class="home-section-head"><div><p class="home-kicker">02 / THE GAME SHELF</p><h2 id="home-shelf-title">The Four of Hearts lineup.</h2><p>Card tables, big adventures, and a few useful apps. The fish and dragons still have separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
+      <header class="home-section-head"><div><h2 id="home-shelf-title">The Four of Hearts lineup.</h2><p>Card tables, big adventures, and a few useful apps. The fish and dragons still have separate departments.</p></div><a class="home-plain" href="games.html">Explore games <span aria-hidden="true">↗</span></a></header>
       <ul class="home-game-lineup" aria-label="Games by Four of Hearts">${lineup.map(game=>`<li${liveGameStores[game.key] ? ' class="home-game-with-stores"' : ""}><a class="home-game-tile" href="${game.infoUrl}"><span class="home-game-art">${picture(game)}</span><span class="home-game-copy"><strong>${game.key==="bobby" ? "Bobby the Breadasaurus" : game.title}</strong><small>${game.featureHeading ? game.status : game.type}</small>${shelfRelease(game)}</span></a>${homeStoreStrip(game.key)}</li>`).join("")}</ul>
     </section>
     ${homeEveryday(apps,picture)}
