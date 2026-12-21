@@ -1,1 +1,36 @@
 .witcraft-board,.witcraft-board-link{max-width:58rem;margin:clamp(1rem,5vw,3rem) auto;padding-inline:1rem}.witcraft-board-hero,.witcraft-board-panel,.witcraft-board-link{border-radius:1.2rem;padding:clamp(1rem,4vw,2.25rem);box-sizing:border-box}.witcraft-board-hero{background:#173a92;color:#fff;border-bottom:.4rem solid #ea493d}.witcraft-board-hero h1{color:#fff;font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:.45rem 0}.witcraft-board-hero p{color:#fff}.witcraft-board-hero .actions{display:flex;flex-wrap:wrap;gap:.65rem}.witcraft-board-panel,.witcraft-board-link{background:#fffdf7;color:#162139;border:1px solid #c8d4e8;margin-top:1.1rem}.witcraft-board-panel table{width:100%;border-collapse:collapse;table-layout:fixed;margin:1rem 0}.witcraft-board-panel th,.witcraft-board-panel td{text-align:right;padding:.6rem .25rem;border-bottom:1px solid #dce5f5;overflow-wrap:anywhere}.witcraft-board-panel th:nth-child(2),.witcraft-board-panel td:nth-child(2){width:46%;text-align:left;padding-left:.65rem}.witcraft-board-panel tbody th{color:#173a92}.witcraft-board-panel button{margin-top:.85rem}.witcraft-board [hidden]{display:none!important}
+
+/* Shared Witcraft Original and Speed Play podium. */
+.witcraft-board.witcraft-board{--wit-ink:#161922;--wit-blue:#2855e8;--wit-ivory:#faf7f0;max-width:66rem;color:var(--wit-ink)}
+.witcraft-board .witcraft-board-hero{isolation:isolate;position:relative;background:var(--wit-ivory);color:var(--wit-ink);border:1px solid #c5baa6;box-shadow:0 4px 0 #e4dacb;overflow:hidden}
+.witcraft-board .witcraft-board-hero :is(h1,p){color:var(--wit-ink)}
+.witcraft-board .witcraft-board-hero h1{font-size:clamp(2rem,7vw,4.3rem);letter-spacing:-.055em;margin:.35em 0 .13em;position:relative}
+.witcraft-board .witcraft-board-hero .witcraft-board-kicker{color:#903b30;text-transform:uppercase;letter-spacing:.16em;font-size:.71rem;font-weight:820;margin:0}
+.witcraft-board .witcraft-board-hero .witcraft-board-title{color:#244494;text-transform:uppercase;letter-spacing:.095em;font-weight:850;font-size:clamp(.88rem,2vw,1.22rem);margin:.2rem 0 .65rem}
+.witcraft-board .witcraft-board-hero .witcraft-board-explain{max-width:32ch;color:#504742;margin:0 0 1rem}
+.witcraft-board .witcraft-stopwatch{display:none;pointer-events:none;position:absolute;z-index:-1;top:1rem;right:1rem;width:clamp(5rem,15vw,8rem);height:auto;padding:.12rem;background:radial-gradient(circle,#ce8a81 1px,transparent 1.4px) 0 0/9px 9px}
+.witcraft-board[data-board-variant=speed] .witcraft-stopwatch{display:block}
+.witcraft-board .witcraft-board-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem;border:1px solid #bcb4a4;border-radius:.7rem;padding:.25rem;background:#fffdf8;margin-top:1.25rem}
+.witcraft-board .witcraft-board-modes a{display:grid;place-items:center;min-height:44px;text-align:center;text-decoration:none;border-radius:.45rem;color:var(--wit-ink);font-weight:800}
+.witcraft-board .witcraft-board-modes a[aria-current=page]{background:#234bd5;color:#fff}
+.witcraft-board :is(.witcraft-board-modes,.witcraft-board-panel) :is(a,button):focus-visible{outline:2px solid var(--wit-ink);outline-offset:2px}
+.witcraft-board .witcraft-board-panel{color:var(--wit-ink);border-color:#c5baa6;background:#fffdf8}
+.witcraft-board .witcraft-board-panel h2{margin:0 0 .25rem}
+.witcraft-board [data-board-status]{font-size:.95rem;color:#55493c;margin:.35rem 0}
+.witcraft-board .witcraft-board-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;gap:clamp(.35rem,1.5vw,1rem);align-items:end;margin-block:1rem 1.4rem}
+.witcraft-board .witcraft-podium-entry{--podium-fill:#eaf0ff;--podium-border:#3c589b;display:grid;justify-items:center;align-content:center;text-align:center;gap:.35rem;min-width:0;min-height:8rem;padding:.6rem .35rem .45rem;border:1px solid var(--podium-border);border-radius:.65rem;background:var(--podium-fill);box-shadow:0 4px 0 var(--wit-ink)}
+.witcraft-board .witcraft-podium-entry[data-place="1"]{--podium-fill:#ffe9ab;--podium-border:#8d6321;min-height:9.8rem}
+.witcraft-board .witcraft-podium-entry[data-place="3"]{--podium-fill:#ffe8dc;--podium-border:#994137;min-height:7.4rem}
+.witcraft-board .witcraft-board-podium:has(> :nth-child(3)) .witcraft-podium-entry[data-place="1"]{grid-column:2;grid-row:1}
+.witcraft-board .witcraft-board-podium:has(> :nth-child(3)) .witcraft-podium-entry[data-place="2"]{grid-column:1;grid-row:1}
+.witcraft-board .witcraft-board-podium:has(> :nth-child(3)) .witcraft-podium-entry[data-place="3"]{grid-column:3;grid-row:1}
+.witcraft-board .witcraft-podium-rank{position:relative;display:grid;place-items:center;margin:auto;color:var(--podium-border);border:1px solid currentColor;border-radius:50%;width:2rem;height:2rem;font-weight:850;font-size:.78rem}
+.witcraft-board .witcraft-podium-rank::before,.witcraft-board .witcraft-podium-rank::after{content:"";position:absolute;width:.44rem;height:.44rem;border-top:1px solid;border-bottom:1px solid;top:.56rem}
+.witcraft-board .witcraft-podium-rank::before{left:-.6rem;transform:rotate(19deg)}
+.witcraft-board .witcraft-podium-rank::after{right:-.6rem;transform:rotate(-19deg)}
+.witcraft-board .witcraft-podium-name{grid-row:3;font-size:clamp(.65rem,2.45vw,.9rem);font-weight:800;overflow-wrap:anywhere;line-height:1.2}
+.witcraft-board .witcraft-podium-score{font-size:clamp(1.12rem,3.2vw,2.2rem);font-variant-numeric:tabular-nums;line-height:1.2}
+.witcraft-board .witcraft-board-panel table{font-variant-numeric:tabular-nums}
+.witcraft-board .witcraft-board-panel tbody tr:nth-child(odd){background:#f7f0e6}
+@media(max-width:420px){.witcraft-board .witcraft-board-panel,.witcraft-board .witcraft-board-hero{padding:.85rem}.witcraft-board .witcraft-board-hero .witcraft-board-explain{max-width:24ch}.witcraft-board .witcraft-stopwatch{width:4.6rem;top:.8rem;right:.6rem}}
+@media(forced-colors:active){.witcraft-board .witcraft-board-modes a[aria-current=page]{border:2px solid Highlight}}

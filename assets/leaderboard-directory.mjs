@@ -1,7 +1,7 @@
 import {createPublicLeaderboardReader} from './palace-leaderboard/client.mjs';
 import {createChessReader} from './chess-leaderboard/client.mjs';
 import {createGameBoardReader} from './game-leaderboards/client.mjs';
-import {fetchBoard as fetchWitcraft} from './witcraft-board.mjs';
+import {fetchBoard as fetchWitcraft} from './witcraft-board.mjs?v=20261221-speed';
 
 const number=new Intl.NumberFormat('en-US');
 const dayFormat=new Intl.DateTimeFormat('en-US',{dateStyle:'long',timeZone:'UTC'});
@@ -40,7 +40,7 @@ export function mountRankRoom(root,{fetcher=fetch,win=root.ownerDocument.default
   }else{
    const copy={
     loading:['Fetching standings','Checking the public scores for this game.'],
-    empty:selected?.dataset.rankGame==='witcraft'?['No scores yet today','Finish today’s Daily Five to get on the board.']:['The board is wide open','No scores have been posted yet.'],
+    empty:selected?.dataset.rankGame==='witcraft-speed'?['No scores yet today','Finish a Speed Play run to get on the board.']:selected?.dataset.rankGame==='witcraft'?['No scores yet today','Finish today’s Daily Five to get on the board.']:['The board is wide open','No scores have been posted yet.'],
     unavailable:['Not ranked yet','This game doesn’t have public ranked standings yet.'],
     error:['Standings unavailable','Try refreshing, or open the game’s full board.']
    }[state]||['Standings unavailable','Try refreshing, or open the game’s full board.'];
@@ -60,12 +60,12 @@ export function mountRankRoom(root,{fetcher=fetch,win=root.ownerDocument.default
   q('chess').hidden=id!=='chess';
   render({state:'loading'});
   const apply=patch=>{if(current===generation)render(patch);};
-  if(setUrl){const url=new URL(win.location.href);url.searchParams.set('game',id);try{win.history.pushState(null,'',url);}catch{}}
+  if(setUrl){const url=new URL(win.location.href);url.searchParams.delete('game');url.searchParams.set('board',id);try{win.history.pushState(null,'',url);}catch{}}
   if(id==='palace'){
    reader=createPublicLeaderboardReader({fetcher,onChange:({status,data})=>apply({state:status,rows:data?.rows.map(r=>({rank:r.rank,name:r.name,score:r.rating})),metric:'Ranked rating'})});
-  }else if(id==='witcraft'){
+  }else if(id==='witcraft'||id==='witcraft-speed'){
    let pending=null,saved=null;
-   reader={load(){if(pending)return pending;pending=fetchWitcraft(fetcher).then(value=>{
+   reader={load(){if(pending)return pending;pending=fetchWitcraft(fetcher,id==='witcraft-speed'?'speed':'original').then(value=>{
     saved={state:value.entries.length?'ready':'empty',rows:value.entries.map(r=>({rank:r.rank,name:r.name,score:r.score})),detail:dayFormat.format(new Date(value.day+'T00:00:00Z'))+' · Central Time',metric:'Points'};
     apply(saved);
    }).catch(()=>apply(saved?.rows.length?{...saved,state:'stale'}:{state:'error'})).finally(()=>{pending=null;});return pending;}};
@@ -77,7 +77,7 @@ export function mountRankRoom(root,{fetcher=fetch,win=root.ownerDocument.default
   }
   void reader.load();
  }
- function locate(){const id=new URL(win.location.href).searchParams.get('game');return games.find(g=>g.dataset.rankGame===id)||games[0];}
+ function locate(){const params=new URL(win.location.href).searchParams;const id=params.get('board')||params.get('game');return games.find(g=>g.dataset.rankGame===id)||games[0];}
  function click(e){if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.altKey||e.shiftKey||e.metaKey)return;e.preventDefault();open(e.currentTarget,{setUrl:true});}
  for(const link of games)link.addEventListener('click',click);
  for(const button of pools)button.addEventListener('click',()=>{if(button.dataset.pool===pool)return;pool=button.dataset.pool;for(const item of pools)item.setAttribute('aria-pressed',String(item===button));void reader?.load();});
