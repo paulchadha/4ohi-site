@@ -1,5 +1,65 @@
 [
   {
+    "id": "third-place-has-excellent-lighting",
+    "slug": "third-place-has-excellent-lighting",
+    "title": "Third Place Has Excellent Lighting",
+    "description": "A new home for the Four of Hearts leaderboards, from Palace’s Global Top 25 to Witcraft’s daily challenge.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "palace",
+      "gloze"
+    ],
+    "tags": [
+      "games",
+      "leaderboards",
+      "palace",
+      "witcraft"
+    ],
+    "status": "published",
+    "date": "2026-12-21",
+    "publishedAt": "2026-12-21T14:48:04.459Z",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/four-of-hearts-leaderboard-marquee.png",
+    "imageAlt": "In a painted game hall, two players look up as a person on a rolling ladder adjusts a glowing three-panel scoreboard.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1536,
+      "height": 1024,
+      "label": "Editorial illustration",
+      "caption": "Someone just moved up.",
+      "evidence": "Studio illustration approved for this article on December 21, 2026."
+    },
+    "intro": [
+      "Nobody goes to a leaderboard to see who’s in 17th. Unless they’re in 18th. Then it’s a matter of some urgency.",
+      "We gave the Four of Hearts leaderboards a new home: The Competition Room. Pick your game and look up. First, second, and third get their names in lights. The rest of the standings are right below, in case you need to see exactly who’s in your way.",
+      "Palace has a Global Top 25 for ranked play. Witcraft™ has a Daily Top 25, so tomorrow brings a new word challenge and another shot at the board. They sit alongside Chess and the rest of the game lineup. We put the games in one place. What you tell your friends about that six-place jump is up to you.",
+      "See who’s on top →"
+    ],
+    "inlineLinks": [
+      {
+        "text": "The Competition Room",
+        "href": "https://4ohi.com/leaderboards.html?lang=en"
+      },
+      {
+        "text": "Palace",
+        "href": "https://4ohi.com/palace-leaderboard.html?lang=en"
+      },
+      {
+        "text": "Witcraft™",
+        "href": "https://4ohi.com/witcraft-leaderboard.html?lang=en"
+      },
+      {
+        "text": "See who’s on top →",
+        "href": "https://4ohi.com/leaderboards.html?lang=en"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "witcraft-is-out",
     "slug": "witcraft-is-out",
     "title": "Witcraft Is Out. Your Move.",
