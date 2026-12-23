@@ -1,5 +1,59 @@
 [
   {
+    "id": "merry-christmas-happy-new-year-2026",
+    "slug": "merry-christmas-happy-new-year-2026",
+    "title": "Merry Christmas & Happy New Year from Four of Hearts!",
+    "description": "A year of first launches, new games and worldwide play. Merry Christmas and Happy New Year from our South Dakota workshop.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [],
+    "tags": [
+      "company",
+      "games",
+      "lifestyle-apps",
+      "development"
+    ],
+    "status": "published",
+    "date": "2026-12-23",
+    "publishedAt": "2026-12-23T18:18:00Z",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/christmas-at-the-4oh-workshop.png",
+    "imageAlt": "Two cats open a Christmas present beside a four of hearts card, letter tiles, a stopwatch, and a festive tree in a snowy South Dakota workshop.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1536,
+      "height": 1024,
+      "label": "Editorial illustration",
+      "caption": "The 4OH Workshop is clocking off for Christmas. The cats, apparently, have other plans.",
+      "evidence": "Original studio illustration approved for this article on December 23, 2026."
+    },
+    "intro": [
+      "The cards are dealt, the letter tiles are in the box, the dragon has been fed, and somebody has put a Christmas bow on the expedition truck. We’re calling it a year.",
+      "What a year it’s been.",
+      "Four of Hearts Interactive began as a little independent software studio in South Dakota with a rather big imagination. In a matter of months, we’ve gone from ideas and sketches to a whole workshop full of games, apps, and, best of all, people actually playing them.",
+      "We opened our first card table. Palace arrived on Google Play in December, free to play, with AI opponents, ranked multiplayer, a personal statistics page and a worldwide Top 25 leaderboard. From the first deal to the last three cards, it’s become the game we always wanted to play ourselves.",
+      "Then we made something entirely our own. Witcraft™ launched just days ago. A word game where knowing what words mean earns you letters, quick thinking earns you points, and only 25 players worldwide get the bragging rights each day. Original and Speed Play are both out in the wild, and seeing new names appear on those leaderboards has been one of the great little thrills of our year.",
+      "And look what else happened in the workshop. We brought Chess and Cribbage into testing, continued building our classic card-game collection, and introduced Angry Dad-O-Meter. We sent two determined cats on a world tour, put real fish into Reel Fun, started charting coast-to-coast adventures for YotaYeti 1000, gave dragons a world to fly through in GildenSpire, and let our imaginations run loose with city builders, unicorns, towers, spaceships and even two mini-golf games.",
+      "Somewhere in all of that, we also began building lifestyle apps with real purpose, including Sleep Amigo, SOVINTO and Whomly. Nearly thirty games and apps are now in our workshop at various stages of development. We've built a new website, public leaderboards, and an extensive private testing program for our Android and Apple projects. There's plenty more to do in 2027, and we couldn't be more excited about it.",
+      "But for now, the studio is taking a little Christmas break until the new year. Our released games will still be there if you fancy a hand of Palace or a quick round of Witcraft between Christmas dinner and the leftovers.",
+      "To everyone who has played, tested, shared an idea, found a bug or simply cheered us on: thank you. You helped turn a little South Dakota game studio into something we're immensely proud of.",
+      "From all of us at Four of Hearts Interactive, wherever in the world you're celebrating, we wish you a very Merry Christmas and a happy, healthy, wonderfully adventurous New Year.",
+      "See you in 2027!",
+      "♥ The 4OH Workshop"
+    ],
+    "inlineStrong": [
+      "We opened our first card table.",
+      "Then we made something entirely our own.",
+      "And look what else happened in the workshop.",
+      "See you in 2027!",
+      "The 4OH Workshop"
+    ],
+    "body": []
+  },
+  {
     "id": "third-place-has-excellent-lighting",
     "slug": "third-place-has-excellent-lighting",
     "title": "Third Place Has Excellent Lighting",
