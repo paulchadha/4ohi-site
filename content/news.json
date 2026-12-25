@@ -1,5 +1,59 @@
 [
   {
+    "id": "one-more-present-under-the-tree",
+    "slug": "one-more-present-under-the-tree",
+    "title": "One More Present Under the Tree",
+    "description": "Santa’s elves have a colorful Christmas surprise for little artists and big ones too.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "scribble-sketch-doodle"
+    ],
+    "tags": [
+      "games",
+      "development",
+      "creative"
+    ],
+    "status": "published",
+    "date": "2026-12-25",
+    "publishedAt": "2026-12-25T17:42:00Z",
+    "language": "en",
+    "featured": false,
+    "image": "assets/news/one-more-present-under-the-tree.png",
+    "imageAlt": "A tablet glowing with rainbow doodles, stars, hearts and snowflakes beside a Christmas gift and twinkling tree in Santa’s workshop.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1536,
+      "height": 1024,
+      "label": "Editorial illustration",
+      "caption": "A little magic from Santa’s workshop.",
+      "evidence": "Original editorial illustration for the December 25, 2026 story."
+    },
+    "intro": [
+      "Santa’s elves have been up to something.",
+      "There’s a wonderful kind of happiness that comes from watching little artists at work. Give them a blank canvas, a handful of colors and a little room to dream, and suddenly there are rainbows where there weren’t any, stars in impossible places, and a very good reason to smile.",
+      "Meet Scribble Sketch Doodle™, our unexpected Christmas gift to the Four of Hearts family. It’s a pocket-sized art studio, with colorful brushes, playful stamps, a magical tool box that pops out from your favorite edge, and a whole screen for your imagination.",
+      "Make a masterpiece, undo that questionable bit in the corner, zoom in for the details, or watch your whole creation come to life again with an adjustable-speed replay. Save favorites in your own gallery or export a picture to keep.",
+      "We’re preparing the first Android release for Google Play. It’s designed for all ages, and the first edition is free, with no ads, no account and no internet connection needed to draw.",
+      "Because the best Christmas presents don’t always come with instructions. Sometimes they come with crayons, glitter and a whole lot of imagination.",
+      "Merry Christmas, little artists and big ones too!",
+      "♥ The 4OH Workshop"
+    ],
+    "inlineStrong": [
+      "Scribble Sketch Doodle™",
+      "Merry Christmas, little artists and big ones too!"
+    ],
+    "inlineLinks": [
+      {
+        "text": "Scribble Sketch Doodle™",
+        "href": "https://4ohi.com/scribble-sketch-doodle.html"
+      }
+    ],
+    "body": []
+  },
+  {
     "id": "merry-christmas-happy-new-year-2026",
     "slug": "merry-christmas-happy-new-year-2026",
     "title": "Merry Christmas & Happy New Year from Four of Hearts!",

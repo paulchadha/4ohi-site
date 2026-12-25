@@ -1,4 +1,8 @@
 window.FOUR_HEARTS_ASSETS = Object.freeze({
+  "assets/news/one-more-present-under-the-tree.png": "assets/news/one-more-present-under-the-tree.png?v=466b6bbb4d24",
+  "assets/scribble-sketch-doodle/app-icon.png": "assets/scribble-sketch-doodle/app-icon.png?v=dbcc74d12876",
+  "assets/scribble-sketch-doodle/tablet-canvas.png": "assets/scribble-sketch-doodle/tablet-canvas.png?v=2db57961f017",
+  "assets/scribble-sketch-doodle/tablet-artbox.png": "assets/scribble-sketch-doodle/tablet-artbox.png?v=227cea97cea2",
   "assets/app-experience-v2.css": "assets/app-experience-v2.css?v=9dbc0aa7e82c",
   "assets/apple-touch-icon.png": "assets/apple-touch-icon.png?v=d91e719cdc3b",
   "assets/bobby-protector-builder.css": "assets/bobby-protector-builder.css?v=7d92fc31daa2",
@@ -90,7 +94,7 @@ window.FOUR_HEARTS_ASSETS = Object.freeze({
   "assets/tabletop-preview-20261123.css": "assets/tabletop-preview-20261123.css?v=a540003bdcef",
   "assets/thumb-command.css": "assets/thumb-command.css?v=78f59cf96671",
   "assets/workbench-nojs.css": "assets/workbench-nojs.css?v=bd027f56fb88",
-  "assets/workbench-products.js": "assets/workbench-products.js?v=40024932e9e5",
+  "assets/workbench-products.js": "assets/workbench-products.js?v=5a0fb36c7518",
   "assets/workbench.css": "assets/workbench.css?v=6ae3d3a783e0",
   "assets/workbench.js": "assets/workbench.js?v=2975ad0290ea"
 });

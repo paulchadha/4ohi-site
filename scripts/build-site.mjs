@@ -384,7 +384,7 @@ const productMarkup = (product) => page({
   current:product.category === "game" ? product.key : "lifestyle",
   bodyClass:`production-page product-${product.key}`,
   image:(product.key === "bobby" ? product.heroArtwork : product.artwork) || "assets/brand-mark-4oh.webp", imageAlt:product.alt || "Four of Hearts Interactive studio mark",
-  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:product.key==="gloze"?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
+  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:["gloze","scribble-sketch-doodle"].includes(product.key)?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
   script: isOmeter(product.key) ? '<link rel="stylesheet" href="assets/angry-o-meters/ometer.css">' : ["chess","cribbage"].includes(product.key) ? tabletopStyles : product.key === "bobby" ? '<link rel="stylesheet" href="assets/bobby-protector-builder.css">' : product.key === "gloze" ? glozeStyles : product.key === "reel-fun" ? reelFunStyles : product.key === "press-ahead" ? pressAheadStyles : undefined,
   content:isOmeter(product.key) ? ometerProductPage(product) : ["chess","cribbage"].includes(product.key) ? tabletopPage(product) : product.key === "gloze" ? glozePage() : product.key === "reel-fun" ? reelFunPage() : product.key === "press-ahead" ? pressAheadPage() : product.key === "sling-nouveau" ? slingPage(product) : productPage({product,related:relatedFor(product),newsHref:notesFor(news,product)[0] ? articleFile(notesFor(news,product)[0].slug) : undefined})
 });
@@ -438,7 +438,7 @@ write("news-thumb-command-world-tour.html", legacyRedirectPage("Thumb Command st
 write("news-unicorn-land-adventures-development.html", legacyRedirectPage("Unicorn Land story", "news-building-unicorn-land-adventures.html"));
 write("news-welcome-to-four-of-hearts.html", legacyRedirectPage("Studio news", "news.html"));
 write("news-why-were-building-palace.html", legacyRedirectPage("Palace story", "news-palace-019-founder-review.html"));
-["chess","cribbage","gloze","reel-fun","press-ahead","sling-nouveau","bobby","heartstack","princess-land","unicorn-land","solitaire","war","sovinto","yotayeti-1000","fat-chops-and-friends","angry-dad-o-meter"].forEach((key) => write(gameByKey[key].infoUrl, productMarkup(gameByKey[key])));
+["scribble-sketch-doodle","chess","cribbage","gloze","reel-fun","press-ahead","sling-nouveau","bobby","heartstack","princess-land","unicorn-land","solitaire","war","sovinto","yotayeti-1000","fat-chops-and-friends","angry-dad-o-meter"].forEach((key) => write(gameByKey[key].infoUrl, productMarkup(gameByKey[key])));
 write("gloze.html", witcraftRedirectPage());
 write("claws.html", witcraftRedirectPage());
 write("booyang-city.html", booyangCityPage({page,company,siteUrl,game:gameByKey["booyang-city"]}));

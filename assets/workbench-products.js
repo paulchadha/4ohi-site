@@ -1,4 +1,6 @@
 window.FOUR_HEARTS_WORKBENCH_PRODUCT_ALIASES = Object.freeze({
+  "scribble-sketch-doodle": "scribble-sketch-doodle",
+  "scribble sketch doodle": "scribble-sketch-doodle",
   "angry-dad-o-meter": "angry-dad-o-meter",
   "angry dad-o-meter": "angry-dad-o-meter",
   "angry dad": "angry-dad-o-meter",

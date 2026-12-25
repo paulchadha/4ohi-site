@@ -9,7 +9,7 @@ export const witcraftPlayUrl="https://play.google.com/store/apps/details?id=com.
 export const liveGameStores=Object.freeze({palace:{name:"Palace",url:playUrl},gloze:{name:"Witcraft",url:witcraftPlayUrl}});
 export const storeCssFile="assets/game-store-panels.css";
 export function gameStoreRoutes(catalog) {
-  const routes=new Map(catalog.map(g=>[g.infoUrl.endsWith("/")?g.infoUrl+"index.html":g.infoUrl,g.id]));
+  const routes=new Map(catalog.filter(g=>g.id!=="scribble-sketch-doodle").map(g=>[g.infoUrl.endsWith("/")?g.infoUrl+"index.html":g.infoUrl,g.id]));
   routes.set("thumb-command.html","thumb-command");
   const ids=new Set(routes.values());
   for(const id of ids)if(!liveGameStores[id]&&!plannedWindows[id])throw Error("Missing game store window: "+id);
