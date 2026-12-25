@@ -1,0 +1,18 @@
+/* Lifestyle apps share the artwork-first proportions and card rhythm of the game shelf. */
+.lifestyle-app-lineup{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem;list-style:none;margin:0;padding:0}
+.lifestyle-app-lineup li{display:flex;min-width:0}
+.lifestyle-app-tile{display:flex;flex:1;min-width:0;flex-direction:column;border:1px solid #ddc9bd;border-radius:.65rem;overflow:hidden;color:#292031;background:#fffaf3;text-decoration:none}
+.lifestyle-app-tile:hover{border-color:#8e3551}
+.lifestyle-app-tile:focus-visible{outline:3px solid #2948a6;outline-offset:3px}
+.lifestyle-app-art{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;background:#172739}
+.lifestyle-app-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.lifestyle-app-copy{display:grid;gap:.25rem;padding:.55rem .65rem .65rem}
+.lifestyle-app-copy strong{font-size:clamp(.92rem,1.15vw,1.08rem);line-height:1.2;overflow-wrap:anywhere}
+.lifestyle-app-copy small{font-size:.74rem;line-height:1.2;color:#5f4a54}
+.lifestyle-app-copy .lifestyle-app-status{justify-self:start;padding:.18rem .42rem;margin-top:.1rem;border-radius:.35rem;background:#f1e7ed;color:#66344c;font-size:.72rem;font-weight:700;overflow-wrap:anywhere}
+.lifestyle-page .lifestyle-app-lineup{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:1rem}
+@media(max-width:1000px){.lifestyle-app-lineup{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:660px){.lifestyle-app-lineup,.lifestyle-page .lifestyle-app-lineup{grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}.lifestyle-app-copy{padding:.5rem}}
+@media(max-width:355px){.lifestyle-app-lineup,.lifestyle-page .lifestyle-app-lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.palace-front-page .hf-apps{padding:0;border:0;border-radius:0;background:transparent}

@@ -1,0 +1,9 @@
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const order=["sovinto","whomly","sleep-amigo","backstage-guitar-tuner"];
+const topics={"sovinto":"Negotiation","whomly":"People research","sleep-amigo":"Sleep & wellness","backstage-guitar-tuner":"Music utility"};
+const statusLabel=app=>app.status==="In Development"?"In development":app.status==="Preparing Android Release"?"Preparing Android release":app.status||"In development";
+export const lifestyleArtworkGrid=apps=>{
+ const byKey=new Map(apps.map(app=>[app.key,app]));
+ const ordered=[...order.map(k=>byKey.get(k)).filter(Boolean),...apps.filter(app=>!order.includes(app.key))];
+ return `<ul class="lifestyle-app-lineup" aria-label="Lifestyle apps by Four of Hearts">${ordered.map(app=>`<li><a class="lifestyle-app-tile" href="${esc(app.infoUrl)}"><span class="lifestyle-app-art"><img src="${esc(app.artwork)}" alt="${esc(app.alt||app.title)}" width="${app.artWidth||1024}" height="${app.artHeight||1024}" loading="lazy"></span><span class="lifestyle-app-copy"><strong>${esc(app.title)}</strong><small>${esc(topics[app.key]||app.type)}</small><small class="lifestyle-app-status">${esc(statusLabel(app))}</small></span></a></li>`).join("")}</ul>`;
+};
