@@ -73,7 +73,7 @@ const formatDate = (date) => new Intl.DateTimeFormat("en-US", { month: "long", d
 const articleFile = (slug) => `news-${slug}.html`;
 // Retired generated journal routes cannot leave a newly private draft on disk.
 const journalOutputPath = resolve(root,"content/journal-output-manifest.json");
-const journalOutputs = [...news.map(a => articleFile(a.slug)), "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.map(productArchive)];
+const journalOutputs = [...news.map(a => articleFile(a.slug)), "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.filter(p=>!p.noJournal).map(productArchive)];
 if (!homepageOnly && !palaceOnly && existsSync(journalOutputPath)) {
   const previousOutputs = JSON.parse(readFileSync(journalOutputPath,"utf8"));
   for (const file of previousOutputs) {
@@ -247,7 +247,7 @@ const page = ({ title, description, path, current, content, image, imageAlt, typ
   <a class="skip-link" href="#main">Skip to content</a>
   ${nav(current)}
   ${["palace", "play"].includes(current) ? `<div class="release-strip" data-release-strip role="timer"></div>` : ""}
-  <main id="main">${journalProduct && journalProduct.id !== "palace" ? withProductGallery(journalProduct,content) : content}${suiteBoardProduct ? leaderboardEntry(suiteBoardProduct) : ''}${journalProduct ? productJournal(journalProduct.id==="palace" ? {...journalProduct,availability:palaceIsLive?"Available on Google Play for Android; public ranked standings are available":"Android release submitted to Google Play for review; public ranked standings are available"} : journalProduct,news) : ""}</main>
+  <main id="main">${journalProduct && journalProduct.id !== "palace" ? withProductGallery(journalProduct,content) : content}${suiteBoardProduct ? leaderboardEntry(suiteBoardProduct) : ''}${journalProduct && !journalProduct.noJournal ? productJournal(journalProduct.id==="palace" ? {...journalProduct,availability:palaceIsLive?"Available on Google Play for Android; public ranked standings are available":"Android release submitted to Google Play for review; public ranked standings are available"} : journalProduct,news) : ""}</main>
   ${footer()}
   ${globalDialogs()}
 </body>
@@ -311,7 +311,7 @@ for (const [file,options] of [["news-archive.html",{oldest:true}],["news-origins
   write(file,page({title:`${options.origins ? "Start at the beginning" : "The workbench archive"} | Four of Hearts News`,description:"Read the preserved Four of Hearts development archive from the beginning.",path:`/${file}`,current:"news",bodyClass:"news-page",content:newsListing(news,options)}));
 }
 write("news-timeline.html",page({title:"The development story over time | Four of Hearts News",description:"Documented website milestones, source-backed work dates and undated development retrospectives, with original publication dates preserved.",path:"/news-timeline.html",current:"news",bodyClass:"news-page",content:developmentTimeline(news)}));
-for (const product of productCatalog) {
+for (const product of productCatalog.filter(p=>!p.noJournal)) {
   const file = productArchive(product);
   write(file,page({title:`${product.title} Development Journal | Four of Hearts News`,description:`Development notes and design goals for ${product.title} from the 4OH Workshop.`,path:`/${file}`,current:"news",bodyClass:"news-page",content:newsListing(news,{product})}));
 }
@@ -384,7 +384,7 @@ const productMarkup = (product) => page({
   current:product.category === "game" ? product.key : "lifestyle",
   bodyClass:`production-page product-${product.key}`,
   image:(product.key === "bobby" ? product.heroArtwork : product.artwork) || "assets/brand-mark-4oh.webp", imageAlt:product.alt || "Four of Hearts Interactive studio mark",
-  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:["gloze","scribble-sketch-doodle"].includes(product.key)?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
+  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:["gloze","scribble-sketch-doodle","backstage-guitar-tuner"].includes(product.key)?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
   script: isOmeter(product.key) ? '<link rel="stylesheet" href="assets/angry-o-meters/ometer.css">' : ["chess","cribbage"].includes(product.key) ? tabletopStyles : product.key === "bobby" ? '<link rel="stylesheet" href="assets/bobby-protector-builder.css">' : product.key === "gloze" ? glozeStyles : product.key === "reel-fun" ? reelFunStyles : product.key === "press-ahead" ? pressAheadStyles : undefined,
   content:isOmeter(product.key) ? ometerProductPage(product) : ["chess","cribbage"].includes(product.key) ? tabletopPage(product) : product.key === "gloze" ? glozePage() : product.key === "reel-fun" ? reelFunPage() : product.key === "press-ahead" ? pressAheadPage() : product.key === "sling-nouveau" ? slingPage(product) : productPage({product,related:relatedFor(product),newsHref:notesFor(news,product)[0] ? articleFile(notesFor(news,product)[0].slug) : undefined})
 });
@@ -448,12 +448,13 @@ mkdirSync(resolve(root, "games/evil-doom-boy"), { recursive: true });
 write("games/evil-doom-boy/index.html", evilDoomMarkup.replace("<head>", '<head><base href="../../">'));
 write("lifestyle-apps.html", page({
   title:"Lifestyle Apps | 4OH Interactive",
-  description:"SOVINTO, Whomly, and Sleep Amigo are purposeful lifestyle applications in development at Four of Hearts Interactive.",
+  description:"Meet purposeful lifestyle apps from Four of Hearts Interactive: Sleep Amigo, SOVINTO, Whomly and Backstage Guitar Tuner.",
   path:"/lifestyle-apps.html", current:"lifestyle", bodyClass:"production-page lifestyle-page",
   content:lifestylePage({apps:appCatalog})
 }));
 write("whomly.html", whomlyPage({page,company,siteUrl,product:gameByKey.whomly}));
 write("sleep-amigo.html", sleepAmigoPage({page,company,siteUrl,product:gameByKey["sleep-amigo"]}));
+write("backstage-guitar-tuner.html",productMarkup(gameByKey["backstage-guitar-tuner"]));
 
 write("palace.html",page({title:"Palace for Android | Four of Hearts Interactive Interactive",description:"Meet Palace, the first card game from Four of Hearts Interactive. See Android screenshots, read the rules and browse the public ranked standings.",path:"/palace.html",current:"games",bodyClass:"card-game-page",image:palaceProductImage,imageAlt:palaceProductAlt,script:'<link rel="stylesheet" href="assets/meet-palace.css">',content:palaceProductPage(cardGames.palace.steps)}));
 if(palaceOnly)process.exit(0);
@@ -626,11 +627,12 @@ Object.entries(routeAliases).forEach(([file, target]) => {
   write(file, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${robots}<meta http-equiv="refresh" content="0; url=${target}"><title>Moving to Four of Hearts Interactive</title><link rel="canonical" href="${siteUrl}/${canonicalPath}"></head><body><main><h1>Continue to Four of Hearts Interactive</h1><p><a href="${target}">Open the requested page</a>.</p></main></body></html>`);
 });
 const sitemapFiles = [
+  "backstage-guitar-tuner.html", "backstage-guitar-tuner-privacy.html",
   "chess.html", "cribbage.html", "chess-leaderboard.html",
   "leaderboards.html", ...WEB_GAMES.map(game => game.route),
   "index.html", "witcraft.html", "reel-fun.html", "press-ahead.html", "gildenspire.html", "booyang-city.html", "funky-town.html", "palace.html", "palace-leaderboard.html", "palace-story.html", "thumb-command.html", "solitaire.html", "war.html", "gin-rummy.html", "bobby-the-breadasaurus.html", "games/evil-doom-boy/index.html", "heartstack-unicorn-blast.html", "princess-land-adventures.html", "unicorn-land-adventures.html", "lifestyle-apps.html", "whomly.html", "sleep-amigo.html", "sovinto.html", "news.html",
   ...news.map((item) => articleFile(item.slug)),
-  "sling-nouveau.html", "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.map(productArchive),
+  "sling-nouveau.html", "news-archive.html", "news-origins.html", "news-timeline.html", ...productCatalog.filter(p=>!p.noJournal).map(productArchive),
   "games.html", "play.html", "hearts-play.html", "spades-play.html", "euchre-play.html",
   "palace-faq.html", "about.html", "support.html", "privacy.html", "security.html", "terms.html", "contact.html"
 ];

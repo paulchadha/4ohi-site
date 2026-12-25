@@ -1,4 +1,7 @@
 window.FOUR_HEARTS_ASSETS = Object.freeze({
+  "assets/backstage/app-icon.png": "assets/backstage/app-icon.png?v=0063d7ff0500",
+  "assets/backstage/phone-preview.png": "assets/backstage/phone-preview.png?v=7c92f21331e6",
+  "assets/backstage/tablet-preview.png": "assets/backstage/tablet-preview.png?v=e73655272c2c",
   "assets/news/one-more-present-under-the-tree.png": "assets/news/one-more-present-under-the-tree.png?v=466b6bbb4d24",
   "assets/scribble-sketch-doodle/app-icon.png": "assets/scribble-sketch-doodle/app-icon.png?v=dbcc74d12876",
   "assets/scribble-sketch-doodle/tablet-canvas.png": "assets/scribble-sketch-doodle/tablet-canvas.png?v=2db57961f017",
