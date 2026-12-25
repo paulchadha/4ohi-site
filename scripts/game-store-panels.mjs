@@ -1,14 +1,14 @@
 import { isOmeter } from "./angry-o-meter-content.mjs";
 import { createHash } from "node:crypto";
 export const plannedWindows = Object.freeze({
-  "angry-dad-o-meter":"In Google Play review",
+
   "scribble-sketch-doodle":"In Google Play review",
   "scribble-coloring-book":"In Google Play review",
   "yotayeti-1000":"Summer 2027", "fat-chops-and-friends":"Spring 2027", "reel-fun":"Spring 2027", gildenspire:"2028", "sling-nouveau":"Summer 2027", chess:"Spring 2027", cribbage:"Spring 2027", "princess-land":"Summer 2027", "gin-rummy":"Winter 2026", "thumb-command":"Spring 2027", heartstack:"Spring 2027", hearts:"Spring 2027", spades:"Spring 2027", euchre:"Spring 2027", solitaire:"Spring 2027", war:"Spring 2027", bobby:"Fall 2027", "evil-doom-boy":"Summer 2027", "press-ahead":"Spring 2027", "booyang-city":"Winter 2027", "funky-town":"Winter 2027", "unicorn-land":"Summer 2027",
 });
 export const playUrl="https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules";
 export const witcraftPlayUrl="https://play.google.com/store/apps/details?id=com.fouroh.gloze";
-export const liveGameStores=Object.freeze({palace:{name:"Palace",url:playUrl},gloze:{name:"Witcraft",url:witcraftPlayUrl}});
+export const liveGameStores=Object.freeze({palace:{name:"Palace",url:playUrl},gloze:{name:"Witcraft",url:witcraftPlayUrl},"angry-dad-o-meter":{name:"Angry Dad-O-Meter",url:"https://play.google.com/store/apps/details?id=com.fourofheartsinteractive.angrydad"}});
 export const storeCssFile="assets/game-store-panels.css";
 export function gameStoreRoutes(catalog) {
   const routes=new Map(catalog.map(g=>[g.infoUrl.endsWith("/")?g.infoUrl+"index.html":g.infoUrl,g.id]));
@@ -30,7 +30,7 @@ export function renderGameStores(id){
   const live=liveGameStores[id];
   const detail=live?"Coming soon":plannedWindows[id];
   if(!detail)throw Error("Missing release window for "+id);
-  return '<section class="game-store-panel'+(palace?' game-store-panel--palace':'')+'" data-game-stores="'+id+'" aria-labelledby="game-store-heading"><h2 id="game-store-heading">'+(live?'Get '+live.name:isOmeter(id)||scribble?'Where to play':'Planned release')+'</h2><div class="game-store-grid">'+box("Google Play","Android",playMark,live?"Available now":detail,live?.url,live?.name)+box("App Store","iOS",appleMark,scribble?"Coming soon":isOmeter(id)?"No release announced":detail,null)+'</div>'+(isOmeter(id)||scribble?'<p class="game-store-note">Submitted to Google Play for review. It’ll be published once Google approves it.</p>':!live?'<p class="game-store-note">Target window. Release timing may change.</p>':'')+'</section>';
+  return '<section class="game-store-panel'+(palace?' game-store-panel--palace':'')+'" data-game-stores="'+id+'" aria-labelledby="game-store-heading"><h2 id="game-store-heading">'+(live?'Get '+live.name:isOmeter(id)||scribble?'Where to play':'Planned release')+'</h2><div class="game-store-grid">'+box("Google Play","Android",playMark,live?"Available now":detail,live?.url,live?.name)+box("App Store","iOS",appleMark,live||scribble?"Coming soon":isOmeter(id)?"No release announced":detail,null)+'</div>'+(!live&&(isOmeter(id)||scribble)?'<p class="game-store-note">Submitted to Google Play for review. It’ll be published once Google approves it.</p>':!live?'<p class="game-store-note">Target window. Release timing may change.</p>':'')+'</section>';
 }
 export function addGameStores(html,id,styleBytes){
   if(!id || html.includes('data-game-stores='))return html;

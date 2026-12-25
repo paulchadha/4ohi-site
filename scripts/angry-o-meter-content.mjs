@@ -1,7 +1,7 @@
 export const ometerStory = "news-we-built-angry-dad-o-meter.html";
 export const ometerCover = "assets/angry-o-meters/paint-cans.webp";
 export const ometerAlt = "Two brothers look at spilled paint in the living room as Yota1 pulls up outside.";
-export const ometerStatus = "In Google Play review";
+export const ometerStatus = "Available on Google Play";
 export const isOmeter = key => key === "angry-dad-o-meter";
 
 export const ometerProducts = [
