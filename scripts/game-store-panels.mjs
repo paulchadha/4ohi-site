@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 export const plannedWindows = Object.freeze({
   "angry-dad-o-meter":"In Google Play review",
   "scribble-sketch-doodle":"In Google Play review",
+  "scribble-coloring-book":"In Google Play review",
   "yotayeti-1000":"Summer 2027", "fat-chops-and-friends":"Spring 2027", "reel-fun":"Spring 2027", gildenspire:"2028", "sling-nouveau":"Summer 2027", chess:"Spring 2027", cribbage:"Spring 2027", "princess-land":"Summer 2027", "gin-rummy":"Winter 2026", "thumb-command":"Spring 2027", heartstack:"Spring 2027", hearts:"Spring 2027", spades:"Spring 2027", euchre:"Spring 2027", solitaire:"Spring 2027", war:"Spring 2027", bobby:"Fall 2027", "evil-doom-boy":"Summer 2027", "press-ahead":"Spring 2027", "booyang-city":"Winter 2027", "funky-town":"Winter 2027", "unicorn-land":"Summer 2027",
 });
 export const playUrl="https://play.google.com/store/apps/details?id=com.chadhausdigital.palacehostelrules";
@@ -25,7 +26,7 @@ function box(store,platform,icon,detail,url,name){
 }
 export function renderGameStores(id){
   const palace=id==="palace";
-  const scribble=id==="scribble-sketch-doodle";
+  const scribble=id==="scribble-sketch-doodle"||id==="scribble-coloring-book";
   const live=liveGameStores[id];
   const detail=live?"Coming soon":plannedWindows[id];
   if(!detail)throw Error("Missing release window for "+id);

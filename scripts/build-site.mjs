@@ -384,7 +384,7 @@ const productMarkup = (product) => page({
   current:product.category === "game" ? product.key : "lifestyle",
   bodyClass:`production-page product-${product.key}`,
   image:(product.key === "bobby" ? product.heroArtwork : product.artwork) || "assets/brand-mark-4oh.webp", imageAlt:product.alt || "Four of Hearts Interactive studio mark",
-  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:["gloze","scribble-sketch-doodle","backstage-guitar-tuner"].includes(product.key)?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
+  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:(product.storeReview||["gloze","scribble-sketch-doodle","backstage-guitar-tuner"].includes(product.key))?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
   script: isOmeter(product.key) ? '<link rel="stylesheet" href="assets/angry-o-meters/ometer.css">' : ["chess","cribbage"].includes(product.key) ? tabletopStyles : product.key === "bobby" ? '<link rel="stylesheet" href="assets/bobby-protector-builder.css">' : product.key === "gloze" ? glozeStyles : product.key === "reel-fun" ? reelFunStyles : product.key === "press-ahead" ? pressAheadStyles : undefined,
   content:isOmeter(product.key) ? ometerProductPage(product) : ["chess","cribbage"].includes(product.key) ? tabletopPage(product) : product.key === "gloze" ? glozePage() : product.key === "reel-fun" ? reelFunPage() : product.key === "press-ahead" ? pressAheadPage() : product.key === "sling-nouveau" ? slingPage(product) : productPage({product,related:relatedFor(product),newsHref:notesFor(news,product)[0] ? articleFile(notesFor(news,product)[0].slug) : undefined})
 });
@@ -448,7 +448,7 @@ mkdirSync(resolve(root, "games/evil-doom-boy"), { recursive: true });
 write("games/evil-doom-boy/index.html", evilDoomMarkup.replace("<head>", '<head><base href="../../">'));
 write("lifestyle-apps.html", page({
   title:"Lifestyle Apps | 4OH Interactive",
-  description:"Meet purposeful lifestyle apps from Four of Hearts Interactive: Sleep Amigo, SOVINTO, Whomly and Backstage Guitar Tuner.",
+  description:"Meet purposeful lifestyle apps from Four of Hearts Interactive, including music practice tools, Sleep Amigo, SOVINTO and Whomly.",
   path:"/lifestyle-apps.html", current:"lifestyle", bodyClass:"production-page lifestyle-page",
   script: '<link rel="stylesheet" href="assets/lifestyle-lineup.css">',
   content:lifestylePage({apps:appCatalog})
@@ -456,6 +456,7 @@ write("lifestyle-apps.html", page({
 write("whomly.html", whomlyPage({page,company,siteUrl,product:gameByKey.whomly}));
 write("sleep-amigo.html", sleepAmigoPage({page,company,siteUrl,product:gameByKey["sleep-amigo"]}));
 write("backstage-guitar-tuner.html",productMarkup(gameByKey["backstage-guitar-tuner"]));
+for(const key of ["metronome-dome","backstage-guitar-chord-library","backstage-drumpad","scribble-coloring-book"])write(gameByKey[key].infoUrl,productMarkup(gameByKey[key]));
 
 write("palace.html",page({title:"Palace for Android | Four of Hearts Interactive Interactive",description:"Meet Palace, the first card game from Four of Hearts Interactive. See Android screenshots, read the rules and browse the public ranked standings.",path:"/palace.html",current:"games",bodyClass:"card-game-page",image:palaceProductImage,imageAlt:palaceProductAlt,script:'<link rel="stylesheet" href="assets/meet-palace.css">',content:palaceProductPage(cardGames.palace.steps)}));
 if(palaceOnly)process.exit(0);
@@ -629,6 +630,7 @@ Object.entries(routeAliases).forEach(([file, target]) => {
 });
 const sitemapFiles = [
   "backstage-guitar-tuner.html", "backstage-guitar-tuner-privacy.html",
+  "metronome-dome.html", "metronome-dome-privacy.html", "backstage-guitar-chord-library.html", "backstage-guitar-chord-library-privacy.html", "backstage-drumpad.html", "backstage-drumpad-privacy.html", "scribble-coloring-book.html", "scribble-coloring-book-privacy.html",
   "chess.html", "cribbage.html", "chess-leaderboard.html",
   "leaderboards.html", ...WEB_GAMES.map(game => game.route),
   "index.html", "witcraft.html", "reel-fun.html", "press-ahead.html", "gildenspire.html", "booyang-city.html", "funky-town.html", "palace.html", "palace-leaderboard.html", "palace-story.html", "thumb-command.html", "solitaire.html", "war.html", "gin-rummy.html", "bobby-the-breadasaurus.html", "games/evil-doom-boy/index.html", "heartstack-unicorn-blast.html", "princess-land-adventures.html", "unicorn-land-adventures.html", "lifestyle-apps.html", "whomly.html", "sleep-amigo.html", "sovinto.html", "news.html",
