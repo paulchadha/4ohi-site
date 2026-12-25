@@ -64,7 +64,7 @@ export const articleArtworkAttributes = image => image === "assets/sling-bling/m
 export const notePreview = (a, heading = "h3") => `<article class="workbench-note" lang="en" data-original-language translate="no">${newsVisual(a,{variant:"note"})}${meta(a)}${workDateContext(a,{compact:true})}<${heading}><a href="${articleFile(a.slug)}">${escapeHtml(a.title)}</a></${heading}><p>${escapeHtml(a.description)}</p><a class="text-link" href="${articleFile(a.slug)}">Read the development diary <span aria-hidden="true">→</span></a></article>`;
 
 export const workbenchGoals = Object.freeze({
-  "scribble-sketch-doodle": ["Preparing Android release","Put the whole screen in the artist’s hands, with playful brushes, adjustable replay and no account needed."],
+  "scribble-sketch-doodle": ["In Google Play review","Put the whole screen in the artist’s hands, with playful brushes, adjustable replay and no account needed."],
   "angry-dad-o-meter": ["Playful family comedy", "Give cartoon Dad the bad news, then end with a hug."],
   "yotayeti-1000":["Route and driving","Make every overland route choice count."],
   "fat-chops-and-friends":["Two-thumb playtesting","Make both cats easy to steer and hard to feed equally."],
