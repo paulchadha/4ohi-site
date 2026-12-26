@@ -1,41 +1,17 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#082c35"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Aruber concept prototype: a simulated island ride pairing experience.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>Aruber | Your island, your ride.</title><link rel="stylesheet" href="aruber.css">
-</head>
-<body>
-<header class="topbar"><div class="shell brandbar"><a class="brand" href="./" aria-label="Aruber home"><span class="brand-icon" aria-hidden="true">A<span>↗</span></span><span>aruber<small>YOUR ISLAND. YOUR RIDE.</small></span></a><span class="demo-badge"><i></i> CONCEPT DEMO</span></div></header>
-<main class="shell">
-<section class="intro"><div class="intro-copy"><p class="eyebrow">SUNSHINE. GOOD VIBES. GO.</p><h1>Aruba,<br><em>let's ride.</em></h1><p class="sub">Find your driver. Connect directly. Get around the island on your terms.</p></div><div class="sun-stamp" aria-hidden="true"><span>12° N</span><b>☀</b><span>70° W</span></div></section>
-<div class="demo-notice"><strong>Prototype only</strong><span>Simulated drivers and rides. Fictional drivers only. Same-browser simulation; no real booking, tracking, payments or Uber affiliation.</span></div>
-<nav class="rolebar" aria-label="Demo role"><button id="riderRole" type="button" aria-pressed="true"><span aria-hidden="true">◉</span> Rider</button><button id="driverRole" type="button" aria-pressed="false"><span aria-hidden="true">⌖</span> Driver</button></nav>
-<div class="workspace">
-<section class="map-panel" aria-label="Illustrative Aruba island map"><div class="map-caption"><span><i></i> ARUBA · ISLAND MAP</span><span>DEMO LIVE MAP</span></div><div class="map-controls" aria-label="Map controls"><button type="button" id="zoomIn" aria-label="Zoom map in">+</button><button type="button" id="zoomOut" aria-label="Zoom map out">−</button><button type="button" id="recenter" aria-label="Recenter map">◎</button></div><svg id="islandMap" role="img" aria-label="Illustrative route map, not for navigation" viewBox="0 0 460 335">
-<defs><pattern id="sea" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 10Q9 6 18 10T36 10M0 27Q9 23 18 27T36 27" fill="none" stroke="#77d2c6" stroke-opacity=".23" stroke-width=".8"/></pattern><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3bd"/><stop offset="1" stop-color="#d6df9c"/></linearGradient></defs>
-<rect width="460" height="335" fill="#b3e9e2"/><rect width="460" height="335" fill="url(#sea)"/>
-<path d="M90 18 L110 26 136 52 154 69 178 73 200 96 203 120 232 133 258 159 278 181 308 185 332 200 347 217 378 239 394 265 380 282 347 288 322 282 286 271 256 252 224 246 200 219 174 206 158 183 141 164 120 150 112 127 94 108 89 85 76 68 75 46 Z" fill="#7ecfc4" opacity=".35" transform="translate(6 7)"/>
-<path d="M90 18 L110 26 136 52 154 69 178 73 200 96 203 120 232 133 258 159 278 181 308 185 332 200 347 217 378 239 394 265 380 282 347 288 322 282 286 271 256 252 224 246 200 219 174 206 158 183 141 164 120 150 112 127 94 108 89 85 76 68 75 46 Z" fill="url(#land)" stroke="#fdf6cc" stroke-width="5" stroke-linejoin="round"/>
-<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M94 44L115 71 133 108 160 139 185 174 222 208 264 236 310 257 365 270" stroke="#fff" stroke-width="8"/><path d="M102 39L131 64 174 99 193 136 233 161 278 197 327 219 370 260M126 111L180 106 193 136M160 141L193 137M185 174L233 161M222 208L278 197M263 236L327 219" stroke="#fdf9df" stroke-width="4"/><path d="M258 156l21 26m-94-78l-15-13m-43 70l17 18" stroke="#b7cc8a" stroke-width="3"/></g>
-<g fill="#91b77c" opacity=".7"><circle cx="206" cy="152" r="9"/><circle cx="226" cy="170" r="14"/><circle cx="240" cy="177" r="7"/><circle cx="274" cy="215" r="13"/><circle cx="283" cy="204" r="5"/><circle cx="174" cy="130" r="8"/></g>
-<g font-family="system-ui" font-size="8.5" font-weight="800" fill="#376e73" letter-spacing="1"><text x="35" y="191" transform="rotate(-90 35 191)">CARIBBEAN SEA</text><text x="297" y="77">SOUTH CARIBBEAN</text><text x="218" y="181" fill="#648a5d">ARIKOK</text><text x="351" y="298">SAN NICOLAS</text></g>
-<path id="routeShadow" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path id="routeLine" stroke="#0b8077" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 0"/>
-<g id="pins"></g><path id="driverRoute" stroke="#bb6b3d" stroke-width="3.2" stroke-dasharray="4 4" stroke-linecap="round" fill="none"/><g id="driverPins"></g><g id="pickupMarker"></g><g id="dropMarker"></g>
-<g transform="translate(426 22)" fill="#315b62"><path d="M0 20L8 0 16 20 8 16Z" fill="#36676e"/><text x="8" y="32" font-family="system-ui" font-size="8" font-weight="900" text-anchor="middle">N</text></g>
-</svg><div class="map-legend"><span>● Rider pickup</span><span>■ Destination</span><span>◆ Demo driver / dashed approach route</span></div><div class="map-footer"><span class="location-dot"></span><span id="mapRouteLabel">Palm Beach → Airport</span><span id="mapEstimate" class="map-distance">DEMO</span></div></section>
-<section class="card booking" id="riderPanel" aria-labelledby="riderTitle">
-<div class="card-heading"><span class="step-pill">01</span><div><p class="eyebrow">YOUR NEXT STOP</p><h2 id="riderTitle">Where to?</h2></div></div>
-<div id="riderForm"><div class="route-inputs"><label><span class="pin pickup">●</span><span class="label-text">PICKUP</span><select id="pickup" aria-label="Pickup location"></select></label><button type="button" id="swap" class="swap" aria-label="Swap pickup and destination">⇅</button><label><span class="pin drop">■</span><span class="label-text">DROP-OFF</span><select id="dropoff" aria-label="Drop-off location"></select></label></div>
-<div class="seat-row"><div><p class="label-text">PASSENGERS</p><b id="rideType">Island ride</b></div><div class="seats" id="seatButtons" role="group" aria-label="Number of passengers"></div></div>
-<div class="market-heading"><div><p class="eyebrow">CHOOSE YOUR DRIVER</p><h3>Who’s nearby?</h3></div><span id="availableCount">DEMO DRIVERS</span></div><div id="market" role="group" aria-label="Choose a simulated driver"></div><div id="quote" class="quote" aria-live="polite"><div><span>ESTIMATED DEMO FARE</span><strong id="price">Afl. —</strong></div><div><b id="eta">—</b><span>EST. RIDE TIME</span></div></div>
-<p id="validation" class="validation" role="alert"></p><button id="requestRide" class="primary" type="button">Request selected driver <span>→</span></button><p class="micro">Illustrative estimate, not a real taxi rate or booking.</p></div>
-<div id="riderTrip" hidden></div></section>
-<section class="card booking" id="driverPanel" aria-labelledby="driverTitle" hidden><div class="card-heading"><span class="step-pill">02</span><div><p class="eyebrow">THE DRIVER SIDE</p><h2 id="driverTitle">Driver studio</h2></div></div><div id="driverContent"></div></section>
-</div>
-<section class="how"><div><p class="eyebrow">TRY BOTH SIDES</p><h3>One ride. Two perspectives.</h3><p>Choose a simulated driver and request a ride directly. Switch to Driver to accept or decline, pick up and complete the same simulated request. Return to Rider to see the live demo status change.</p></div><div class="flow"><span><b>1</b> Request</span><span><b>2</b> Match</span><span><b>3</b> Ride</span></div></section>
-<footer><div><strong>ARUBER</strong> · A Four of Hearts Interactive experiment</div><button id="resetDemo" type="button" class="text-button">Reset demo</button><p>Prototype state is stored locally in this browser and shared only across same-browser tabs. No GPS permission is requested and no real rider or driver information is collected. Map positions, approach routes and distances are entirely illustrative. This concept is not affiliated with any local taxi company or Uber. Not for booking or navigation.</p></footer>
-</main>
-<div id="toast" role="status" aria-live="polite"></div>
-<script src="aruber.js" defer></script>
-</body></html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#082d36"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; img-src 'self'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><title>Aruber | Private Ride Lab</title><link rel="stylesheet" href="aruber.css">
+</head><body>
+<header class="topbar"><div class="wrap brandbar"><div class="brand"><span class="mark">A<span>↗</span></span><span>aruber<small>YOUR ISLAND. YOUR RIDE.</small></span></div><span class="badge">PRIVATE TEST</span></div></header>
+<main class="wrap">
+<section class="hero"><div><p class="kicker">FOUR OF HEARTS INTERACTIVE · ARUBA</p><h1>Aruba,<br><em>let's ride.</em></h1><p>Find your driver. Connect directly. An early test of a simpler island ride experience.</p></div></section>
+<div class="notice"><b>Invitation-only test</b><p>This is a prototype for invited, consenting testers only. It is not a public taxi service, commercial booking, or payment service and is not affiliated with Uber. Use the private ride room supplied by the test organizer.</p></div>
+<section class="card"><p class="kicker">START HERE</p><h2>Try Aruber on your phone.</h2><p>Open the private Ride Lab, choose Rider or Driver, and join your invited test room. Location sharing is optional and requires permission on your device.</p>
+<a class="button primary" href="https://aruber-ride-lab.paulchadha.chatgpt.site/">Open Private Ride Lab <span>→</span></a>
+<div class="platform">
+<div><b>Android</b><p>Download the signed Android test app. Android may ask you to allow installs from this source. Test version, not Google Play.</p></div><a class="button secondary" href="Aruber-Prototype-Android-Test.apk" download>Download APK <span>↓</span></a></div>
+<div class="platform"><div><b>iPhone</b><p>Open Ride Lab in Safari. Use Share → Add to Home Screen for app-like access. This is not an App Store or TestFlight build.</p></div><a class="button secondary" href="https://aruber-ride-lab.paulchadha.chatgpt.site/">Open in browser <span>↗</span></a></div>
+<div class="privacy"><b>Privacy and safety</b><p>Only join an authorized room with people who have agreed to the test. Share location only when you choose. Do not use while driving; let a passenger operate the phone or pull over safely. No payment or commercial dispatch.</p></div>
+</section>
+<footer>ARUBER · A Four of Hearts Interactive concept · Private testing only</footer>
+</main></body></html>
