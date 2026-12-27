@@ -3,7 +3,7 @@
     "id": "taxi-island-aruba-vacation-ride",
     "slug": "your-vacation-starts-with-the-ride",
     "title": "Your Vacation Starts With the Ride.",
-    "description": "Taxi Island Aruba is being built to make finding a local taxi simpler for travelers and drivers.",
+    "description": "Four of Hearts Interactive is on the ground in Aruba, researching island transportation and how technology can better serve the local taxi community.",
     "hideDescriptionInArticle": true,
     "author": "The 4OH Workshop",
     "articleType": "studio-story",
@@ -21,16 +21,15 @@
     "language": "en",
     "featured": false,
     "intro": [
-      "Nobody comes to Aruba to spend their vacation trying to find a taxi. There are beaches to visit, restaurants to discover and sunsets that simply won't wait.",
-      "The idea for Taxi Island Aruba™ came from a conversation with a local taxi driver. It got us at Four of Hearts Interactive thinking about how technology could make getting around the island easier, while helping the taxi drivers who already know it best.",
-      "So we got to work.",
+      "Four of Hearts Interactive is on the ground in Aruba with a specific research objective: to understand how people get around the island and how technology can better serve its local taxi community.",
+      "That work starts with getting out into the community, meeting people, listening to drivers and understanding the everyday realities of transportation on the island. A conversation with a local taxi driver helped shape the vision for Taxi Island Aruba™.",
+      "The idea is simple. Nobody comes to Aruba to spend their vacation trying to find a taxi. There are beaches to visit, restaurants to discover and sunsets that simply won’t wait.",
       "Taxi Island is designed to connect passengers directly with local licensed taxi drivers. Enter your pickup and destination, choose how many people are riding, see the route and estimated travel time, and find a taxi. Need a ride to the airport tomorrow? Schedule it in advance.",
-      "The philosophy is simple: local drivers keep their fares. Passengers pay their drivers directly in cash. Four of Hearts doesn't take a commission, process fare payments or charge a booking fee.",
-      "We also want passengers to feel comfortable getting into the right vehicle, with a driver's photo and taxi details, a shared ride code and a simple pickup sign.",
-      "And if you're looking for something new to see, Discover Aruba is designed to introduce you to local businesses, places and experiences without interrupting your ride.",
-      "We're working toward the Google Play launch of Taxi Island Aruba. Because the less time you spend finding a ride, the more time you have to enjoy the island.",
+      "Local drivers keep their fares. Passengers pay their drivers directly in cash. Four of Hearts doesn't take a commission, process fare payments or charge a booking fee.",
+      "Passenger safety, driver identification and the local community are also central to the design. Discover Aruba is designed to introduce visitors to local businesses, places and experiences without interrupting their ride.",
+      "We're working toward the Google Play launch of Taxi Island Aruba. Building it here, with an understanding of the island and its people, is an important part of getting it right.",
       "Welcome to Taxi Island. Take it easy.",
-      "Four of Hearts Interactive."
+      "Four of Hearts Interactive"
     ],
     "body": [],
     "publishedAt": "2026-12-27T05:06:52.461Z",
@@ -50,6 +49,13 @@
         "text": "Taxi Island Aruba™",
         "href": "https://4ohi.com/taxi-island-aruba.html"
       }
+    ],
+    "inlineStrong": [
+      "Taxi Island Aruba™",
+      "Welcome to Taxi Island. Take it easy."
+    ],
+    "inlineEmParagraphs": [
+      "Four of Hearts Interactive"
     ]
   },
   {

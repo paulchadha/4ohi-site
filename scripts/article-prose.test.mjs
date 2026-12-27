@@ -42,3 +42,8 @@ test('only the exact verified Palace Google Play link bypasses the first-party o
   assert.throws(() => render(globalHref+'&other=1'));
   assert.throws(() => render(href.replace('palacehostelrules', 'anothergame')));
 });
+
+
+test('approved strong linked name and italic closing preserve literal text and safe href', () => {
+  assert.equal(articleBody({intro:['Four of Hearts Interactive introduces Taxi Island Aruba™.','Welcome to Taxi Island. Take it easy.','Four of Hearts Interactive'],body:[],inlineLinks:[{text:'Taxi Island Aruba™',href:'https://4ohi.com/taxi-island-aruba.html'}],inlineStrong:['Taxi Island Aruba™','Welcome to Taxi Island. Take it easy.'],inlineEmParagraphs:['Four of Hearts Interactive']}),'<p>Four of Hearts Interactive introduces <strong><a href="https://4ohi.com/taxi-island-aruba.html">Taxi Island Aruba™</a></strong>.</p><p><strong>Welcome to Taxi Island. Take it easy.</strong></p><p><em>Four of Hearts Interactive</em></p>');
+});

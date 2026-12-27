@@ -10,6 +10,7 @@ const escapeHtml = value => String(value).replaceAll("&", "&amp;").replaceAll("<
 export function validateArticleProse(article) {
   if (article.intro !== undefined && (!Array.isArray(article.intro) || article.intro.some(p => typeof p !== "string" || !p.trim()))) throw Error("Article intro must contain plain-text paragraphs");
   if (article.inlineStrong !== undefined && (!Array.isArray(article.inlineStrong) || new Set(article.inlineStrong).size !== article.inlineStrong.length || article.inlineStrong.some(text => typeof text !== "string" || !text.trim()))) throw Error("Article emphasis must contain unique plain-text labels");
+  if (article.inlineEmParagraphs !== undefined && (!Array.isArray(article.inlineEmParagraphs) || new Set(article.inlineEmParagraphs).size !== article.inlineEmParagraphs.length || article.inlineEmParagraphs.some(text => typeof text !== "string" || !text.trim()))) throw Error("Article italic emphasis must contain unique plain-text paragraphs");
   if (article.inlineLinks === undefined) return;
   if (!Array.isArray(article.inlineLinks)) throw Error("Article inline links must be an array");
   const labels = new Set();
@@ -28,7 +29,8 @@ export function articleParagraph(text, links = [], strong = []) {
     const next = labels.map(link => ({...link, index:text.indexOf(link.text, cursor)})).filter(link => link.index >= 0).sort((a,b) => a.index-b.index || b.text.length-a.text.length)[0];
     if (!next) break;
     html += escapeHtml(text.slice(cursor, next.index));
-    html += next.strong ? `<strong>${escapeHtml(next.text)}</strong>` : `<a href="${escapeHtml(next.href)}">${escapeHtml(next.text)}</a>`;
+    const formatted = next.strong ? escapeHtml(next.text) : `<a href="${escapeHtml(next.href)}">${escapeHtml(next.text)}</a>`;
+    html += next.strong || strong.includes(next.text) ? `<strong>${formatted}</strong>` : formatted;
     cursor = next.index + next.text.length;
   }
   return html + escapeHtml(text.slice(cursor));
@@ -40,7 +42,8 @@ export function articleBody(article) {
   const paragraph = text => {
     const strong = !article.inlineStrongOpeningOnly || firstParagraph ? article.inlineStrong : [];
     firstParagraph = false;
-    return `<p>${articleParagraph(text, article.inlineLinks, strong)}</p>`;
+    const result = articleParagraph(text, article.inlineLinks, strong);
+    return `<p>${article.inlineEmParagraphs?.includes(text) ? `<em>${result}</em>` : result}</p>`;
   };
   return (article.intro || []).map(paragraph).join("") + article.body.map(section => `<h2>${escapeHtml(section.heading)}</h2>${section.paragraphs.map(paragraph).join("")}`).join("");
 }
