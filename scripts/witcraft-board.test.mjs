@@ -8,7 +8,7 @@ const sample={day:'2026-12-21',serverNow:now,entries:[{rank:1,name:'Sample',scor
 test('Speed uses the explicit anonymous public endpoint; Original remains unchanged',async()=>{
  for(const mode of ['speed','original']){
   const result=await fetchBoard(async(url,init)=>{
-   assert.equal(url,mode==='speed'?FEED+'?mode=speed':FEED);
+   assert.equal(url,mode==='speed'?FEED+'?mode=speed&boards=1':FEED+'?boards=1');
    assert.equal(init.method,'GET');
    assert.equal(init.credentials,'omit');
    assert.equal(init.cache,'no-store');

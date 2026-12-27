@@ -34,3 +34,16 @@
 .witcraft-board .witcraft-board-panel tbody tr:nth-child(odd){background:#f7f0e6}
 @media(max-width:420px){.witcraft-board .witcraft-board-panel,.witcraft-board .witcraft-board-hero{padding:.85rem}.witcraft-board .witcraft-board-hero .witcraft-board-explain{max-width:24ch}.witcraft-board .witcraft-stopwatch{width:4.6rem;top:.8rem;right:.6rem}}
 @media(forced-colors:active){.witcraft-board .witcraft-board-modes a[aria-current=page]{border:2px solid Highlight}}
+
+.witcraft-board .witcraft-player-board-link{display:inline-block;min-height:44px;margin:0;padding:.3rem .15rem;color:#234494;text-decoration:underline;text-underline-offset:3px;border:0;background:transparent;text-align:inherit;font:inherit;font-weight:800;overflow-wrap:anywhere;cursor:pointer;max-width:100%}
+.witcraft-final-dialog{width:min(94vw,630px);max-height:90dvh;padding:1rem;box-sizing:border-box;overflow:auto;background:#fffdf7;color:#161922;border:2px solid #161922;border-radius:16px;text-align:center}
+.witcraft-final-dialog::backdrop{background:#161922b0}
+.witcraft-final-dialog header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;text-align:left}
+.witcraft-final-dialog header h2{margin:0;font-size:clamp(1.2rem,5vw,2rem)}
+.witcraft-final-dialog button{min-height:44px;border:1px solid #234494;border-radius:8px;background:#fff;color:#234494;padding:.3rem .75rem;font-weight:800;cursor:pointer}
+.witcraft-final-dialog .witcraft-final-score{display:block;color:#2347d0;font-size:1.5rem;margin:.5rem}
+.witcraft-final-dialog .witcraft-final-grid{display:grid;width:100%;margin:.6rem auto;gap:2px;padding:5px;background:#161922;border-radius:8px;box-sizing:border-box}
+.witcraft-final-cell{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1;background:#fff8ec;color:#594a32;font-size:clamp(6px,2vw,14px);font-weight:800}
+.witcraft-final-cell.occupied{background:#2651d8;color:white;font-size:clamp(10px,3vw,22px)}
+.witcraft-final-cell.premium-2{background:#dfecff;color:#2855b8}.witcraft-final-cell.premium-3{background:#f8d0c6;color:#9e352a}
+.witcraft-final-cell small{position:absolute;right:2px;bottom:1px;font-size:clamp(5px,1.5vw,10px);line-height:1}
