@@ -1,0 +1,9 @@
+.taxi-family .taxi-island-editions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px;list-style:none;padding:0;margin:1.25rem 0}
+.taxi-island-editions li{padding:16px;border-radius:14px;background:#eff8f8;border:1px solid #c0dce0;color:#0b3442}
+.taxi-island-editions li:first-child{background:#0b3442;color:#fff;border-color:#0b3442}
+.taxi-island-editions li strong,.taxi-island-editions li small{display:block}
+.taxi-island-editions li small{margin-top:.5rem;line-height:1.4}
+.product-taxi-island-aruba .production-detail-hero figure img{object-fit:contain;aspect-ratio:1/1;max-width:min(100%,512px);margin:auto}
+.product-taxi-island-aruba .production-detail-hero figure{display:grid;place-items:center}
+.taxi-family .production-shell>p{max-width:74ch}
+@media(max-width:600px){.taxi-family .taxi-island-editions{grid-template-columns:repeat(2,minmax(0,1fr))}.taxi-island-editions li{padding:12px}}

@@ -24,7 +24,7 @@ assert.equal(fixture.find(a=>a.featured).productIds[0],'gin-rummy');
 assert.equal(publishDue(fixture,'2026-10-24').length,3);
 assert.equal(fixture.find(a=>a.productIds[0]==='sleep-amigo').date,'2026-10-24','Late runs must use the actual publication day');
 assert.ok(fixture.filter(a=>a.status==='published').every(a=>a.date<='2026-10-24'));
-assert.ok(publicArticles.every(a=>a.date<=today));
+assert.ok(publicArticles.every(a=>a.date<=(a.publicationTimeZone?new Intl.DateTimeFormat("en-CA",{timeZone:a.publicationTimeZone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()):today)));
 const files=[];
 function scan(dir){for(const e of readdirSync(dir,{withFileTypes:true})){if(['.git','docs','content','scripts','node_modules','account-app'].includes(e.name))continue;const p=join(dir,e.name);if(e.isDirectory())scan(p);else if(/\.(html|xml)$/.test(e.name))files.push(p);}}
 scan(root);

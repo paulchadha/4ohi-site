@@ -1,5 +1,58 @@
 [
   {
+    "id": "taxi-island-aruba-vacation-ride",
+    "slug": "your-vacation-starts-with-the-ride",
+    "title": "Your Vacation Starts With the Ride.",
+    "description": "Taxi Island Aruba is being built to make finding a local taxi simpler for travelers and drivers.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "taxi-island-aruba"
+    ],
+    "tags": [
+      "lifestyle-apps",
+      "development",
+      "travel"
+    ],
+    "status": "published",
+    "date": "2026-12-27",
+    "language": "en",
+    "featured": false,
+    "intro": [
+      "Nobody comes to Aruba to spend their vacation trying to find a taxi. There are beaches to visit, restaurants to discover and sunsets that simply won't wait.",
+      "The idea for Taxi Island Aruba™ came from a conversation with a local taxi driver. It got us at Four of Hearts Interactive thinking about how technology could make getting around the island easier, while helping the taxi drivers who already know it best.",
+      "So we got to work.",
+      "Taxi Island is designed to connect passengers directly with local licensed taxi drivers. Enter your pickup and destination, choose how many people are riding, see the route and estimated travel time, and find a taxi. Need a ride to the airport tomorrow? Schedule it in advance.",
+      "The philosophy is simple: local drivers keep their fares. Passengers pay their drivers directly in cash. Four of Hearts doesn't take a commission, process fare payments or charge a booking fee.",
+      "We also want passengers to feel comfortable getting into the right vehicle, with a driver's photo and taxi details, a shared ride code and a simple pickup sign.",
+      "And if you're looking for something new to see, Discover Aruba is designed to introduce you to local businesses, places and experiences without interrupting your ride.",
+      "We're working toward the Google Play launch of Taxi Island Aruba. Because the less time you spend finding a ride, the more time you have to enjoy the island.",
+      "Welcome to Taxi Island. Take it easy.",
+      "Four of Hearts Interactive."
+    ],
+    "body": [],
+    "publishedAt": "2026-12-27T05:06:52.461Z",
+    "publicationTimeZone": "America/Aruba",
+    "image": "assets/news/taxi-island-aruba-workshop-cover.webp",
+    "imageAlt": "Painted illustration of an Aruba seaside café with an island map and four-heart key ring, as travelers greet a taxi driver beside a white taxi on the waterfront.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "An island welcome, imagined at the 4OH Workshop.",
+      "evidence": "Exact corrected Workshop cover visually approved by the owner December 27, 2026; full-frame WebP from the approved source. It is an editorial illustration, not a photograph of actual passengers or a deployed service."
+    },
+    "inlineLinks": [
+      {
+        "text": "Taxi Island Aruba™",
+        "href": "https://4ohi.com/taxi-island-aruba.html"
+      }
+    ]
+  },
+  {
     "id": "one-more-present-under-the-tree",
     "slug": "one-more-present-under-the-tree",
     "title": "One More Present Under the Tree",

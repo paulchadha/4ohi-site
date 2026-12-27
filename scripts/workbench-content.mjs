@@ -37,7 +37,16 @@ export function loadArticles(root) {
     if (!Array.isArray(a.body) || (!a.body.length && !a.intro?.length) || a.body.some(s => !s.heading || !Array.isArray(s.paragraphs) || !s.paragraphs.length || s.paragraphs.some(p => typeof p !== "string" || !p.trim()))) fail("body sections or opening paragraphs required");
     validateArticleProse(a);
     if (!Array.isArray(a.productIds) || new Set(a.productIds).size !== a.productIds.length || a.productIds.some(id => !byId.has(id))) fail("productIds must use unique canonical stable IDs");
-    if (a.status === "published" && (!validDate(a.date) || a.date > today)) fail("real, non-future publication date required");
+    if (a.status === "published") {
+      let localToday=today;
+      if (a.publicationTimeZone) {
+        if (!["America/Chicago","America/Aruba"].includes(a.publicationTimeZone) || !a.publishedAt || !Number.isFinite(Date.parse(a.publishedAt)) || Date.parse(a.publishedAt)>Date.now()) fail("explicit local publication time must be valid and not in the future");
+        const localFmt=new Intl.DateTimeFormat("en-CA",{timeZone:a.publicationTimeZone,year:"numeric",month:"2-digit",day:"2-digit"});
+        localToday=localFmt.format(new Date());
+        if(localFmt.format(new Date(a.publishedAt))!==a.date) fail("publication date must match the actual local publication timestamp");
+      }
+      if (!validDate(a.date) || a.date > localToday) fail("real, non-future publication date required");
+    }
     if (a.revisedDate && (!validDate(a.revisedDate) || a.revisedDate < a.date || a.revisedDate > today)) fail("invalid genuine revision date");
     if (a.revisionLabel !== undefined && (!a.revisedDate || typeof a.revisionLabel !== "string" || !a.revisionLabel.trim())) fail("revision label requires a revision date and nonempty text");
     if (a.seriesId && (!/^[a-z0-9-]+$/.test(a.seriesId) || !Number.isInteger(a.seriesOrder) || a.seriesOrder < 1)) fail("series ID and positive order required together");

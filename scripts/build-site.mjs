@@ -23,7 +23,7 @@ import { thumbCommandPage } from "./thumb-command-content.mjs";
 import { appCatalog, featuredGames, gameByKey, gameCatalog, primaryGames, productCatalog, productGroups } from "./studio-product-manifest.mjs";
 import { addGameStores, gameStoreRoutes, storeCssFile } from "./game-store-panels.mjs";
 import { gamesPage, homepage, lifestylePage, productPage } from "./production-pages.mjs";
-import { quickGames, supportLanding } from "./utility-site-pages.mjs";
+import { quickGames, quickLifestyle, supportLanding } from "./utility-site-pages.mjs";
 import { privacyCopy } from "./privacy-copy.mjs";
 import { bobbyPage, evilDoomPage, heartStackPage, princessLandPage, unicornLandPage } from "./studio-world-pages.mjs";
 import { gildenspirePageContent } from "./gildenspire-content.mjs";
@@ -91,7 +91,7 @@ const assetManifest = Object.fromEntries(readdirSync(resolve(root, "assets"), { 
 write("assets/asset-manifest.js", `window.FOUR_HEARTS_ASSETS = Object.freeze(${JSON.stringify(assetManifest, null, 2)});`);
 
 const nav = (current) => {
-  return `<header class="site-header"><div class="shell nav-wrap"><a class="brand" href="index.html"${current === "home" ? ' aria-current="page"' : ""}><img class="brand-logo" src="assets/brand-mark-4oh.webp" alt="" width="76" height="58"><span class="brand-copy">Four of Hearts<small>Interactive</small></span><span class="sr-only">Four of Hearts Interactive home</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button><nav class="site-nav" id="primary-navigation" data-open="false" aria-label="Primary">${quickGames(gameCatalog,current)}<a href="/lifestyle-apps.html"${current === "lifestyle" ? ' aria-current="page"' : ""}>Lifestyle Apps</a><a href="news.html"${current === "news" ? ' aria-current="page"' : ""}>News</a><a href="about.html"${current === "about" ? ' aria-current="page"' : ""}>About</a><a href="support.html"${current === "support" ? ' aria-current="page"' : ""}>Support</a>${accountNavigation()}</nav><div class="header-tools" aria-label="Site preferences"><label class="header-language"><span class="sr-only">Language</span><select data-locale aria-label="Language"></select></label><button class="header-settings" type="button" data-open-settings aria-label="Open settings">⚙</button></div></div></header>`;
+  return `<header class="site-header"><div class="shell nav-wrap"><a class="brand" href="index.html"${current === "home" ? ' aria-current="page"' : ""}><img class="brand-logo" src="assets/brand-mark-4oh.webp" alt="" width="76" height="58"><span class="brand-copy">Four of Hearts<small>Interactive</small></span><span class="sr-only">Four of Hearts Interactive home</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button><nav class="site-nav" id="primary-navigation" data-open="false" aria-label="Primary">${quickGames(gameCatalog,current)}${quickLifestyle(appCatalog,current)}<a href="news.html"${current === "news" ? ' aria-current="page"' : ""}>News</a><a href="about.html"${current === "about" ? ' aria-current="page"' : ""}>About</a><a href="support.html"${current === "support" ? ' aria-current="page"' : ""}>Support</a>${accountNavigation()}</nav><div class="header-tools" aria-label="Site preferences"><label class="header-language"><span class="sr-only">Language</span><select data-locale aria-label="Language"></select></label><button class="header-settings" type="button" data-open-settings aria-label="Open settings">⚙</button></div></div></header>`;
 };
 const globalDialogs = () => `
   <dialog class="site-dialog" data-settings-dialog aria-labelledby="settings-title">
@@ -384,8 +384,8 @@ const productMarkup = (product) => page({
   current:product.category === "game" ? product.key : "lifestyle",
   bodyClass:`production-page product-${product.key}`,
   image:(product.key === "bobby" ? product.heroArtwork : product.artwork) || "assets/brand-mark-4oh.webp", imageAlt:product.alt || "Four of Hearts Interactive studio mark",
-  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:(product.storeReview||["gloze","scribble-sketch-doodle","backstage-guitar-tuner"].includes(product.key))?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
-  script: isOmeter(product.key) ? '<link rel="stylesheet" href="assets/angry-o-meters/ometer.css">' : ["chess","cribbage"].includes(product.key) ? tabletopStyles : product.key === "bobby" ? '<link rel="stylesheet" href="assets/bobby-protector-builder.css">' : product.key === "gloze" ? glozeStyles : product.key === "reel-fun" ? reelFunStyles : product.key === "press-ahead" ? pressAheadStyles : undefined,
+  jsonLd:{"@context":"https://schema.org","@type":product.category === "game" ? "VideoGame" : "SoftwareApplication",name:product.title,description:product.description,applicationCategory:product.type,operatingSystem:(product.storeReview||["gloze","scribble-sketch-doodle","backstage-guitar-tuner","taxi-island-aruba"].includes(product.key))?"Android":"In development",publisher:{"@type":"Organization",name:company},url:`${siteUrl}/${product.infoUrl}`},
+  script: product.key==="taxi-island-aruba" ? '<link rel="stylesheet" href="assets/taxi-island-aruba/taxi-island.css">' : isOmeter(product.key) ? '<link rel="stylesheet" href="assets/angry-o-meters/ometer.css">' : ["chess","cribbage"].includes(product.key) ? tabletopStyles : product.key === "bobby" ? '<link rel="stylesheet" href="assets/bobby-protector-builder.css">' : product.key === "gloze" ? glozeStyles : product.key === "reel-fun" ? reelFunStyles : product.key === "press-ahead" ? pressAheadStyles : undefined,
   content:isOmeter(product.key) ? ometerProductPage(product) : ["chess","cribbage"].includes(product.key) ? tabletopPage(product) : product.key === "gloze" ? glozePage() : product.key === "reel-fun" ? reelFunPage() : product.key === "press-ahead" ? pressAheadPage() : product.key === "sling-nouveau" ? slingPage(product) : productPage({product,related:relatedFor(product),newsHref:notesFor(news,product)[0] ? articleFile(notesFor(news,product)[0].slug) : undefined})
 });
 const gildenspire = gameByKey.gildenspire;
@@ -448,13 +448,14 @@ mkdirSync(resolve(root, "games/evil-doom-boy"), { recursive: true });
 write("games/evil-doom-boy/index.html", evilDoomMarkup.replace("<head>", '<head><base href="../../">'));
 write("lifestyle-apps.html", page({
   title:"Lifestyle Apps | 4OH Interactive",
-  description:"Meet purposeful lifestyle apps from Four of Hearts Interactive, including music practice tools, Sleep Amigo, SOVINTO and Whomly.",
+  description:"Meet purposeful lifestyle apps from Four of Hearts Interactive, including Taxi Island Aruba, music practice tools, Sleep Amigo, SOVINTO and Whomly.",
   path:"/lifestyle-apps.html", current:"lifestyle", bodyClass:"production-page lifestyle-page",
   script: '<link rel="stylesheet" href="assets/lifestyle-lineup.css">',
   content:lifestylePage({apps:appCatalog})
 }));
 write("whomly.html", whomlyPage({page,company,siteUrl,product:gameByKey.whomly}));
 write("sleep-amigo.html", sleepAmigoPage({page,company,siteUrl,product:gameByKey["sleep-amigo"]}));
+write("taxi-island-aruba.html",productMarkup(gameByKey["taxi-island-aruba"]));
 write("backstage-guitar-tuner.html",productMarkup(gameByKey["backstage-guitar-tuner"]));
 for(const key of ["metronome-dome","backstage-guitar-chord-library","backstage-drumpad","scribble-coloring-book"])write(gameByKey[key].infoUrl,productMarkup(gameByKey[key]));
 
@@ -629,7 +630,7 @@ Object.entries(routeAliases).forEach(([file, target]) => {
   write(file, `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${robots}<meta http-equiv="refresh" content="0; url=${target}"><title>Moving to Four of Hearts Interactive</title><link rel="canonical" href="${siteUrl}/${canonicalPath}"></head><body><main><h1>Continue to Four of Hearts Interactive</h1><p><a href="${target}">Open the requested page</a>.</p></main></body></html>`);
 });
 const sitemapFiles = [
-  "backstage-guitar-tuner.html", "backstage-guitar-tuner-privacy.html",
+  "taxi-island-aruba.html", "backstage-guitar-tuner.html", "backstage-guitar-tuner-privacy.html",
   "metronome-dome.html", "metronome-dome-privacy.html", "backstage-guitar-chord-library.html", "backstage-guitar-chord-library-privacy.html", "backstage-drumpad.html", "backstage-drumpad-privacy.html", "scribble-coloring-book.html", "scribble-coloring-book-privacy.html",
   "chess.html", "cribbage.html", "chess-leaderboard.html",
   "leaderboards.html", ...WEB_GAMES.map(game => game.route),

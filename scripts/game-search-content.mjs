@@ -10,8 +10,9 @@ const aliases = {
   "thumb-command": ["Thumbcmd"],
 };
 
-export function gameSearchMarkup() {
-  const records = gameCatalog.map(game => {
+export function gameSearchMarkup(products=gameCatalog,kind="games") {
+  const isApps=kind==="apps";
+  const records = products.map(game => {
     const url = game.canonicalRoute?.replace(/^\//, "") ?? game.infoUrl;
     if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*(?:\/|\.html)$/.test(url)) throw new Error(`Invalid game search route: ${url}`);
     return {
@@ -24,16 +25,16 @@ export function gameSearchMarkup() {
   });
   const data = JSON.stringify(records).replaceAll("<", "\\u003c");
   return `<link rel="stylesheet" href="assets/game-search.css">
-<section class="production-shell game-search" aria-label="Game catalog search" data-game-search hidden>
-  <form role="search" aria-label="Find a Four of Hearts game">
-    <label for="game-search-query">Find a game</label>
+<section class="production-shell game-search" aria-label="${isApps?"Lifestyle app":"Game"} catalog search" data-search-kind="${kind}" data-game-search hidden>
+  <form role="search" aria-label="Find a Four of Hearts ${isApps?"app":"game"}">
+    <label for="game-search-query">Find ${isApps?"an app":"a game"}</label>
     <div class="game-search-controls">
-      <input id="game-search-query" name="q" type="search" maxlength="100" autocomplete="off" placeholder="Try Gin Rummy or YotaYeti 1000" aria-controls="game-search-results">
+      <input id="game-search-query" name="q" type="search" maxlength="100" autocomplete="off" placeholder="${isApps?"Try Taxi Island or Sleep Amigo":"Try Gin Rummy or YotaYeti 1000"}" aria-controls="game-search-results">
       <button type="button" data-game-search-clear disabled>Clear</button>
     </div>
   </form>
   <p class="game-search-status" role="status" aria-atomic="true"></p>
-  <ul id="game-search-results" aria-label="Matching games" hidden></ul>
+  <ul id="game-search-results" aria-label="Matching ${kind}" hidden></ul>
   <script type="application/json" data-game-search-index>${data}</script>
 </section>
 <script src="assets/game-search.js" defer></script>`;

@@ -2,6 +2,7 @@
   "use strict";
   const region = document.querySelector("[data-game-search]");
   if (!region) return;
+  const noun = region.dataset.searchKind === "apps" ? "app" : "game";
   const form = region.querySelector("form");
   const field = form.querySelector("input");
   const clear = form.querySelector("[data-game-search-clear]");
@@ -58,8 +59,8 @@
     }));
     results.hidden = !found.length;
     status.textContent = !query ? "" : found.length
-      ? `${found.length} ${found.length === 1 ? "game" : "games"} found.`
-      : "No games found. Try a title or browse the catalog below.";
+      ? `${found.length} ${found.length === 1 ? noun : noun+"s"} found.`
+      : `No ${noun}s found. Try a title or browse the catalog below.`;
   }
 
   field.addEventListener("input", render);
