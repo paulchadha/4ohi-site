@@ -1,5 +1,58 @@
 [
   {
+    "id": "aruba-knows-the-way",
+    "slug": "aruba-knows-the-way",
+    "title": "Aruba Knows the Way.",
+    "description": "Listening to Aruba’s taxi community is shaping a simpler, safer ride experience, with official fare information and no platform commissions or booking fees.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "taxi-island-aruba"
+    ],
+    "tags": [
+      "lifestyle-apps",
+      "development",
+      "travel"
+    ],
+    "status": "published",
+    "date": "2026-12-28",
+    "language": "en",
+    "featured": false,
+    "intro": [
+      "We came to Aruba to understand how people get around the island. The more time we spend here, the more convinced we are that the best technology is the kind that adapts to a community, rather than asking the community to adapt to it.",
+      "Aruba’s taxi drivers know these roads, the hotels, the little restaurants and the places visitors might otherwise miss. Our job is to make it easier for them to connect with the people who need a ride.",
+      "That means keeping Taxi Island Aruba™ simple. Nobody should need a tutorial to get from a hotel to the California Lighthouse. Passengers should be able to choose a destination, see their route, request a taxi and know they’re getting into the right vehicle. Drivers should be able to accept a ride without navigating a maze of buttons.",
+      "Aruba already has regulated taxi fares. We want the app to work with official fare information, not invent its own prices. Drivers keep their earnings, and passengers pay them directly. No platform commissions. No booking fees.",
+      "Our first Android build made it onto a real tablet this morning. In a separate two-device test, our passenger and driver connected successfully. We’re working through the final steps before Google review. Public bookings aren’t open yet.",
+      "We’ve learned a lot from Aruba already. And the most important lesson? The island knows the way. We're here to listen.",
+      "Four of Hearts Interactive"
+    ],
+    "body": [],
+    "publishedAt": "2026-12-28T12:37:15.869Z",
+    "publicationTimeZone": "America/Aruba",
+    "image": "assets/news/aruba-knows-the-way-cover.webp",
+    "imageAlt": "Painted editorial illustration of a visitor with a notebook listening to an Aruba taxi driver beside a white taxi, with the California Lighthouse and turquoise sea behind them.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Listening to Aruba, imagined at the 4OH Workshop.",
+      "evidence": "Exact owner-approved December 28 Workshop cover, full-frame WebP encoded from approved PNG. Editorial illustration, not a photograph of a real rider or driver."
+    },
+    "inlineLinks": [
+      {
+        "text": "Taxi Island Aruba™",
+        "href": "https://4ohi.com/taxi-island-aruba.html"
+      }
+    ],
+    "inlineEmParagraphs": [
+      "Four of Hearts Interactive"
+    ]
+  },
+  {
     "id": "taxi-island-aruba-vacation-ride",
     "slug": "your-vacation-starts-with-the-ride",
     "title": "Your Vacation Starts With the Ride.",
