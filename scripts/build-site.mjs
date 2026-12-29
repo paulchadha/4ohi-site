@@ -378,8 +378,8 @@ write("games.html", page({
 
 const relatedFor = product => product.relatedProducts ? product.relatedProducts.map(key => gameByKey[key]) : productCatalog.filter(candidate => candidate.key !== product.key && candidate.category === product.category && candidate.group === product.group).slice(0,3);
 const productMarkup = (product) => page({
-  title:product.key === "gloze" ? "Witcraft: Daily Word Game for Android | Four of Hearts Interactive" : `${product.title} | 4OH Interactive`,
-  description:product.description,
+  title:product.seoTitle ?? (product.key === "gloze" ? "Witcraft: Daily Word Game for Android | Four of Hearts Interactive" : `${product.title} | 4OH Interactive`),
+  description:product.seoDescription ?? product.description,
   path:`/${product.infoUrl.replace(/index\.html$/,"")}`,
   current:product.category === "game" ? product.key : "lifestyle",
   bodyClass:`production-page product-${product.key}`,
