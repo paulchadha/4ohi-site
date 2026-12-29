@@ -1,5 +1,59 @@
 [
   {
+    "id": "workshop-scenic-route",
+    "slug": "workshop-took-the-scenic-route",
+    "title": "The Workshop Took the Scenic Route.",
+    "description": "A year-end annual meeting in Aruba, six Christmas releases, and real taxi drivers helping shape the studio’s next steps.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "taxi-island-aruba"
+    ],
+    "tags": [
+      "company",
+      "lifestyle-apps",
+      "development",
+      "travel"
+    ],
+    "status": "published",
+    "date": "2026-12-29",
+    "language": "en",
+    "featured": false,
+    "intro": [
+      "Our annual meeting of Four of Hearts Interactive’s officers and employees brought the workshop a little farther south than usual this year. Aruba has been an extraordinary place to reflect on what we’ve built, plan what comes next, and get out into the community. Joining us in Aruba are our vice president in charge of communications and our chief testing officer, bringing two essential perspectives to the work ahead.",
+      "Ten of our apps are now on Google Play, including six Christmas releases. But one of the most exciting developments is happening right here on the island.",
+      "Taxi Island Aruba™ is no longer just an idea on a drawing board. It’s on Google Play, and we’re meeting local taxi drivers, showing them the app and listening to their feedback. We’ve even had a driver begin signing up right there with us. His advice was simple: make it easier. So we’re doing just that.",
+      "We want Taxi Island to help Aruba’s licensed drivers connect with passengers on their own terms, with official fare information, direct cash payments, and no platform commissions or booking fees. The next app updates are focused on making that experience even more intuitive. We're also looking forward to learning more from Aruba's transportation community as we work toward opening the service.",
+      "For a small independent software studio from South Dakota, it’s thrilling to see an idea move from the workshop into the hands of the very people it was designed to help.",
+      "And to the drivers who have taken the time to talk with us: thank you. We're building this with you.",
+      "Four of Hearts Interactive"
+    ],
+    "body": [],
+    "publishedAt": "2026-12-29T22:19:33.000Z",
+    "publicationTimeZone": "America/Aruba",
+    "image": "assets/news/workshop-scenic-route-cover.jpg",
+    "imageAlt": "Editorial illustration of two people listening to an Aruba taxi driver at a seaside café, with a taxi, palms and turquoise water behind them.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1200,
+      "height": 800,
+      "label": "Editorial illustration",
+      "caption": "Listening to Aruba, imagined at the 4OH Workshop.",
+      "evidence": "Exact owner-approved December 29 mobile-preview JPEG; generated editorial illustration, not a photograph of actual people."
+    },
+    "inlineLinks": [
+      {
+        "text": "Taxi Island Aruba™",
+        "href": "https://4ohi.com/taxi-island-aruba.html"
+      }
+    ],
+    "inlineEmParagraphs": [
+      "Four of Hearts Interactive"
+    ]
+  },
+  {
     "id": "aruba-knows-the-way",
     "slug": "aruba-knows-the-way",
     "title": "Aruba Knows the Way.",
