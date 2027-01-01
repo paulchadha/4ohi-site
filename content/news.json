@@ -1,5 +1,77 @@
 [
   {
+    "id": "world-is-our-workbench",
+    "slug": "world-is-our-workbench",
+    "title": "The World Is Our Workbench.",
+    "description": "A fish tank. A four-wheel drive. A kitchen table. A taxi stand in Aruba. Four of Hearts Interactive looks back on 2026 and ahead to 2027.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "retrospective",
+    "category": "From the Workbench",
+    "productIds": [],
+    "tags": [
+      "company",
+      "development",
+      "games",
+      "lifestyle-apps"
+    ],
+    "status": "published",
+    "date": "2027-01-01",
+    "language": "en",
+    "featured": false,
+    "intro": [
+      "Four of Hearts Interactive • 2026 in review",
+      "A fish tank. A four-wheel drive. A kitchen table. A taxi stand in Aruba.",
+      "Not exactly Silicon Valley. But then again, we're not exactly Silicon Valley.",
+      "We're a South Dakota software company with a simple idea: if you're going to build something for the real world, you'd better spend some time in it.",
+      "In 2026, we did precisely that.",
+      "For Reel Fun, we went to the source. We spent months studying live fish, their colors, their movements and how they behave. Aquariums were our research lab.",
+      "For YotaYeti 1000, the inspiration came from behind the wheel of a real Land Cruiser. The challenge wasn't just creating an off-road game. It was capturing that particular feeling of coming over a ridge and wondering what the hell you've gotten yourself into.",
+      "And for Taxi Island Aruba, our design team grew to include the people who know the island better than anyone: its taxi drivers. We ended the year sitting down with Aruba's Department of Transportation, sharing meals with drivers, and getting some wonderfully honest advice about the app. We're building it with them, not merely for them."
+    ],
+    "body": [
+      {
+        "heading": "From the kitchen table to the world stage.",
+        "paragraphs": [
+          "Our card games began with a love of playing together. This year, we took Palace and Witcraft international, complete with global competition. We expanded the card table, developed entire worlds for children to explore, and turned a rather familiar family phenomenon into Angry Dad-O-Meter. We built creative tools for artists and musicians. By December 31, ten Four of Hearts apps were on Google Play."
+        ]
+      },
+      {
+        "heading": "2027: We're just getting warmed up.",
+        "paragraphs": [
+          "More islands. More adventures. More original music. An Apple launch is high on our list. We're preparing Reel Fun, YotaYeti and Fat Chops and Friends for the next stage. We're working on Mall Maps, because a day out with friends shouldn't involve losing half of them. And with Always With You, we're exploring one of the most personal things software could ever do: keeping the voices and stories of the people we love within reach.",
+          "We make games because life should be fun. We make apps because life should be easier. And we build both with the people who actually use them."
+        ]
+      },
+      {
+        "heading": "Made in South Dakota. Inspired by everywhere.",
+        "paragraphs": [
+          "Happy New Year from Four of Hearts Interactive."
+        ]
+      }
+    ],
+    "publishedAt": "2027-01-01T11:27:39Z",
+    "publicationTimeZone": "America/Chicago",
+    "image": "assets/news/2027-world-is-our-workbench.png",
+    "imageAlt": "Colorful painted editorial illustration of four friends playing Palace by the Aruba waterfront, with a taxi, live musicians and fireworks in the background.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "A New Year’s Palace game in Aruba, imagined by the 4OH Workshop.",
+      "evidence": "Exact owner-approved generated editorial illustration; an imagined celebration, not a photograph."
+    },
+    "inlineStrong": [
+      "Reel Fun",
+      "YotaYeti 1000",
+      "Taxi Island Aruba"
+    ],
+    "inlineEmParagraphs": [
+      "Four of Hearts Interactive • 2026 in review"
+    ]
+  },
+  {
     "id": "one-happy-island-one-heck-of-a-year",
     "slug": "one-happy-island-one-heck-of-a-year",
     "title": "One Happy Island. One Heck of a Year.",
