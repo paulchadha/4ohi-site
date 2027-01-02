@@ -1,5 +1,63 @@
 [
   {
+    "id": "bon-bini-witcraft",
+    "slug": "bon-bini-witcraft",
+    "title": "Bon Bini, Witcraft!",
+    "description": "Some souvenirs fit in a suitcase. Ours came home as a whole new set of words.",
+    "hideDescriptionInArticle": true,
+    "author": "The 4OH Workshop",
+    "articleType": "studio-story",
+    "category": "From the Workbench",
+    "productIds": [
+      "gloze"
+    ],
+    "tags": [
+      "games",
+      "witcraft",
+      "aruba",
+      "languages"
+    ],
+    "status": "published",
+    "date": "2027-01-02",
+    "language": "en",
+    "featured": false,
+    "intro": [
+      "Four of Hearts Interactive | January 2, 2027",
+      "Some souvenirs fit in a suitcase. Ours came home as a whole new set of words.",
+      "We spent the last days of 2026 in Aruba working on Taxi Island. But you can't spend much time there without noticing something wonderful: conversations can move between Papiamento, Dutch, Spanish and English with remarkable ease. And while we were thinking about making our taxi app work for the people of Aruba, another question came up. Why not our word game, too?",
+      "The latest Android update to Witcraft™ is now available in all four languages. We're not talking about translating a few buttons. Players can tackle the vocabulary and word challenges in English, Español, Nederlands or Aruban Papiamento, with the game designed to start in a supported language on their phone.",
+      "The challenge is still the same: earn your letter tiles, build the best word you can in 90 seconds, and make those five rounds count. Apparently, knowing four languages in Aruba isn't doing us any favors when we're the ones being challenged.",
+      "For our little workshop in South Dakota, this was a delightful reminder that a word game is about more than words. It's about the people who know them. And there's always another word to learn. If you spot a spelling or definition that could use a little attention, we'd love to hear from you at support@4ohi.com.",
+      "Bon bini! That's Papiamento for welcome.",
+      "Play Witcraft on Google Play"
+    ],
+    "body": [],
+    "publishedAt": "2027-01-02T14:51:37Z",
+    "publicationTimeZone": "America/Chicago",
+    "image": "assets/news/2027-bon-bini-witcraft.png",
+    "imageAlt": "Four friends laughing around a blue table in a colorful Aruban courtyard, with ivory letter tiles spelling BON BINI and the sea behind them.",
+    "media": {
+      "kind": "studio-artwork",
+      "width": 1672,
+      "height": 941,
+      "label": "Editorial illustration",
+      "caption": "Good company. Great words. Bon bini to Witcraft.",
+      "evidence": "Exact owner-approved generated editorial illustration; imagined scene, not a photograph."
+    },
+    "inlineStrong": [
+      "Witcraft™"
+    ],
+    "inlineEmParagraphs": [
+      "Four of Hearts Interactive | January 2, 2027"
+    ],
+    "inlineLinks": [
+      {
+        "text": "Play Witcraft on Google Play",
+        "href": "https://play.google.com/store/apps/details?id=com.fouroh.gloze"
+      }
+    ]
+  },
+  {
     "id": "world-is-our-workbench",
     "slug": "world-is-our-workbench",
     "title": "The World Is Our Workbench.",
